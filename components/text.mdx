@@ -1,0 +1,88 @@
+---
+title: Text
+description: Text displays paragraphs and general text content with semantic HTML.
+---
+
+## Installation
+
+```bash
+npm install @heroui/react
+```
+
+## Import
+
+```tsx
+import { Text } from "@heroui/react";
+```
+
+## Usage
+
+### Basic
+
+```tsx
+<Text>This is a paragraph of text.</Text>
+```
+
+### Sizes
+
+Text supports different size variants.
+
+```tsx
+<Text size="sm">Small text</Text>
+<Text size="md">Medium text</Text>
+<Text size="lg">Large text</Text>
+```
+
+### Variants
+
+Use variants to change the text style.
+
+```tsx
+<Text variant="default">Default text</Text>
+<Text variant="muted">Muted text</Text>
+```
+
+### Semantic Elements
+
+Text uses React Aria's Text component which renders as a `<p>` by default, but can be customized.
+
+```tsx
+<Text>Paragraph text (default)</Text>
+```
+
+### With Slots
+
+Text can be used in combination with other components for complex layouts.
+
+```tsx
+<div className="space-y-2">
+  <Text size="lg">Main content</Text>
+  <Text size="sm" variant="muted">Supporting text</Text>
+</div>
+```
+
+## API Reference
+
+### Text
+
+The text component for displaying paragraphs and general text.
+
+<ParamField path="size" type="string">
+  The size variant of the text.
+</ParamField>
+
+<ParamField path="variant" type="string">
+  The style variant of the text.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the text element.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The text content to display.
+</ParamField>
+
+## Usage with React Aria
+
+Text is built on React Aria Components' Text primitive, which provides additional accessibility features and semantic HTML rendering. Refer to the [React Aria Text documentation](https://react-spectrum.adobe.com/react-aria/Text.html) for more advanced usage.

@@ -1,0 +1,230 @@
+---
+title: "Slider"
+description: "A draggable slider control for selecting numeric values within a range."
+icon: "sliders"
+---
+
+Slider allows users to select a value or range of values by dragging a handle along a track.
+
+## Import
+
+```tsx
+import { Slider } from "@heroui/react";
+import { Label } from "@heroui/react";
+```
+
+## Usage
+
+### Basic Slider
+
+```tsx
+<Slider defaultValue={30}>
+  <Label>Volume</Label>
+  <Slider.Output />
+  <Slider.Track>
+    <Slider.Fill />
+    <Slider.Thumb />
+  </Slider.Track>
+</Slider>
+```
+
+### Vertical Orientation
+
+```tsx
+<Slider defaultValue={30} orientation="vertical">
+  <Label>Volume</Label>
+  <Slider.Output />
+  <Slider.Track>
+    <Slider.Fill />
+    <Slider.Thumb />
+  </Slider.Track>
+</Slider>
+```
+
+### Disabled
+
+```tsx
+<Slider isDisabled defaultValue={30}>
+  <Label>Volume</Label>
+  <Slider.Output />
+  <Slider.Track>
+    <Slider.Fill />
+    <Slider.Thumb />
+  </Slider.Track>
+</Slider>
+```
+
+### Range Slider
+
+```tsx
+<Slider
+  defaultValue={[100, 500]}
+  formatOptions={{ style: "currency", currency: "USD" }}
+  maxValue={1000}
+  minValue={0}
+  step={50}
+>
+  <Label>Price Range</Label>
+  <Slider.Output />
+  <Slider.Track>
+    {({ state }) => (
+      <>
+        <Slider.Fill />
+        {state.values.map((_, i) => (
+          <Slider.Thumb key={i} index={i} />
+        ))}
+      </>
+    )}
+  </Slider.Track>
+</Slider>
+```
+
+### With Custom Output
+
+```tsx
+<Slider defaultValue={50} maxValue={100} minValue={0}>
+  <Label>Progress</Label>
+  <Slider.Output>
+    {({ state }) => `${state.values[0]}%`}
+  </Slider.Output>
+  <Slider.Track>
+    <Slider.Fill />
+    <Slider.Thumb />
+  </Slider.Track>
+</Slider>
+```
+
+### Controlled
+
+```tsx
+const [value, setValue] = useState(50);
+
+<Slider value={value} onChange={setValue}>
+  <Label>Controlled Slider</Label>
+  <Slider.Output />
+  <Slider.Track>
+    <Slider.Fill />
+    <Slider.Thumb />
+  </Slider.Track>
+</Slider>
+```
+
+### With Step
+
+```tsx
+<Slider defaultValue={0} maxValue={100} minValue={0} step={10}>
+  <Label>Volume (step: 10)</Label>
+  <Slider.Output />
+  <Slider.Track>
+    <Slider.Fill />
+    <Slider.Thumb />
+  </Slider.Track>
+</Slider>
+```
+
+### With Format Options
+
+```tsx
+<Slider
+  defaultValue={0.5}
+  formatOptions={{ style: "percent" }}
+  maxValue={1}
+  minValue={0}
+  step={0.1}
+>
+  <Label>Percentage</Label>
+  <Slider.Output />
+  <Slider.Track>
+    <Slider.Fill />
+    <Slider.Thumb />
+  </Slider.Track>
+</Slider>
+```
+
+## API Reference
+
+### Slider Props
+
+<ParamField path="value" type="number | number[]">
+  The current value (controlled).
+</ParamField>
+
+<ParamField path="defaultValue" type="number | number[]">
+  The default value (uncontrolled).
+</ParamField>
+
+<ParamField path="onChange" type="(value: number | number[]) => void">
+  Handler called when the value changes.
+</ParamField>
+
+<ParamField path="minValue" type="number" default="0">
+  The minimum allowed value.
+</ParamField>
+
+<ParamField path="maxValue" type="number" default="100">
+  The maximum allowed value.
+</ParamField>
+
+<ParamField path="step" type="number" default="1">
+  The amount to increment/decrement by.
+</ParamField>
+
+<ParamField path="orientation" type="'horizontal' | 'vertical'" default="'horizontal'">
+  The orientation of the slider.
+</ParamField>
+
+<ParamField path="formatOptions" type="Intl.NumberFormatOptions">
+  Options for formatting the output value (currency, percent, etc.).
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the slider is disabled.
+</ParamField>
+
+<ParamField path="name" type="string">
+  The name of the input element, used for form submission.
+</ParamField>
+
+### Slider.Output Props
+
+<ParamField path="children" type="ReactNode | RenderProps">
+  Custom render function or content. Receives `{ state }` with slider state.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+### Slider.Track Props
+
+<ParamField path="children" type="ReactNode | RenderProps">
+  The track content (Fill and Thumb components).
+</ParamField>
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+### Slider.Fill Props
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+### Slider.Thumb Props
+
+<ParamField path="index" type="number" default="0">
+  The index of the thumb (for range sliders).
+</ParamField>
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+## Accessibility
+
+- Uses ARIA slider role
+- Supports keyboard navigation (Arrow keys, Home, End, Page Up/Down)
+- Announces value changes to screen readers
+- Visual focus indicator on the thumb
+- Supports both horizontal and vertical orientation

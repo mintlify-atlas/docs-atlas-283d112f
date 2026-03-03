@@ -1,0 +1,333 @@
+---
+title: 'RadioGroup'
+description: 'A group container for radio buttons that enforces single selection.'
+---
+
+## Installation
+
+```bash
+import { RadioGroup, Radio, Label, Description } from '@heroui/react';
+```
+
+## Usage
+
+### Basic
+
+```jsx
+import { RadioGroup, Radio, Label } from '@heroui/react';
+
+export default function App() {
+  return (
+    <RadioGroup name="plan">
+      <Label>Choose a plan</Label>
+      <div className="flex flex-col gap-2">
+        <Radio id="free" value="free">
+          <Radio.Control>
+            <Radio.Indicator />
+          </Radio.Control>
+          <Radio.Content>
+            <Label htmlFor="free">Free</Label>
+          </Radio.Content>
+        </Radio>
+        <Radio id="pro" value="pro">
+          <Radio.Control>
+            <Radio.Indicator />
+          </Radio.Control>
+          <Radio.Content>
+            <Label htmlFor="pro">Pro</Label>
+          </Radio.Content>
+        </Radio>
+        <Radio id="enterprise" value="enterprise">
+          <Radio.Control>
+            <Radio.Indicator />
+          </Radio.Control>
+          <Radio.Content>
+            <Label htmlFor="enterprise">Enterprise</Label>
+          </Radio.Content>
+        </Radio>
+      </div>
+    </RadioGroup>
+  );
+}
+```
+
+### With Description
+
+```jsx
+import { RadioGroup, Radio, Label, Description } from '@heroui/react';
+
+<RadioGroup name="plan">
+  <Label>Choose a plan</Label>
+  <Description>Select the plan that fits your needs</Description>
+  <div className="flex flex-col gap-3">
+    <Radio id="free" value="free">
+      <Radio.Control>
+        <Radio.Indicator />
+      </Radio.Control>
+      <Radio.Content>
+        <Label htmlFor="free">Free</Label>
+        <Description>$0/month - Perfect for personal projects</Description>
+      </Radio.Content>
+    </Radio>
+    <Radio id="pro" value="pro">
+      <Radio.Control>
+        <Radio.Indicator />
+      </Radio.Control>
+      <Radio.Content>
+        <Label htmlFor="pro">Pro</Label>
+        <Description>$19/month - For professional use</Description>
+      </Radio.Content>
+    </Radio>
+  </div>
+</RadioGroup>
+```
+
+### Variants
+
+```jsx
+<RadioGroup variant="primary" name="options">
+  <Label>Primary variant</Label>
+  <div className="flex flex-col gap-2">
+    <Radio id="option1" value="option1">
+      <Radio.Control>
+        <Radio.Indicator />
+      </Radio.Control>
+      <Radio.Content>
+        <Label htmlFor="option1">Option 1</Label>
+      </Radio.Content>
+    </Radio>
+    <Radio id="option2" value="option2">
+      <Radio.Control>
+        <Radio.Indicator />
+      </Radio.Control>
+      <Radio.Content>
+        <Label htmlFor="option2">Option 2</Label>
+      </Radio.Content>
+    </Radio>
+  </div>
+</RadioGroup>
+```
+
+### Controlled
+
+```jsx
+import { RadioGroup, Radio, Label } from '@heroui/react';
+import { useState } from 'react';
+
+function ControlledExample() {
+  const [value, setValue] = useState('pro');
+
+  return (
+    <div className="flex flex-col gap-4">
+      <RadioGroup value={value} onChange={setValue} name="plan">
+        <Label>Choose a plan</Label>
+        <div className="flex flex-col gap-2">
+          <Radio id="free" value="free">
+            <Radio.Control>
+              <Radio.Indicator />
+            </Radio.Control>
+            <Radio.Content>
+              <Label htmlFor="free">Free</Label>
+            </Radio.Content>
+          </Radio>
+          <Radio id="pro" value="pro">
+            <Radio.Control>
+              <Radio.Indicator />
+            </Radio.Control>
+            <Radio.Content>
+              <Label htmlFor="pro">Pro</Label>
+            </Radio.Content>
+          </Radio>
+        </div>
+      </RadioGroup>
+      <p className="text-sm text-muted">
+        Selected: {value}
+      </p>
+    </div>
+  );
+}
+```
+
+### Disabled
+
+```jsx
+<RadioGroup isDisabled name="disabled">
+  <Label>Disabled options</Label>
+  <div className="flex flex-col gap-2">
+    <Radio id="opt1" value="opt1">
+      <Radio.Control>
+        <Radio.Indicator />
+      </Radio.Control>
+      <Radio.Content>
+        <Label htmlFor="opt1">Option 1</Label>
+      </Radio.Content>
+    </Radio>
+    <Radio id="opt2" value="opt2">
+      <Radio.Control>
+        <Radio.Indicator />
+      </Radio.Control>
+      <Radio.Content>
+        <Label htmlFor="opt2">Option 2</Label>
+      </Radio.Content>
+    </Radio>
+  </div>
+</RadioGroup>
+```
+
+### Horizontal Layout
+
+```jsx
+<RadioGroup name="layout">
+  <Label>Choose layout</Label>
+  <div className="flex gap-4">
+    <Radio id="grid" value="grid">
+      <Radio.Control>
+        <Radio.Indicator />
+      </Radio.Control>
+      <Radio.Content>
+        <Label htmlFor="grid">Grid</Label>
+      </Radio.Content>
+    </Radio>
+    <Radio id="list" value="list">
+      <Radio.Control>
+        <Radio.Indicator />
+      </Radio.Control>
+      <Radio.Content>
+        <Label htmlFor="list">List</Label>
+      </Radio.Content>
+    </Radio>
+  </div>
+</RadioGroup>
+```
+
+## Props
+
+<ParamField path="variant" type="string">
+  The visual style variant.
+  
+  Options: `primary` | `secondary`
+</ParamField>
+
+<ParamField path="value" type="string">
+  The controlled selected value.
+</ParamField>
+
+<ParamField path="defaultValue" type="string">
+  The default selected value (uncontrolled).
+</ParamField>
+
+<ParamField path="onChange" type="function">
+  Handler called when the selection changes.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean">
+  Whether the entire group is disabled.
+</ParamField>
+
+<ParamField path="isRequired" type="boolean">
+  Whether a selection is required.
+</ParamField>
+
+<ParamField path="isInvalid" type="boolean">
+  Whether the group has a validation error.
+</ParamField>
+
+<ParamField path="name" type="string">
+  The name of the radio group for form submission.
+</ParamField>
+
+## Accessibility
+
+- Built on React Aria's `RadioGroup` component
+- Keyboard navigation with arrow keys to move between options
+- Space key to select the focused radio
+- Tab key to move focus into and out of the group
+- Screen reader support with proper ARIA attributes
+- Only one radio can be selected at a time
+- Form integration support
+
+## Examples
+
+### With Validation
+
+```jsx
+import { RadioGroup, Radio, Label, FieldError } from '@heroui/react';
+import { useState } from 'react';
+
+function ValidatedRadioGroup() {
+  const [value, setValue] = useState('');
+  const isInvalid = value === '';
+
+  return (
+    <RadioGroup 
+      isRequired 
+      isInvalid={isInvalid}
+      value={value} 
+      onChange={setValue}
+      name="required-option"
+    >
+      <Label>Choose an option</Label>
+      <div className="flex flex-col gap-2">
+        <Radio id="opt1" value="opt1">
+          <Radio.Control>
+            <Radio.Indicator />
+          </Radio.Control>
+          <Radio.Content>
+            <Label htmlFor="opt1">Option 1</Label>
+          </Radio.Content>
+        </Radio>
+        <Radio id="opt2" value="opt2">
+          <Radio.Control>
+            <Radio.Indicator />
+          </Radio.Control>
+          <Radio.Content>
+            <Label htmlFor="opt2">Option 2</Label>
+          </Radio.Content>
+        </Radio>
+      </div>
+      {isInvalid && <FieldError>Please select an option</FieldError>}
+    </RadioGroup>
+  );
+}
+```
+
+### In a Form
+
+```jsx
+import { Form, RadioGroup, Radio, Label, Button } from '@heroui/react';
+
+function FormExample() {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    console.log('Selected:', formData.get('plan'));
+  };
+
+  return (
+    <Form onSubmit={handleSubmit}>
+      <RadioGroup isRequired name="plan">
+        <Label>Choose a plan</Label>
+        <div className="flex flex-col gap-2">
+          <Radio id="free" value="free">
+            <Radio.Control>
+              <Radio.Indicator />
+            </Radio.Control>
+            <Radio.Content>
+              <Label htmlFor="free">Free</Label>
+            </Radio.Content>
+          </Radio>
+          <Radio id="pro" value="pro">
+            <Radio.Control>
+              <Radio.Indicator />
+            </Radio.Control>
+            <Radio.Content>
+              <Label htmlFor="pro">Pro</Label>
+            </Radio.Content>
+          </Radio>
+        </div>
+      </RadioGroup>
+      <Button type="submit">Submit</Button>
+    </Form>
+  );
+}
+```

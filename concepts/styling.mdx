@@ -1,0 +1,444 @@
+---
+title: Styling
+description: Style HeroUI components with Tailwind CSS v4 and tailwind-variants
+---
+
+HeroUI v3 uses Tailwind CSS v4 for styling, combined with `tailwind-variants` for managing component variants. This approach provides maximum flexibility while maintaining a consistent design system.
+
+## Styling Approach
+
+HeroUI components use a hybrid styling system:
+
+1. **CSS-based styles**: Component base styles defined in CSS files
+2. **BEM naming convention**: Predictable class names for customization
+3. **Tailwind Variants**: Type-safe variant management with `tailwind-variants`
+4. **Tailwind Utilities**: Direct utility class application via `className`
+
+### Component Style Architecture
+
+Each component has styles defined in the `@heroui/styles` package:
+
+```
+packages/styles/
+├── components/
+│   ├── button.css          # Button base styles
+│   ├── alert.css           # Alert base styles
+│   ├── accordion.css       # Accordion base styles
+│   └── ...
+└── themes/
+    └── default/
+        └── variables.css   # Theme variables
+```
+
+## BEM Class Naming
+
+HeroUI uses BEM (Block Element Modifier) naming for consistent, predictable class names:
+
+- **Block**: `.button`, `.alert`, `.accordion`
+- **Element**: `.alert__icon`, `.accordion__trigger`, `.card__header`
+- **Modifier**: `.button--primary`, `.alert--danger`, `.button--lg`
+
+### Example: Alert Component
+
+```css
+/* Base alert styles */
+.alert {
+  @apply flex w-full flex-row items-start gap-4 rounded-3xl bg-surface px-4 py-3 shadow-surface;
+}
+
+/* Alert elements */
+.alert__indicator {
+  @apply flex items-center justify-center p-1 select-none;
+}
+
+.alert__title {
+  @apply text-sm leading-6 font-medium;
+}
+
+.alert__description {
+  @apply text-sm text-muted;
+}
+
+/* Variant modifiers */
+.alert--success .alert__indicator {
+  @apply text-success;
+}
+
+.alert--danger .alert__indicator {
+  @apply text-danger;
+}
+```
+
+<Note>
+  BEM naming ensures styles are scoped and predictable. You can easily override any element by targeting its specific class.
+</Note>
+
+## Tailwind Variants
+
+HeroUI uses `tailwind-variants` to map component props to BEM class names:
+
+```typescript
+import { tv } from "tailwind-variants";
+
+export const alertVariants = tv({
+  defaultVariants: {
+    status: "default",
+  },
+  slots: {
+    base: "alert",
+    indicator: "alert__indicator",
+    title: "alert__title",
+    description: "alert__description",
+  },
+  variants: {
+    status: {
+      accent: { base: "alert--accent" },
+      success: { base: "alert--success" },
+      warning: { base: "alert--warning" },
+      danger: { base: "alert--danger" },
+    },
+  },
+});
+```
+
+### Slot System
+
+The `slots` configuration defines different parts of a component:
+
+```typescript
+const buttonVariants = tv({
+  slots: {
+    base: "button",           // Root element
+    icon: "button__icon",     // Icon element
+    label: "button__label",   // Label element
+  },
+  variants: {
+    variant: {
+      primary: { base: "button--primary" },
+      secondary: { base: "button--secondary" },
+    },
+    size: {
+      sm: { base: "button--sm" },
+      md: { base: "button--md" },
+      lg: { base: "button--lg" },
+    },
+  },
+});
+```
+
+<Tip>
+  The slot system enables fine-grained control over component styling while maintaining a consistent API.
+</Tip>
+
+## Customizing Components
+
+### Using className
+
+All HeroUI components accept a `className` prop for Tailwind utilities:
+
+```jsx
+import { Button } from "@heroui/react";
+
+<Button className="mt-4 shadow-lg">
+  Custom Button
+</Button>
+```
+
+### Targeting Slots
+
+For compound components, use data attributes to target specific slots:
+
+```jsx
+import { Alert } from "@heroui/react";
+
+<Alert.Root status="success" className="border-2 border-success">
+  <Alert.Indicator className="size-6" />
+  <Alert.Content>
+    <Alert.Title className="text-lg font-bold">Success!</Alert.Title>
+    <Alert.Description>Operation completed.</Alert.Description>
+  </Alert.Content>
+</Alert.Root>
+```
+
+### CSS Override
+
+Override component styles in your CSS:
+
+```css
+/* Override button primary variant */
+.button--primary {
+  @apply bg-gradient-to-r from-purple-500 to-pink-500;
+}
+
+/* Override alert indicator size */
+.alert__indicator {
+  @apply size-8;
+}
+
+/* Custom hover state */
+.button--primary:hover {
+  @apply from-purple-600 to-pink-600;
+}
+```
+
+<Warning>
+  When overriding component styles, ensure your CSS is imported after HeroUI styles to maintain specificity.
+</Warning>
+
+## Default Size Pattern
+
+HeroUI components include default sizes to prevent broken appearances:
+
+```css
+/* Base includes default size (equivalent to --md) */
+.button {
+  @apply inline-flex items-center justify-center gap-2;
+  @apply h-10 md:h-9 px-4 text-sm; /* Default size */
+}
+
+/* Size variants override defaults */
+.button--sm {
+  @apply h-8 px-3 text-xs;
+}
+
+.button--md {
+  /* No styles - this is the default */
+}
+
+.button--lg {
+  @apply h-12 px-6 text-base;
+}
+```
+
+This ensures components work perfectly without explicit size props:
+
+```jsx
+<Button>I work!</Button>  {/* Uses default size */}
+<Button size="lg">Large</Button>  {/* Overrides to large */}
+```
+
+## Interactive States
+
+HeroUI supports both pseudo-classes and data attributes for interactive states:
+
+```css
+.button {
+  /* Hover states - both approaches work */
+  &:hover,
+  &[data-hovered="true"] {
+    @apply opacity-90;
+  }
+
+  /* Active/pressed states */
+  &:active,
+  &[data-pressed="true"] {
+    @apply scale-95;
+  }
+
+  /* Focus states */
+  &:focus-visible,
+  &[data-focus-visible="true"] {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+```
+
+<Note>
+  Data attributes come from React Aria Components and provide consistent state management across components.
+</Note>
+
+## Responsive Design
+
+Use Tailwind's responsive utilities with HeroUI components:
+
+```jsx
+<Button
+  className="
+    w-full md:w-auto
+    text-sm md:text-base
+    h-10 md:h-12
+  "
+>
+  Responsive Button
+</Button>
+```
+
+### Mobile-First Approach
+
+HeroUI follows Tailwind's mobile-first methodology:
+
+```css
+/* Base styles are for mobile */
+.button {
+  @apply h-10 px-4 text-sm;
+}
+
+/* Desktop overrides */
+@media (min-width: 768px) {
+  .button {
+    @apply h-9 px-3 text-xs;
+  }
+}
+```
+
+## Composition with Utilities
+
+Combine HeroUI components with Tailwind utilities for powerful compositions:
+
+```jsx
+import { Card, Button } from "@heroui/react";
+
+<Card.Root className="max-w-md mx-auto">
+  <Card.Header className="pb-0">
+    <Card.Title className="text-2xl">Welcome</Card.Title>
+  </Card.Header>
+  <Card.Content className="space-y-4">
+    <p className="text-muted">Get started with HeroUI</p>
+    <Button className="w-full" variant="primary">
+      Continue
+    </Button>
+  </Card.Content>
+</Card.Root>
+```
+
+## Compound Variants
+
+Combine multiple variants for complex styling:
+
+```typescript
+const buttonVariants = tv({
+  // ... base config
+  compoundVariants: [
+    {
+      variant: "primary",
+      size: "lg",
+      class: "button--primary-lg",
+    },
+    {
+      variant: "danger",
+      isIconOnly: true,
+      class: "button--danger-icon",
+    },
+  ],
+});
+```
+
+Define compound variant styles in CSS:
+
+```css
+.button--primary-lg {
+  @apply shadow-xl font-semibold;
+}
+
+.button--danger-icon {
+  @apply rounded-full;
+}
+```
+
+## Tailwind CSS v4 Features
+
+HeroUI leverages Tailwind CSS v4's modern features:
+
+### CSS Variables
+
+Direct use of CSS variables in utilities:
+
+```jsx
+<div className="bg-[var(--surface)] text-[var(--foreground)]">
+  Custom colors from theme
+</div>
+```
+
+### Nested Syntax
+
+Cleaner component styles with native CSS nesting:
+
+```css
+.accordion {
+  @apply border rounded-xl;
+
+  &__item {
+    @apply border-b;
+
+    &:last-child {
+      @apply border-b-0;
+    }
+  }
+}
+```
+
+### Custom Utilities
+
+Extend Tailwind with custom utilities:
+
+```css
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+```
+
+Use them with HeroUI components:
+
+```jsx
+<Text className="text-balance">Perfectly balanced text</Text>
+```
+
+## Best Practices
+
+### Keep Styles Maintainable
+
+```jsx
+// Good: Use semantic utilities
+<Button className="mt-4 w-full md:w-auto">
+
+// Avoid: Too many utilities inline
+<Button className="mt-4 mb-2 ml-2 mr-2 pt-3 pb-3 pl-6 pr-6 text-sm font-medium">
+```
+
+### Extract Common Patterns
+
+```css
+/* Create reusable utility classes */
+@layer components {
+  .card-elevated {
+    @apply shadow-surface hover:shadow-overlay transition-shadow;
+  }
+}
+```
+
+```jsx
+<Card.Root className="card-elevated">
+  <!-- Content -->
+</Card.Root>
+```
+
+### Use Theme Variables
+
+```jsx
+// Good: Use theme variables
+<div className="bg-surface text-surface-foreground">
+
+// Avoid: Hardcoded colors
+<div className="bg-white text-gray-900">
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Theming" icon="palette" href="/concepts/theming">
+    Learn about customizing the theme system
+  </Card>
+  <Card title="Composition" icon="layer-group" href="/concepts/composition">
+    Understand compound component patterns
+  </Card>
+</CardGroup>

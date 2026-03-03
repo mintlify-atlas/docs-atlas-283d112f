@@ -1,0 +1,147 @@
+---
+title: Chip
+description: Chip displays compact information or tags.
+---
+
+## Installation
+
+```bash
+npm install @heroui/react
+```
+
+## Import
+
+```tsx
+import { Chip } from "@heroui/react";
+```
+
+## Usage
+
+### Basic
+
+```tsx
+<Chip>Label</Chip>
+```
+
+### Colors
+
+Chip supports multiple color variants.
+
+```tsx
+<Chip color="accent">Accent</Chip>
+<Chip color="default">Default</Chip>
+<Chip color="success">Success</Chip>
+<Chip color="warning">Warning</Chip>
+<Chip color="danger">Danger</Chip>
+```
+
+### Sizes
+
+Chip comes in three sizes: `sm`, `md`, and `lg`.
+
+```tsx
+<Chip size="sm">Small</Chip>
+<Chip size="md">Medium</Chip>
+<Chip size="lg">Large</Chip>
+```
+
+### Variants
+
+Use different variants to change the chip style.
+
+```tsx
+<Chip variant="primary">Primary</Chip>
+<Chip variant="secondary">Secondary</Chip>
+<Chip variant="tertiary">Tertiary</Chip>
+<Chip variant="soft">Soft</Chip>
+```
+
+### With Icons
+
+Add icons before or after the chip label.
+
+```tsx
+import { Icon } from "@iconify/react";
+
+<Chip>
+  <Icon icon="gravity-ui:circle-dashed" />
+  <Chip.Label>Label</Chip.Label>
+  <Icon icon="gravity-ui:circle-dashed" />
+</Chip>
+```
+
+### Status Chips
+
+Create status indicators with icons and colors.
+
+```tsx
+<Chip color="accent" variant="secondary">
+  <Icon icon="gravity-ui:circle-fill" width={6} />
+  <Chip.Label>Information</Chip.Label>
+</Chip>
+
+<Chip color="success" variant="secondary">
+  <Icon icon="gravity-ui:circle-fill" width={6} />
+  <Chip.Label>Completed</Chip.Label>
+</Chip>
+
+<Chip color="warning" variant="secondary">
+  <Icon icon="gravity-ui:circle-fill" width={6} />
+  <Chip.Label>Pending</Chip.Label>
+</Chip>
+
+<Chip color="danger" variant="secondary">
+  <Icon icon="gravity-ui:circle-fill" width={6} />
+  <Chip.Label>Failed</Chip.Label>
+</Chip>
+```
+
+### Auto Label Wrapping
+
+When you pass a string or number directly to Chip, it automatically wraps it in Chip.Label.
+
+```tsx
+{/* These are equivalent */}
+<Chip>Label</Chip>
+<Chip>
+  <Chip.Label>Label</Chip.Label>
+</Chip>
+```
+
+## API Reference
+
+### Chip
+
+The root chip component.
+
+<ParamField path="color" type="'accent' | 'default' | 'success' | 'warning' | 'danger'" default="'default'">
+  The color variant of the chip.
+</ParamField>
+
+<ParamField path="size" type="'sm' | 'md' | 'lg'" default="'md'">
+  The size of the chip.
+</ParamField>
+
+<ParamField path="variant" type="'primary' | 'secondary' | 'tertiary' | 'soft'" default="'secondary'">
+  The style variant of the chip.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the chip.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The content of the chip. Strings and numbers are automatically wrapped in Chip.Label.
+</ParamField>
+
+### Chip.Label
+
+The label content within the chip.
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the label.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The label content.
+</ParamField>

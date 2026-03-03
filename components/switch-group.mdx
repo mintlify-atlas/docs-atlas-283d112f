@@ -1,0 +1,275 @@
+---
+title: 'SwitchGroup'
+description: 'A container component for organizing multiple related switches.'
+---
+
+## Installation
+
+```bash
+import { SwitchGroup, Switch, Label, Description } from '@heroui/react';
+```
+
+## Usage
+
+### Basic
+
+```jsx
+import { SwitchGroup, Switch, Label } from '@heroui/react';
+
+export default function App() {
+  return (
+    <SwitchGroup>
+      <Label>Notification settings</Label>
+      <div className="flex flex-col gap-3">
+        <Switch>
+          <Switch.Control>
+            <Switch.Thumb />
+          </Switch.Control>
+          <Switch.Content>
+            <Label className="text-sm">Email notifications</Label>
+          </Switch.Content>
+        </Switch>
+        <Switch>
+          <Switch.Control>
+            <Switch.Thumb />
+          </Switch.Control>
+          <Switch.Content>
+            <Label className="text-sm">Push notifications</Label>
+          </Switch.Content>
+        </Switch>
+        <Switch>
+          <Switch.Control>
+            <Switch.Thumb />
+          </Switch.Control>
+          <Switch.Content>
+            <Label className="text-sm">SMS notifications</Label>
+          </Switch.Content>
+        </Switch>
+      </div>
+    </SwitchGroup>
+  );
+}
+```
+
+### With Description
+
+```jsx
+import { SwitchGroup, Switch, Label, Description } from '@heroui/react';
+
+<SwitchGroup>
+  <Label>Privacy settings</Label>
+  <Description>Control your privacy preferences</Description>
+  <div className="flex flex-col gap-3">
+    <Switch>
+      <Switch.Control>
+        <Switch.Thumb />
+      </Switch.Control>
+      <Switch.Content>
+        <Label className="text-sm">Public profile</Label>
+        <Description>Allow others to see your profile</Description>
+      </Switch.Content>
+    </Switch>
+    <Switch>
+      <Switch.Control>
+        <Switch.Thumb />
+      </Switch.Control>
+      <Switch.Content>
+        <Label className="text-sm">Show email</Label>
+        <Description>Display your email on your profile</Description>
+      </Switch.Content>
+    </Switch>
+  </div>
+</SwitchGroup>
+```
+
+### Orientation
+
+SwitchGroup supports vertical (default) and horizontal orientations:
+
+```jsx
+<SwitchGroup orientation="horizontal">
+  <Label>Quick settings</Label>
+  <div className="flex gap-4">
+    <Switch>
+      <Switch.Control>
+        <Switch.Thumb />
+      </Switch.Control>
+      <Switch.Content>
+        <Label className="text-sm">Wi-Fi</Label>
+      </Switch.Content>
+    </Switch>
+    <Switch>
+      <Switch.Control>
+        <Switch.Thumb />
+      </Switch.Control>
+      <Switch.Content>
+        <Label className="text-sm">Bluetooth</Label>
+      </Switch.Content>
+    </Switch>
+    <Switch>
+      <Switch.Control>
+        <Switch.Thumb />
+      </Switch.Control>
+      <Switch.Content>
+        <Label className="text-sm">Airplane</Label>
+      </Switch.Content>
+    </Switch>
+  </div>
+</SwitchGroup>
+```
+
+## Props
+
+<ParamField path="orientation" type="string" default="vertical">
+  The layout orientation of the switch group.
+  
+  Options: `vertical` | `horizontal`
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The switches and labels to display in the group.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Custom CSS classes for the group container.
+</ParamField>
+
+## Accessibility
+
+- Provides semantic grouping for related switches
+- Group label is associated with the switches for screen readers
+- Each switch maintains independent focus and state
+- Keyboard navigation works within the group
+
+## Examples
+
+### Settings Panel
+
+```jsx
+import { SwitchGroup, Switch, Label, Description } from '@heroui/react';
+
+function SettingsPanel() {
+  return (
+    <div className="space-y-6">
+      <SwitchGroup>
+        <Label className="text-lg font-semibold">Notifications</Label>
+        <Description>Manage how you receive notifications</Description>
+        <div className="mt-4 flex flex-col gap-4">
+          <Switch defaultSelected>
+            <Switch.Control>
+              <Switch.Thumb />
+            </Switch.Control>
+            <Switch.Content>
+              <Label className="text-sm font-medium">Email notifications</Label>
+              <Description>Receive notifications via email</Description>
+            </Switch.Content>
+          </Switch>
+          <Switch>
+            <Switch.Control>
+              <Switch.Thumb />
+            </Switch.Control>
+            <Switch.Content>
+              <Label className="text-sm font-medium">Push notifications</Label>
+              <Description>Receive push notifications on your devices</Description>
+            </Switch.Content>
+          </Switch>
+          <Switch>
+            <Switch.Control>
+              <Switch.Thumb />
+            </Switch.Control>
+            <Switch.Content>
+              <Label className="text-sm font-medium">SMS notifications</Label>
+              <Description>Receive important alerts via SMS</Description>
+            </Switch.Content>
+          </Switch>
+        </div>
+      </SwitchGroup>
+
+      <SwitchGroup>
+        <Label className="text-lg font-semibold">Privacy</Label>
+        <div className="mt-4 flex flex-col gap-4">
+          <Switch>
+            <Switch.Control>
+              <Switch.Thumb />
+            </Switch.Control>
+            <Switch.Content>
+              <Label className="text-sm font-medium">Public profile</Label>
+              <Description>Make your profile visible to everyone</Description>
+            </Switch.Content>
+          </Switch>
+          <Switch>
+            <Switch.Control>
+              <Switch.Thumb />
+            </Switch.Control>
+            <Switch.Content>
+              <Label className="text-sm font-medium">Activity status</Label>
+              <Description>Show when you're online</Description>
+            </Switch.Content>
+          </Switch>
+        </div>
+      </SwitchGroup>
+    </div>
+  );
+}
+```
+
+### Controlled Switches in Group
+
+```jsx
+import { SwitchGroup, Switch, Label } from '@heroui/react';
+import { useState } from 'react';
+
+function ControlledGroup() {
+  const [settings, setSettings] = useState({
+    email: true,
+    push: false,
+    sms: false,
+  });
+
+  return (
+    <div className="space-y-4">
+      <SwitchGroup>
+        <Label>Notification preferences</Label>
+        <div className="flex flex-col gap-3">
+          <Switch 
+            isSelected={settings.email}
+            onChange={(value) => setSettings(s => ({ ...s, email: value }))}
+          >
+            <Switch.Control>
+              <Switch.Thumb />
+            </Switch.Control>
+            <Switch.Content>
+              <Label className="text-sm">Email</Label>
+            </Switch.Content>
+          </Switch>
+          <Switch 
+            isSelected={settings.push}
+            onChange={(value) => setSettings(s => ({ ...s, push: value }))}
+          >
+            <Switch.Control>
+              <Switch.Thumb />
+            </Switch.Control>
+            <Switch.Content>
+              <Label className="text-sm">Push</Label>
+            </Switch.Content>
+          </Switch>
+          <Switch 
+            isSelected={settings.sms}
+            onChange={(value) => setSettings(s => ({ ...s, sms: value }))}
+          >
+            <Switch.Control>
+              <Switch.Thumb />
+            </Switch.Control>
+            <Switch.Content>
+              <Label className="text-sm">SMS</Label>
+            </Switch.Content>
+          </Switch>
+        </div>
+      </SwitchGroup>
+      <div className="text-sm text-muted">
+        Active: {Object.entries(settings).filter(([_, v]) => v).map(([k]) => k).join(', ') || 'None'}
+      </div>
+    </div>
+  );
+}
+```

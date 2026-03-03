@@ -1,0 +1,186 @@
+---
+title: Avatar
+description: Avatar displays a user or entity using an image, icon, or initials.
+---
+
+## Installation
+
+```bash
+npm install @heroui/react
+```
+
+## Import
+
+```tsx
+import { Avatar } from "@heroui/react";
+```
+
+## Usage
+
+### Basic
+
+```tsx
+<Avatar>
+  <Avatar.Image src="https://img.heroui.chat/image/avatar?w=400&h=400&u=3" alt="User" />
+  <Avatar.Fallback>JD</Avatar.Fallback>
+</Avatar>
+```
+
+### With Fallback Only
+
+```tsx
+<Avatar>
+  <Avatar.Fallback>PG</Avatar.Fallback>
+</Avatar>
+```
+
+### With Icon Fallback
+
+```tsx
+import { Icon } from "@iconify/react";
+
+<Avatar>
+  <Avatar.Fallback>
+    <Icon icon="gravity-ui:person" />
+  </Avatar.Fallback>
+</Avatar>
+```
+
+### Sizes
+
+Avatar comes in three sizes: `sm`, `md` (default), and `lg`.
+
+```tsx
+<Avatar size="sm">
+  <Avatar.Image src="/avatar.jpg" />
+  <Avatar.Fallback>SM</Avatar.Fallback>
+</Avatar>
+
+<Avatar size="md">
+  <Avatar.Image src="/avatar.jpg" />
+  <Avatar.Fallback>MD</Avatar.Fallback>
+</Avatar>
+
+<Avatar size="lg">
+  <Avatar.Image src="/avatar.jpg" />
+  <Avatar.Fallback>LG</Avatar.Fallback>
+</Avatar>
+```
+
+### Colors
+
+Avatar supports multiple color variants.
+
+```tsx
+<Avatar color="default">
+  <Avatar.Fallback>DF</Avatar.Fallback>
+</Avatar>
+
+<Avatar color="accent">
+  <Avatar.Fallback>AC</Avatar.Fallback>
+</Avatar>
+
+<Avatar color="success">
+  <Avatar.Fallback>SC</Avatar.Fallback>
+</Avatar>
+
+<Avatar color="warning">
+  <Avatar.Fallback>WR</Avatar.Fallback>
+</Avatar>
+
+<Avatar color="danger">
+  <Avatar.Fallback>DG</Avatar.Fallback>
+</Avatar>
+```
+
+### Variants
+
+Use the `variant` prop to change the avatar style.
+
+```tsx
+<Avatar variant="soft">
+  <Avatar.Fallback>AG</Avatar.Fallback>
+</Avatar>
+```
+
+### Avatar Group
+
+Create overlapping avatars using negative margin and ring styling.
+
+```tsx
+<div className="flex items-center -space-x-2">
+  <Avatar className="ring-2 ring-background">
+    <Avatar.Image src="/user1.jpg" />
+    <Avatar.Fallback>U1</Avatar.Fallback>
+  </Avatar>
+  <Avatar className="ring-2 ring-background">
+    <Avatar.Image src="/user2.jpg" />
+    <Avatar.Fallback>U2</Avatar.Fallback>
+  </Avatar>
+  <Avatar className="ring-2 ring-background">
+    <Avatar.Image src="/user3.jpg" />
+    <Avatar.Fallback>U3</Avatar.Fallback>
+  </Avatar>
+  <Avatar className="ring-2 ring-background">
+    <Avatar.Fallback>+5</Avatar.Fallback>
+  </Avatar>
+</div>
+```
+
+## API Reference
+
+### Avatar
+
+The root component that wraps the avatar image and fallback.
+
+<ParamField path="size" type="'sm' | 'md' | 'lg'" default="'md'">
+  The size of the avatar.
+</ParamField>
+
+<ParamField path="color" type="'default' | 'accent' | 'success' | 'warning' | 'danger'" default="'default'">
+  The color variant of the avatar.
+</ParamField>
+
+<ParamField path="variant" type="'soft'">
+  The style variant of the avatar.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the avatar.
+</ParamField>
+
+### Avatar.Image
+
+Displays the avatar image.
+
+<ParamField path="src" type="string" required>
+  The source URL of the image.
+</ParamField>
+
+<ParamField path="alt" type="string">
+  The alt text for the image.
+</ParamField>
+
+<ParamField path="loading" type="'eager' | 'lazy'">
+  The loading strategy for the image.
+</ParamField>
+
+<ParamField path="crossOrigin" type="'anonymous' | 'use-credentials'">
+  CORS setting for the image.
+</ParamField>
+
+### Avatar.Fallback
+
+Displays fallback content when the image fails to load or is loading.
+
+<ParamField path="delayMs" type="number">
+  Delay in milliseconds before showing the fallback.
+</ParamField>
+
+<ParamField path="color" type="'default' | 'accent' | 'success' | 'warning' | 'danger'">
+  Override the fallback color.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the fallback.
+</ParamField>

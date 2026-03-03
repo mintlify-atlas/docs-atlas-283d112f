@@ -1,0 +1,492 @@
+---
+title: Composition
+description: Build flexible UIs with HeroUI's compound component pattern
+---
+
+HeroUI v3 follows a compound component pattern inspired by Radix UI, built on top of React Aria Components. This architecture provides maximum flexibility and customization while maintaining excellent accessibility.
+
+## Compound Component Pattern
+
+Instead of monolithic components with many props, HeroUI exports multiple component parts that you compose together:
+
+```jsx
+// Traditional approach (prop-based)
+<Alert
+  status="success"
+  icon={<CheckIcon />}
+  title="Success"
+  description="Your changes have been saved."
+/>
+
+// HeroUI approach (composition-based)
+<Alert.Root status="success">
+  <Alert.Indicator>
+    <CheckIcon />
+  </Alert.Indicator>
+  <Alert.Content>
+    <Alert.Title>Success</Alert.Title>
+    <Alert.Description>Your changes have been saved.</Alert.Description>
+  </Alert.Content>
+</Alert.Root>
+```
+
+### Benefits
+
+**Flexibility**: Rearrange, add, or remove parts without modifying the component source:
+
+```jsx
+<Alert.Root status="warning">
+  <Alert.Content>
+    <Alert.Title>Warning</Alert.Title>
+    <Alert.Description>This action cannot be undone.</Alert.Description>
+  </Alert.Content>
+  <Alert.Indicator />  {/* Icon on the right */}
+</Alert.Root>
+```
+
+**Customization**: Style each part independently:
+
+```jsx
+<Alert.Root status="danger" className="border-2">
+  <Alert.Indicator className="size-8" />
+  <Alert.Content>
+    <Alert.Title className="text-lg font-bold">Error</Alert.Title>
+    <Alert.Description className="text-sm">Failed to save.</Alert.Description>
+  </Alert.Content>
+</Alert.Root>
+```
+
+**Type Safety**: Each part has its own TypeScript types:
+
+```typescript
+import type {
+  AlertRootProps,
+  AlertIndicatorProps,
+  AlertTitleProps,
+} from "@heroui/react";
+```
+
+<Note>
+  The compound pattern separates layout concerns (composition) from styling concerns (variants), making components more maintainable.
+</Note>
+
+## Component Structure
+
+HeroUI compound components follow a consistent structure:
+
+### Context-Based State Sharing
+
+```typescript
+// Internal context for sharing state and styles
+const AccordionContext = createContext<{
+  slots?: ReturnType<typeof accordionVariants>;
+  hideSeparator?: boolean;
+}>({});
+
+// Root component provides context
+const AccordionRoot = ({ variant, hideSeparator, ...props }) => {
+  const slots = React.useMemo(
+    () => accordionVariants({ variant }),
+    [variant]
+  );
+
+  return (
+    <AccordionContext value={{ slots, hideSeparator }}>
+      <DisclosureGroup {...props}>
+        {props.children}
+      </DisclosureGroup>
+    </AccordionContext>
+  );
+};
+```
+
+### Child Components Consume Context
+
+```typescript
+// Child components read from context
+const AccordionItem = ({ className, ...props }) => {
+  const { slots, hideSeparator } = useContext(AccordionContext);
+
+  return (
+    <Disclosure
+      className={composeTwRenderProps(className, slots?.item())}
+      data-hide-separator={hideSeparator ? "true" : undefined}
+      {...props}
+    />
+  );
+};
+```
+
+<Tip>
+  Context enables variant styles to flow through all component parts automatically, while still allowing per-part overrides.
+</Tip>
+
+## Example: Accordion Component
+
+The Accordion component demonstrates the compound pattern:
+
+```jsx
+import { Accordion } from "@heroui/react";
+
+<Accordion.Root variant="surface">
+  <Accordion.Item>
+    <Accordion.Heading>
+      <Accordion.Trigger>
+        What is HeroUI?
+        <Accordion.Indicator />
+      </Accordion.Trigger>
+    </Accordion.Heading>
+    <Accordion.Panel>
+      <Accordion.Body>
+        HeroUI is a modern React UI library built with accessibility in mind.
+      </Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+
+  <Accordion.Item>
+    <Accordion.Heading>
+      <Accordion.Trigger>
+        How does it work?
+        <Accordion.Indicator />
+      </Accordion.Trigger>
+    </Accordion.Heading>
+    <Accordion.Panel>
+      <Accordion.Body>
+        It combines React Aria Components with a Radix UI-style API.
+      </Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+</Accordion.Root>
+```
+
+### Component Parts
+
+- **Root**: Container managing state and context
+- **Item**: Individual accordion item
+- **Heading**: Semantic heading wrapper
+- **Trigger**: Interactive button to toggle item
+- **Indicator**: Visual expand/collapse indicator (chevron icon)
+- **Panel**: Collapsible content wrapper
+- **Body**: Content area with padding
+
+### Customizing Parts
+
+```jsx
+<Accordion.Root variant="default" className="space-y-2">
+  <Accordion.Item>
+    <Accordion.Heading>
+      <Accordion.Trigger className="bg-surface hover:bg-surface-secondary">
+        Custom Trigger Style
+        <Accordion.Indicator className="text-accent" />
+      </Accordion.Trigger>
+    </Accordion.Heading>
+    <Accordion.Panel>
+      <Accordion.Body className="bg-surface-secondary">
+        Styled content area
+      </Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+</Accordion.Root>
+```
+
+## Example: Alert Component
+
+The Alert component showcases flexible composition:
+
+```jsx
+import { Alert } from "@heroui/react";
+import { CheckCircleIcon } from "@heroui/icons";
+
+<Alert.Root status="success">
+  <Alert.Indicator>
+    <CheckCircleIcon />
+  </Alert.Indicator>
+  <Alert.Content>
+    <Alert.Title>Deployment successful</Alert.Title>
+    <Alert.Description>
+      Your application has been deployed to production.
+    </Alert.Description>
+  </Alert.Content>
+</Alert.Root>
+```
+
+### Component Parts
+
+- **Root**: Container with status variant (default, accent, success, warning, danger)
+- **Indicator**: Icon area (uses default status icons if no children provided)
+- **Content**: Wrapper for title and description
+- **Title**: Bold heading text
+- **Description**: Muted description text
+
+### Default Icons
+
+The Indicator automatically shows status-appropriate icons:
+
+```jsx
+// Automatic icon based on status
+<Alert.Root status="success">
+  <Alert.Indicator />  {/* Shows success checkmark */}
+  <Alert.Content>
+    <Alert.Title>Success!</Alert.Title>
+  </Alert.Content>
+</Alert.Root>
+
+// Custom icon
+<Alert.Root status="info">
+  <Alert.Indicator>
+    <CustomIcon />  {/* Your custom icon */}
+  </Alert.Indicator>
+  <Alert.Content>
+    <Alert.Title>Custom Info</Alert.Title>
+  </Alert.Content>
+</Alert.Root>
+```
+
+## React Aria Integration
+
+HeroUI transforms React Aria's prop-based API into a composition-based API:
+
+### React Aria (Original)
+
+```jsx
+import { DisclosureGroup, Disclosure, Button, DisclosurePanel } from "react-aria-components";
+
+<DisclosureGroup>
+  <Disclosure>
+    <Button slot="trigger">Trigger</Button>
+    <DisclosurePanel>Content</DisclosurePanel>
+  </Disclosure>
+</DisclosureGroup>
+```
+
+### HeroUI (Transformed)
+
+```jsx
+import { Accordion } from "@heroui/react";
+
+<Accordion.Root>
+  <Accordion.Item>
+    <Accordion.Heading>
+      <Accordion.Trigger>Trigger</Accordion.Trigger>
+    </Accordion.Heading>
+    <Accordion.Panel>
+      <Accordion.Body>Content</Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+</Accordion.Root>
+```
+
+### Transformation Benefits
+
+1. **Semantic naming**: `Accordion.Root` instead of `DisclosureGroup`
+2. **Built-in styling**: Pre-styled with theme variables
+3. **Extra components**: `Accordion.Body` adds proper padding
+4. **Consistent API**: All HeroUI components follow the same pattern
+
+<Warning>
+  React Aria Components remain the foundation for accessibility. HeroUI adds a composition layer on top.
+</Warning>
+
+## Composing with Primitives
+
+HeroUI encourages composition with existing primitives:
+
+```jsx
+import { Checkbox, Label, Description } from "@heroui/react";
+
+<div className="flex items-start gap-3">
+  <Checkbox id="terms">
+    <Checkbox.Indicator />
+  </Checkbox>
+  <div className="flex flex-col gap-1">
+    <Label htmlFor="terms">Accept terms and conditions</Label>
+    <Description>
+      By checking this box, you agree to our terms of service.
+    </Description>
+  </div>
+</div>
+```
+
+### Reusable Primitives
+
+HeroUI provides primitive components for composition:
+
+- **Label**: Form labels with proper accessibility
+- **Description**: Helper text for form fields
+- **FieldError**: Error messages for validation
+- **Text**: General text with variants
+
+<Note>
+  Don't create component-specific labels or descriptions. Reuse the existing primitives with standard HTML patterns.
+</Note>
+
+## Render Props Support
+
+Many HeroUI components support render props from React Aria:
+
+```jsx
+import { Checkbox } from "@heroui/react";
+
+<Checkbox>
+  {({ isSelected, isIndeterminate }) => (
+    <>
+      <Checkbox.Indicator>
+        {isIndeterminate ? <MinusIcon /> : <CheckIcon />}
+      </Checkbox.Indicator>
+      <span className={isSelected ? "font-bold" : ""}>
+        {isSelected ? "Selected" : "Not selected"}
+      </span>
+    </>
+  )}
+</Checkbox>
+```
+
+### Available Render Props
+
+Different components provide different render props:
+
+- **Checkbox**: `isSelected`, `isIndeterminate`, `isDisabled`
+- **Button**: `isPressed`, `isHovered`, `isFocusVisible`
+- **Accordion.Trigger**: `isExpanded`, `isDisabled`
+
+## Advanced Composition
+
+### Nested Components
+
+```jsx
+import { Card, Button, Badge } from "@heroui/react";
+
+<Card.Root>
+  <Card.Header className="flex items-center justify-between">
+    <div className="flex items-center gap-2">
+      <Card.Title>Feature Request</Card.Title>
+      <Badge variant="accent">New</Badge>
+    </div>
+    <Button size="sm" variant="ghost">View</Button>
+  </Card.Header>
+  <Card.Content>
+    <p>Add dark mode support to the dashboard.</p>
+  </Card.Content>
+  <Card.Footer className="justify-end">
+    <Button variant="secondary">Dismiss</Button>
+    <Button variant="primary">Approve</Button>
+  </Card.Footer>
+</Card.Root>
+```
+
+### Conditional Rendering
+
+```jsx
+<Alert.Root status={hasError ? "danger" : "success"}>
+  <Alert.Indicator />
+  <Alert.Content>
+    <Alert.Title>{hasError ? "Error" : "Success"}</Alert.Title>
+    <Alert.Description>
+      {hasError ? errorMessage : successMessage}
+    </Alert.Description>
+  </Alert.Content>
+  {hasError && (
+    <Button size="sm" variant="ghost">
+      Retry
+    </Button>
+  )}
+</Alert.Root>
+```
+
+### Dynamic Lists
+
+```jsx
+import { Accordion } from "@heroui/react";
+
+const items = [
+  { id: 1, title: "Item 1", content: "Content 1" },
+  { id: 2, title: "Item 2", content: "Content 2" },
+];
+
+<Accordion.Root>
+  {items.map((item) => (
+    <Accordion.Item key={item.id}>
+      <Accordion.Heading>
+        <Accordion.Trigger>
+          {item.title}
+          <Accordion.Indicator />
+        </Accordion.Trigger>
+      </Accordion.Heading>
+      <Accordion.Panel>
+        <Accordion.Body>{item.content}</Accordion.Body>
+      </Accordion.Panel>
+    </Accordion.Item>
+  ))}
+</Accordion.Root>
+```
+
+## Best Practices
+
+### Always Use Root
+
+```jsx
+// Good: Use Root component
+<Alert.Root status="success">
+  <Alert.Indicator />
+  <Alert.Content>
+    <Alert.Title>Success</Alert.Title>
+  </Alert.Content>
+</Alert.Root>
+
+// Bad: Missing Root
+<Alert.Indicator />
+<Alert.Title>Success</Alert.Title>
+```
+
+### Maintain Component Structure
+
+```jsx
+// Good: Proper structure
+<Accordion.Item>
+  <Accordion.Heading>
+    <Accordion.Trigger>...</Accordion.Trigger>
+  </Accordion.Heading>
+  <Accordion.Panel>
+    <Accordion.Body>...</Accordion.Body>
+  </Accordion.Panel>
+</Accordion.Item>
+
+// Bad: Skipping required parts
+<Accordion.Item>
+  <Accordion.Trigger>...</Accordion.Trigger>
+  <div>Content</div>  {/* Missing Panel and Body */}
+</Accordion.Item>
+```
+
+### Leverage TypeScript
+
+```typescript
+import type { AlertRootProps } from "@heroui/react";
+
+interface CustomAlertProps extends AlertRootProps {
+  onDismiss?: () => void;
+}
+
+const CustomAlert = ({ status, onDismiss, children }: CustomAlertProps) => (
+  <Alert.Root status={status}>
+    <Alert.Indicator />
+    {children}
+    {onDismiss && (
+      <Button onClick={onDismiss} size="sm" variant="ghost">
+        Dismiss
+      </Button>
+    )}
+  </Alert.Root>
+);
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Accessibility" icon="universal-access" href="/concepts/accessibility">
+    Learn about built-in accessibility features
+  </Card>
+  <Card title="Styling" icon="paintbrush" href="/concepts/styling">
+    Customize component appearance
+  </Card>
+</CardGroup>

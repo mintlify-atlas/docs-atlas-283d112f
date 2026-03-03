@@ -1,0 +1,139 @@
+---
+title: "Description"
+description: "Helper text component for providing additional context to form fields."
+icon: "circle-info"
+---
+
+Description provides supplementary information and guidance for form fields.
+
+## Import
+
+```tsx
+import { Description } from "@heroui/react";
+```
+
+## Usage
+
+### Basic Description
+
+```tsx
+<Description>Enter your email address to continue</Description>
+```
+
+### With TextField
+
+```tsx
+<TextField>
+  <Label>Email</Label>
+  <Input placeholder="Enter your email" />
+  <Description>We'll never share your email with anyone else</Description>
+</TextField>
+```
+
+### With SearchField
+
+```tsx
+<SearchField>
+  <Label>Search</Label>
+  <SearchField.Group>
+    <SearchField.SearchIcon />
+    <SearchField.Input placeholder="Search..." />
+    <SearchField.ClearButton />
+  </SearchField.Group>
+  <Description>Enter at least 3 characters to search</Description>
+</SearchField>
+```
+
+### With NumberField
+
+```tsx
+<NumberField defaultValue={1024} minValue={0}>
+  <Label>Width</Label>
+  <NumberField.Group>
+    <NumberField.DecrementButton />
+    <NumberField.Input />
+    <NumberField.IncrementButton />
+  </NumberField.Group>
+  <Description>Enter the width in pixels</Description>
+</NumberField>
+```
+
+### With ComboBox
+
+```tsx
+<ComboBox>
+  <Label>Favorite Animal</Label>
+  <ComboBox.InputGroup>
+    <Input placeholder="Search animals..." />
+    <ComboBox.Trigger />
+  </ComboBox.InputGroup>
+  <ComboBox.Popover>
+    <ListBox>
+      <ListBox.Item id="cat">Cat</ListBox.Item>
+    </ListBox>
+  </ComboBox.Popover>
+  <Description>Search and select your favorite animal</Description>
+</ComboBox>
+```
+
+### Composition Pattern
+
+Description works with all form components:
+
+```tsx
+{/* With Checkbox */}
+<div className="flex gap-3">
+  <Checkbox className="mt-0.5" id="notifications">
+    <Checkbox.Indicator />
+  </Checkbox>
+  <div className="flex flex-col gap-1">
+    <Label htmlFor="notifications">Email notifications</Label>
+    <Description>Get notified when someone mentions you</Description>
+  </div>
+</div>
+
+{/* With Radio */}
+<RadioGroup>
+  <Label>Plan</Label>
+  <Radio value="free">Free</Radio>
+  <Radio value="pro">Pro</Radio>
+  <Description>Choose the plan that works for you</Description>
+</RadioGroup>
+```
+
+### Dynamic Content
+
+```tsx
+const [value, setValue] = useState("");
+
+<TextField value={value} onChange={setValue}>
+  <Label>Username</Label>
+  <Input />
+  <Description>
+    {value.length > 0
+      ? `${value.length} characters entered`
+      : "Enter a unique username"}
+  </Description>
+</TextField>
+```
+
+## API Reference
+
+### Description Props
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The description text content.
+</ParamField>
+
+Inherits all standard HTML text props and ARIA attributes.
+
+## Accessibility
+
+- Uses `slot="description"` for React Aria integration
+- Automatically associated with form controls via ARIA
+- Announced by screen readers when the field receives focus
+- Supports all standard ARIA attributes

@@ -1,0 +1,332 @@
+---
+title: 'Switch'
+description: 'A toggle switch component for binary on/off states with customizable appearance.'
+---
+
+## Installation
+
+```bash
+import { Switch, Label, Description } from '@heroui/react';
+```
+
+## Usage
+
+### Basic
+
+```jsx
+import { Switch, Label } from '@heroui/react';
+
+export default function App() {
+  return (
+    <Switch>
+      <Switch.Control>
+        <Switch.Thumb />
+      </Switch.Control>
+      <Switch.Content>
+        <Label className="text-sm">Enable notifications</Label>
+      </Switch.Content>
+    </Switch>
+  );
+}
+```
+
+### With Description
+
+```jsx
+import { Switch, Label, Description } from '@heroui/react';
+
+<Switch>
+  <Switch.Control>
+    <Switch.Thumb />
+  </Switch.Control>
+  <Switch.Content>
+    <Label className="text-sm">Public profile</Label>
+    <Description>Allow others to see your profile information</Description>
+  </Switch.Content>
+</Switch>
+```
+
+### Sizes
+
+```jsx
+<div className="flex gap-6">
+  <Switch size="sm">
+    <Switch.Control>
+      <Switch.Thumb />
+    </Switch.Control>
+    <Switch.Content>
+      <Label className="text-xs">Small</Label>
+    </Switch.Content>
+  </Switch>
+
+  <Switch size="md">
+    <Switch.Control>
+      <Switch.Thumb />
+    </Switch.Control>
+    <Switch.Content>
+      <Label className="text-sm">Medium</Label>
+    </Switch.Content>
+  </Switch>
+
+  <Switch size="lg">
+    <Switch.Control>
+      <Switch.Thumb />
+    </Switch.Control>
+    <Switch.Content>
+      <Label className="text-base">Large</Label>
+    </Switch.Content>
+  </Switch>
+</div>
+```
+
+### Default Selected
+
+```jsx
+<Switch defaultSelected>
+  <Switch.Control>
+    <Switch.Thumb />
+  </Switch.Control>
+  <Switch.Content>
+    <Label className="text-sm">Enable notifications</Label>
+  </Switch.Content>
+</Switch>
+```
+
+### Disabled
+
+```jsx
+<Switch isDisabled>
+  <Switch.Control>
+    <Switch.Thumb />
+  </Switch.Control>
+  <Switch.Content>
+    <Label className="text-sm">Enable notifications</Label>
+  </Switch.Content>
+</Switch>
+```
+
+### Without Label
+
+```jsx
+<Switch aria-label="Enable notifications">
+  <Switch.Control>
+    <Switch.Thumb />
+  </Switch.Control>
+</Switch>
+```
+
+### Label Position
+
+Place the label before the control:
+
+```jsx
+<Switch>
+  <Label className="text-sm">Enable notifications</Label>
+  <Switch.Control>
+    <Switch.Thumb />
+  </Switch.Control>
+</Switch>
+```
+
+### With Icon
+
+```jsx
+import { Switch, Label } from '@heroui/react';
+import { Icon } from '@iconify/react';
+
+<Switch>
+  {({ isSelected }) => (
+    <>
+      <Switch.Control>
+        <Switch.Thumb>
+          <Switch.Icon>
+            <Icon 
+              className="size-3" 
+              icon={isSelected ? 'gravity-ui:check' : 'gravity-ui:power'}
+            />
+          </Switch.Icon>
+        </Switch.Thumb>
+      </Switch.Control>
+      <Label className="text-sm">
+        {isSelected ? 'Enabled' : 'Disabled'}
+      </Label>
+    </>
+  )}
+</Switch>
+```
+
+## Switch Parts
+
+### Switch (Root)
+
+The root switch component.
+
+<ParamField path="size" type="string" default="md">
+  The size of the switch.
+  
+  Options: `sm` | `md` | `lg`
+</ParamField>
+
+<ParamField path="isSelected" type="boolean">
+  Whether the switch is on (controlled).
+</ParamField>
+
+<ParamField path="defaultSelected" type="boolean">
+  Whether the switch is on by default (uncontrolled).
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean">
+  Whether the switch is disabled.
+</ParamField>
+
+<ParamField path="onChange" type="function">
+  Handler called when the switch state changes.
+</ParamField>
+
+<ParamField path="children" type="ReactNode | function">
+  Switch content or render function.
+</ParamField>
+
+### Switch.Control
+
+The track/background of the switch.
+
+<ParamField path="className" type="string">
+  Custom CSS classes for the control.
+</ParamField>
+
+### Switch.Thumb
+
+The movable thumb/handle.
+
+<ParamField path="className" type="string">
+  Custom CSS classes for the thumb.
+</ParamField>
+
+### Switch.Icon
+
+Icon container within the thumb.
+
+<ParamField path="children" type="ReactNode">
+  The icon element.
+</ParamField>
+
+### Switch.Content
+
+Container for label and description.
+
+<ParamField path="children" type="ReactNode">
+  The content (typically Label and Description components).
+</ParamField>
+
+## Accessibility
+
+- Built on React Aria's `Switch` component
+- Keyboard navigation with Space and Enter keys
+- Focus management with visible focus rings
+- Screen reader support with proper ARIA attributes
+- When used without visible label, always provide `aria-label`
+
+## Examples
+
+### Controlled Switch
+
+```jsx
+import { Switch, Label } from '@heroui/react';
+import { useState } from 'react';
+
+function ControlledExample() {
+  const [isSelected, setIsSelected] = useState(false);
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Switch isSelected={isSelected} onChange={setIsSelected}>
+        <Switch.Control>
+          <Switch.Thumb />
+        </Switch.Control>
+        <Switch.Content>
+          <Label className="text-sm">Enable notifications</Label>
+        </Switch.Content>
+      </Switch>
+      <p className="text-sm text-muted">
+        Switch is {isSelected ? 'on' : 'off'}
+      </p>
+    </div>
+  );
+}
+```
+
+### Custom Styled Switch
+
+```jsx
+import { Switch } from '@heroui/react';
+import { Icon } from '@iconify/react';
+
+<Switch>
+  {({ isSelected }) => (
+    <>
+      <Switch.Control
+        className={`h-[31px] w-[51px] ${
+          isSelected 
+            ? 'bg-cyan-500 shadow-[0_0_12px_rgba(6,182,212,0.5)]' 
+            : 'bg-blue-500'
+        }`}
+      >
+        <Switch.Thumb
+          className={`size-[27px] bg-white ${
+            isSelected ? 'ms-[22px] shadow-lg' : 'shadow-sm'
+          }`}
+        >
+          <Switch.Icon>
+            <Icon
+              className={`size-4 ${
+                isSelected ? 'text-cyan-600' : 'text-blue-600'
+              }`}
+              icon={isSelected ? 'gravity-ui:check' : 'gravity-ui:power'}
+            />
+          </Switch.Icon>
+        </Switch.Thumb>
+      </Switch.Control>
+    </>
+  )}
+</Switch>
+```
+
+### Multiple Icon Variants
+
+```jsx
+import { Switch } from '@heroui/react';
+import { Icon } from '@iconify/react';
+
+<div className="flex gap-3">
+  <Switch defaultSelected size="lg">
+    {({ isSelected }) => (
+      <Switch.Control className={isSelected ? 'bg-green-500' : ''}>
+        <Switch.Thumb>
+          <Switch.Icon>
+            <Icon
+              className="size-3"
+              icon={isSelected ? 'gravity-ui:check' : 'gravity-ui:power'}
+            />
+          </Switch.Icon>
+        </Switch.Thumb>
+      </Switch.Control>
+    )}
+  </Switch>
+
+  <Switch defaultSelected size="lg">
+    {({ isSelected }) => (
+      <Switch.Control className={isSelected ? 'bg-purple-500' : ''}>
+        <Switch.Thumb>
+          <Switch.Icon>
+            <Icon
+              className="size-3"
+              icon={isSelected ? 'gravity-ui:bell-fill' : 'gravity-ui:bell-slash'}
+            />
+          </Switch.Icon>
+        </Switch.Thumb>
+      </Switch.Control>
+    )}
+  </Switch>
+</div>
+```

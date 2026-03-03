@@ -1,0 +1,279 @@
+---
+title: 'ScrollShadow'
+description: 'Add visual scroll indicators with fade or blur effects to scrollable containers'
+icon: 'arrows-up-down'
+---
+
+The ScrollShadow component adds visual indicators (shadows) to scrollable containers, showing users when there's more content available by scrolling. It supports both vertical and horizontal scrolling with customizable shadow effects.
+
+## Import
+
+```tsx
+import { ScrollShadow } from '@heroui/react';
+```
+
+## Usage
+
+### Basic ScrollShadow
+
+```tsx
+<ScrollShadow className="max-h-[240px] p-4">
+  <div className="space-y-4">
+    {Array.from({ length: 10 }).map((_, idx) => (
+      <p key={idx}>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      </p>
+    ))}
+  </div>
+</ScrollShadow>
+```
+
+### Vertical Scrolling
+
+The default orientation is vertical, showing shadows at the top and bottom:
+
+```tsx
+<ScrollShadow className="max-h-[240px] p-4" orientation="vertical">
+  <div className="space-y-4">
+    {/* Long content here */}
+  </div>
+</ScrollShadow>
+```
+
+### Horizontal Scrolling
+
+For horizontal scrolling, set the orientation to `horizontal`:
+
+```tsx
+<ScrollShadow className="p-4" orientation="horizontal">
+  <div className="flex gap-4">
+    {Array.from({ length: 10 }).map((_, idx) => (
+      <Card key={idx} className="min-w-[200px]">
+        <Card.Title>Item {idx + 1}</Card.Title>
+      </Card>
+    ))}
+  </div>
+</ScrollShadow>
+```
+
+### Hide Scrollbar
+
+You can hide the native scrollbar while keeping scroll functionality:
+
+```tsx
+<ScrollShadow hideScrollBar className="max-h-[240px] p-4">
+  <div className="space-y-4">
+    {/* Content */}
+  </div>
+</ScrollShadow>
+```
+
+### Custom Shadow Size
+
+Adjust the shadow size to make the effect more or less prominent:
+
+```tsx
+{/* Small shadow (20px) */}
+<ScrollShadow size={20} className="max-h-[200px] p-4">
+  {/* Content */}
+</ScrollShadow>
+
+{/* Default shadow (40px) */}
+<ScrollShadow className="max-h-[200px] p-4">
+  {/* Content */}
+</ScrollShadow>
+
+{/* Large shadow (80px) */}
+<ScrollShadow size={80} className="max-h-[200px] p-4">
+  {/* Content */}
+</ScrollShadow>
+```
+
+### With Card
+
+ScrollShadow works great inside Card components for scrollable content:
+
+```tsx
+<Card className="max-w-[400px]">
+  <Card.Header>
+    <Card.Title>Terms and Conditions</Card.Title>
+    <Card.Description>Please review before proceeding</Card.Description>
+  </Card.Header>
+  <Card.Content className="p-0">
+    <ScrollShadow className="h-[300px] px-4" size={80}>
+      {/* Long terms content */}
+    </ScrollShadow>
+  </Card.Content>
+  <Card.Footer className="mt-4 flex gap-2">
+    <Button variant="secondary">Cancel</Button>
+    <Button>Accept</Button>
+  </Card.Footer>
+</Card>
+```
+
+### Visibility Change Callback
+
+Track shadow visibility state with the `onVisibilityChange` callback:
+
+```tsx
+const [shadowState, setShadowState] = useState('none');
+
+<ScrollShadow
+  className="max-h-[240px] p-4"
+  onVisibilityChange={(visibility) => setShadowState(visibility)}
+>
+  {/* Content */}
+</ScrollShadow>
+
+<p>Current shadow state: {shadowState}</p>
+```
+
+## API Reference
+
+### ScrollShadow
+
+<ParamField path="orientation" type="string" default="vertical">
+  The scroll direction.
+  
+  Options: `"vertical"` | `"horizontal"`
+  
+  - **vertical**: Shows shadows at top and bottom
+  - **horizontal**: Shows shadows at left and right
+</ParamField>
+
+<ParamField path="variant" type="string" default="fade">
+  The shadow effect style.
+  
+  Options: `"fade"`
+  
+  - **fade**: Opacity-based fade effect (currently the only variant)
+</ParamField>
+
+<ParamField path="hideScrollBar" type="boolean" default={false}>
+  Whether to hide the native scrollbar.
+  
+  When `true`, the scrollbar is hidden but scroll functionality is preserved.
+</ParamField>
+
+<ParamField path="size" type="number" default={40}>
+  The shadow size in pixels.
+  
+  Controls how prominent the scroll shadows appear. Common values:
+  - Small: `20`
+  - Default: `40`
+  - Large: `80`
+</ParamField>
+
+<ParamField path="offset" type="number" default={0}>
+  The scroll offset before showing shadows (in pixels).
+  
+  Useful to add a threshold before the shadows appear.
+</ParamField>
+
+<ParamField path="visibility" type="string" default="auto">
+  Controlled shadow visibility state.
+  
+  Options: `"auto"` | `"both"` | `"top"` | `"bottom"` | `"left"` | `"right"` | `"none"`
+  
+  - **auto**: Automatically detect scroll position (default)
+  - **both**: Show shadows on both sides
+  - **top/bottom**: Show specific shadow (vertical)
+  - **left/right**: Show specific shadow (horizontal)
+  - **none**: Hide all shadows
+</ParamField>
+
+<ParamField path="isEnabled" type="boolean" default={true}>
+  Whether scroll shadow detection is enabled.
+  
+  Set to `false` to disable shadow detection and rendering.
+</ParamField>
+
+<ParamField path="onVisibilityChange" type="function">
+  Callback invoked when shadow visibility changes.
+  
+  ```tsx
+  (visibility: ScrollShadowVisibility) => void
+  ```
+  
+  Useful for tracking scroll state or triggering other actions.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the scroll container.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The scrollable content.
+</ParamField>
+
+## How It Works
+
+The ScrollShadow component uses the `useScrollShadow` hook to:
+
+1. Monitor scroll position using scroll events
+2. Detect container size changes with ResizeObserver
+3. Calculate when content is scrollable in each direction
+4. Update data attributes on the container for CSS styling
+5. Apply CSS shadows based on scroll state
+
+The shadow effects are implemented using:
+
+- CSS custom properties (`--scroll-shadow-size`)
+- Data attributes for state (`data-top-scroll`, `data-bottom-scroll`, etc.)
+- Pseudo-elements (`:before`, `:after`) for the shadow overlays
+- CSS gradients for the fade effect
+
+## Performance
+
+ScrollShadow is optimized for performance:
+
+- Uses `requestAnimationFrame` to batch DOM updates
+- Implements scroll event throttling with passive listeners
+- Caches previous state to avoid unnecessary renders
+- Only updates when scroll state actually changes
+- Cleans up event listeners and observers on unmount
+
+## Accessibility
+
+The ScrollShadow component:
+
+- Preserves native scroll behavior and keyboard navigation
+- Works with screen readers (content remains accessible)
+- Supports keyboard scrolling (arrow keys, page up/down, etc.)
+- Maintains focus management within scrollable areas
+- Includes `data-orientation` for assistive technologies
+
+## Best Practices
+
+- Use ScrollShadow on containers with overflow content
+- Set a fixed height or max-height on the container
+- Match shadow size to your design - larger shadows are more prominent
+- Consider hiding the scrollbar for cleaner aesthetics
+- Use the `onVisibilityChange` callback for scroll-based interactions
+- Test with various content lengths to ensure shadows work correctly
+- Avoid nesting multiple ScrollShadow components
+
+## Styling
+
+The ScrollShadow component uses BEM-style CSS classes:
+
+- `.scroll-shadow` - Base scroll container class
+- `.scroll-shadow--vertical` - Vertical orientation
+- `.scroll-shadow--horizontal` - Horizontal orientation
+- `.scroll-shadow--fade` - Fade effect variant
+- `.scroll-shadow--hide-scrollbar` - Hidden scrollbar
+
+State-based data attributes:
+
+- `[data-top-scroll="true"]` - Content scrollable upward
+- `[data-bottom-scroll="true"]` - Content scrollable downward
+- `[data-left-scroll="true"]` - Content scrollable left
+- `[data-right-scroll="true"]` - Content scrollable right
+- `[data-top-bottom-scroll="true"]` - Both vertical shadows
+- `[data-left-right-scroll="true"]` - Both horizontal shadows
+
+## Related Components
+
+- **Card** - Often contains ScrollShadow for scrollable content
+- **Modal** - May use ScrollShadow for long modal content
+- **Popover** - Can use ScrollShadow for scrollable dropdown content

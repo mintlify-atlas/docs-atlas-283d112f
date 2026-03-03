@@ -1,0 +1,429 @@
+---
+title: 'Select'
+description: 'A select component for choosing one or more options from a dropdown list.'
+---
+
+## Installation
+
+```bash
+import { Select, Label, ListBox } from '@heroui/react';
+```
+
+## Usage
+
+### Basic
+
+```jsx
+import { Select, Label, ListBox } from '@heroui/react';
+
+export default function App() {
+  return (
+    <Select className="w-[256px]" placeholder="Select one">
+      <Label>State</Label>
+      <Select.Trigger>
+        <Select.Value />
+        <Select.Indicator />
+      </Select.Trigger>
+      <Select.Popover>
+        <ListBox>
+          <ListBox.Item id="florida" textValue="Florida">
+            Florida
+            <ListBox.ItemIndicator />
+          </ListBox.Item>
+          <ListBox.Item id="california" textValue="California">
+            California
+            <ListBox.ItemIndicator />
+          </ListBox.Item>
+          <ListBox.Item id="texas" textValue="Texas">
+            Texas
+            <ListBox.ItemIndicator />
+          </ListBox.Item>
+        </ListBox>
+      </Select.Popover>
+    </Select>
+  );
+}
+```
+
+### Variants
+
+```jsx
+<Select variant="primary" className="w-[256px]" placeholder="Select one">
+  <Label>Primary variant</Label>
+  <Select.Trigger>
+    <Select.Value />
+    <Select.Indicator />
+  </Select.Trigger>
+  <Select.Popover>
+    <ListBox>
+      <ListBox.Item id="option1" textValue="Option 1">
+        Option 1
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+    </ListBox>
+  </Select.Popover>
+</Select>
+
+<Select variant="secondary" className="w-[256px]" placeholder="Select one">
+  <Label>Secondary variant</Label>
+  <Select.Trigger>
+    <Select.Value />
+    <Select.Indicator />
+  </Select.Trigger>
+  <Select.Popover>
+    <ListBox>
+      <ListBox.Item id="option1" textValue="Option 1">
+        Option 1
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+    </ListBox>
+  </Select.Popover>
+</Select>
+```
+
+### Full Width
+
+```jsx
+<Select fullWidth placeholder="Select one">
+  <Label>State</Label>
+  <Select.Trigger>
+    <Select.Value />
+    <Select.Indicator />
+  </Select.Trigger>
+  <Select.Popover>
+    <ListBox>
+      <ListBox.Item id="florida" textValue="Florida">
+        Florida
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+    </ListBox>
+  </Select.Popover>
+</Select>
+```
+
+### With Description
+
+```jsx
+import { Select, Label, Description, ListBox } from '@heroui/react';
+
+<Select className="w-[256px]" placeholder="Select one">
+  <Label>State</Label>
+  <Select.Trigger>
+    <Select.Value />
+    <Select.Indicator />
+  </Select.Trigger>
+  <Select.Popover>
+    <ListBox>
+      <ListBox.Item id="florida" textValue="Florida">
+        Florida
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+    </ListBox>
+  </Select.Popover>
+  <Description>Select your state of residence</Description>
+</Select>
+```
+
+### Multiple Selection
+
+```jsx
+<Select 
+  className="w-[256px]" 
+  placeholder="Select countries" 
+  selectionMode="multiple"
+>
+  <Label>Countries to Visit</Label>
+  <Select.Trigger>
+    <Select.Value />
+    <Select.Indicator />
+  </Select.Trigger>
+  <Select.Popover>
+    <ListBox selectionMode="multiple">
+      <ListBox.Item id="japan" textValue="Japan">
+        Japan
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+      <ListBox.Item id="france" textValue="France">
+        France
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+      <ListBox.Item id="italy" textValue="Italy">
+        Italy
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+    </ListBox>
+  </Select.Popover>
+</Select>
+```
+
+### With Sections
+
+```jsx
+import { Select, Label, ListBox, Header, Separator } from '@heroui/react';
+
+<Select className="w-[256px]" placeholder="Select a country">
+  <Label>Country</Label>
+  <Select.Trigger>
+    <Select.Value />
+    <Select.Indicator />
+  </Select.Trigger>
+  <Select.Popover>
+    <ListBox>
+      <ListBox.Section>
+        <Header>North America</Header>
+        <ListBox.Item id="usa" textValue="United States">
+          United States
+          <ListBox.ItemIndicator />
+        </ListBox.Item>
+        <ListBox.Item id="canada" textValue="Canada">
+          Canada
+          <ListBox.ItemIndicator />
+        </ListBox.Item>
+      </ListBox.Section>
+      <Separator />
+      <ListBox.Section>
+        <Header>Europe</Header>
+        <ListBox.Item id="uk" textValue="United Kingdom">
+          United Kingdom
+          <ListBox.ItemIndicator />
+        </ListBox.Item>
+        <ListBox.Item id="france" textValue="France">
+          France
+          <ListBox.ItemIndicator />
+        </ListBox.Item>
+      </ListBox.Section>
+    </ListBox>
+  </Select.Popover>
+</Select>
+```
+
+### Disabled Options
+
+```jsx
+<Select 
+  className="w-[256px]" 
+  disabledKeys={['cat', 'kangaroo']} 
+  placeholder="Select an animal"
+>
+  <Label>Animal</Label>
+  <Select.Trigger>
+    <Select.Value />
+    <Select.Indicator />
+  </Select.Trigger>
+  <Select.Popover>
+    <ListBox>
+      <ListBox.Item id="dog" textValue="Dog">
+        Dog
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+      <ListBox.Item id="cat" textValue="Cat">
+        Cat
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+      <ListBox.Item id="bird" textValue="Bird">
+        Bird
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+    </ListBox>
+  </Select.Popover>
+</Select>
+```
+
+### Custom Indicator
+
+```jsx
+import { Select, Label, ListBox } from '@heroui/react';
+import { Icon } from '@iconify/react';
+
+<Select className="w-[256px]" placeholder="Select one">
+  <Label>State</Label>
+  <Select.Trigger>
+    <Select.Value />
+    <Select.Indicator className="size-3">
+      <Icon icon="gravity-ui:chevrons-expand-vertical" />
+    </Select.Indicator>
+  </Select.Trigger>
+  <Select.Popover>
+    <ListBox>
+      <ListBox.Item id="florida" textValue="Florida">
+        Florida
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+    </ListBox>
+  </Select.Popover>
+</Select>
+```
+
+## Select Parts
+
+### Select (Root)
+
+The root select component.
+
+<ParamField path="variant" type="string" default="primary">
+  The visual style variant.
+  
+  Options: `primary` | `secondary`
+</ParamField>
+
+<ParamField path="fullWidth" type="boolean" default="false">
+  Whether the select should take the full width of its container.
+</ParamField>
+
+<ParamField path="placeholder" type="string">
+  Placeholder text when no option is selected.
+</ParamField>
+
+<ParamField path="value" type="Key">
+  The controlled selected value.
+</ParamField>
+
+<ParamField path="defaultValue" type="Key">
+  The default selected value (uncontrolled).
+</ParamField>
+
+<ParamField path="onChange" type="function">
+  Handler called when the selection changes.
+</ParamField>
+
+<ParamField path="selectionMode" type="string" default="single">
+  Whether to allow single or multiple selection.
+  
+  Options: `single` | `multiple`
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean">
+  Whether the select is disabled.
+</ParamField>
+
+<ParamField path="isRequired" type="boolean">
+  Whether a selection is required.
+</ParamField>
+
+<ParamField path="disabledKeys" type="Key[]">
+  The keys of disabled options.
+</ParamField>
+
+### Select.Trigger
+
+The button that opens the select popover.
+
+<ParamField path="children" type="ReactNode">
+  The trigger content (typically Select.Value and Select.Indicator).
+</ParamField>
+
+### Select.Value
+
+Displays the selected value(s).
+
+<ParamField path="children" type="function">
+  Optional render function for custom value display.
+</ParamField>
+
+### Select.Indicator
+
+The dropdown indicator icon.
+
+<ParamField path="children" type="ReactNode">
+  Custom indicator icon.
+</ParamField>
+
+### Select.Popover
+
+The popover container for the options list.
+
+<ParamField path="placement" type="string" default="bottom">
+  The placement of the popover relative to the trigger.
+</ParamField>
+
+## Accessibility
+
+- Built on React Aria's `Select` component
+- Keyboard navigation with arrow keys
+- Type-ahead to find options
+- Focus management
+- Screen reader support with proper ARIA attributes
+- Form integration support
+
+## Examples
+
+### Controlled Select
+
+```jsx
+import { Select, Label, ListBox } from '@heroui/react';
+import { useState } from 'react';
+
+function ControlledExample() {
+  const [value, setValue] = useState('california');
+
+  return (
+    <div className="space-y-2">
+      <Select
+        className="w-[256px]"
+        placeholder="Select a state"
+        value={value}
+        onChange={setValue}
+      >
+        <Label>State (controlled)</Label>
+        <Select.Trigger>
+          <Select.Value />
+          <Select.Indicator />
+        </Select.Trigger>
+        <Select.Popover>
+          <ListBox>
+            <ListBox.Item id="california" textValue="California">
+              California
+              <ListBox.ItemIndicator />
+            </ListBox.Item>
+            <ListBox.Item id="texas" textValue="Texas">
+              Texas
+              <ListBox.ItemIndicator />
+            </ListBox.Item>
+            <ListBox.Item id="florida" textValue="Florida">
+              Florida
+              <ListBox.ItemIndicator />
+            </ListBox.Item>
+          </ListBox>
+        </Select.Popover>
+      </Select>
+      <p className="text-sm text-muted">Selected: {value}</p>
+    </div>
+  );
+}
+```
+
+### Custom Value Display
+
+```jsx
+import { Select, Label, ListBox, Avatar } from '@heroui/react';
+
+<Select className="w-[256px]" placeholder="Select a user">
+  <Label>User</Label>
+  <Select.Trigger>
+    <Select.Value>
+      {({ defaultChildren, isPlaceholder, state }) => {
+        if (isPlaceholder || state.selectedItems.length === 0) {
+          return defaultChildren;
+        }
+
+        const selectedItem = state.selectedItems[0];
+        
+        return (
+          <div className="flex items-center gap-2">
+            <Avatar className="size-4" size="sm">
+              <Avatar.Image src={selectedItem.avatarUrl} />
+            </Avatar>
+            <span>{selectedItem.name}</span>
+          </div>
+        );
+      }}
+    </Select.Value>
+    <Select.Indicator />
+  </Select.Trigger>
+  <Select.Popover>
+    <ListBox>
+      {/* ListBox items */}
+    </ListBox>
+  </Select.Popover>
+</Select>
+```

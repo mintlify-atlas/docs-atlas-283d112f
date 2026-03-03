@@ -1,0 +1,190 @@
+---
+title: "Link"
+description: "A styled hyperlink component with external link indicator support"
+icon: "link"
+---
+
+## Overview
+
+The Link component provides accessible and styled hyperlinks with support for external link indicators. Built on React Aria Components, it ensures proper keyboard navigation and screen reader support.
+
+## Import
+
+```tsx
+import { Link } from "@heroui/react";
+```
+
+## Usage
+
+### Basic Link
+
+```tsx
+<Link href="#">
+  Call to action
+  <Link.Icon />
+</Link>
+```
+
+### External Link
+
+```tsx
+<Link href="https://heroui.com" target="_blank" rel="noopener noreferrer">
+  Visit HeroUI
+  <Link.Icon />
+</Link>
+```
+
+### Link without Icon
+
+```tsx
+<Link href="#">
+  Simple link without icon
+</Link>
+```
+
+### Custom Icon
+
+```tsx
+<Link href="#">
+  External Link
+  <Link.Icon>
+    <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+      <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5Z" />
+    </svg>
+  </Link.Icon>
+</Link>
+```
+
+### Icon Placement
+
+```tsx
+{/* Icon at end (default) */}
+<Link href="#">
+  Icon at end
+  <Link.Icon />
+</Link>
+
+{/* Icon at start */}
+<Link href="#">
+  <Link.Icon />
+  Icon at start
+</Link>
+```
+
+### Disabled State
+
+```tsx
+<Link href="#" isDisabled>
+  Disabled link
+  <Link.Icon />
+</Link>
+```
+
+### Underline Variants
+
+```tsx
+{/* Always visible underline */}
+<Link className="underline" href="#">
+  Underline always visible
+</Link>
+
+{/* Underline on hover */}
+<Link className="no-underline hover:underline" href="#">
+  Hover to see underline
+</Link>
+
+{/* No underline */}
+<Link className="no-underline" href="#">
+  No underline
+</Link>
+
+{/* Custom underline offset */}
+<Link className="underline-offset-4" href="#">
+  Custom offset
+</Link>
+```
+
+### Styled as Button
+
+```tsx
+import { buttonVariants } from "@heroui/react";
+
+<Link
+  href="https://heroui.com"
+  target="_blank"
+  rel="noopener noreferrer"
+  className={buttonVariants({
+    variant: "tertiary",
+    size: "md",
+    className: "gap-0 px-3 py-0.5 no-underline",
+  })}
+>
+  HeroUI
+  <Link.Icon className="h-2 w-2" />
+</Link>
+```
+
+## API Reference
+
+### Link (Root)
+
+The main link component.
+
+<ParamField path="href" type="string" required>
+  The URL the link points to.
+</ParamField>
+
+<ParamField path="target" type="string">
+  Where to open the linked document. Common values: `_blank`, `_self`.
+</ParamField>
+
+<ParamField path="rel" type="string">
+  The relationship between the current and linked document. Use `noopener noreferrer` with `target="_blank"`.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the link is disabled.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the link.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The content of the link.
+</ParamField>
+
+### Link.Icon
+
+Optional icon indicator for external or special links.
+
+<ParamField path="children" type="ReactNode">
+  Custom icon to display. If not provided, shows the default external link icon.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the icon.
+</ParamField>
+
+## Accessibility
+
+- Built on React Aria Components for full keyboard navigation
+- Proper focus management with visible focus indicators
+- Screen reader support with correct ARIA attributes
+- Disabled state properly announced to assistive technologies
+- External links should use `rel="noopener noreferrer"` for security
+
+## Styling
+
+The Link component uses Tailwind CSS for styling. You can customize its appearance using:
+
+- The `className` prop for custom styles
+- Tailwind utility classes for underlines, colors, and spacing
+- The `linkVariants` function for consistent variant-based styling
+
+### Default Styles
+
+- Text color inherits or uses accent colors
+- Underline by default (customizable)
+- Hover and focus states with opacity changes
+- Smooth transitions for interactive states

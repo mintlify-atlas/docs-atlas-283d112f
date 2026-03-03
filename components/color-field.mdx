@@ -1,0 +1,324 @@
+---
+title: "Color Field"
+description: "A text input field component for entering color values in various formats (hex, rgb, hsl)."
+---
+
+## Installation
+
+```bash
+npm install @heroui/react
+```
+
+## Import
+
+```tsx
+import { ColorField } from "@heroui/react";
+```
+
+## Usage
+
+ColorField allows users to enter color values as text in hex, RGB, HSL, or other supported color formats.
+
+### Default
+
+```tsx
+import { ColorField, ColorSwatch, Label } from "@heroui/react";
+import { parseColor } from "react-aria-components";
+import { useState } from "react";
+
+export default function Example() {
+  const [color, setColor] = useState(parseColor("#0485F7"));
+
+  return (
+    <ColorField className="w-[280px]" name="color" value={color} onChange={setColor}>
+      <Label>Color</Label>
+      <ColorField.Group>
+        <ColorField.Prefix>
+          <ColorSwatch color={color} size="xs" />
+        </ColorField.Prefix>
+        <ColorField.Input />
+      </ColorField.Group>
+    </ColorField>
+  );
+}
+```
+
+### Variants
+
+```tsx
+import { ColorField, Label } from "@heroui/react";
+import { parseColor } from "react-aria-components";
+
+export default function Example() {
+  return (
+    <div className="flex flex-col gap-4">
+      <ColorField className="w-[280px]" defaultValue={parseColor("#0485F7")}>
+        <Label>Primary variant</Label>
+        <ColorField.Group variant="primary">
+          <ColorField.Input />
+        </ColorField.Group>
+      </ColorField>
+
+      <ColorField className="w-[280px]" defaultValue={parseColor("#F43F5E")}>
+        <Label>Secondary variant</Label>
+        <ColorField.Group variant="secondary">
+          <ColorField.Input />
+        </ColorField.Group>
+      </ColorField>
+    </div>
+  );
+}
+```
+
+### Full Width
+
+```tsx
+import { ColorField, Label } from "@heroui/react";
+import { parseColor } from "react-aria-components";
+
+export default function Example() {
+  return (
+    <ColorField fullWidth defaultValue={parseColor("#10B981")}>
+      <Label>Brand Color</Label>
+      <ColorField.Group>
+        <ColorField.Input />
+      </ColorField.Group>
+    </ColorField>
+  );
+}
+```
+
+### With Description
+
+```tsx
+import { ColorField, Label, Description } from "@heroui/react";
+import { parseColor } from "react-aria-components";
+
+export default function Example() {
+  return (
+    <ColorField className="w-[280px]" defaultValue={parseColor("#3B82F6")}>
+      <Label>Primary Color</Label>
+      <ColorField.Group>
+        <ColorField.Input />
+      </ColorField.Group>
+      <Description>Enter your brand's primary color</Description>
+    </ColorField>
+  );
+}
+```
+
+### Channel Editing
+
+You can edit individual color channels:
+
+```tsx
+import { ColorField, Label } from "@heroui/react";
+import { parseColor } from "react-aria-components";
+import { useState } from "react";
+
+export default function Example() {
+  const [color, setColor] = useState(parseColor("#7F007F"));
+
+  return (
+    <div className="flex gap-4">
+      <ColorField
+        channel="hue"
+        colorSpace="hsl"
+        value={color}
+        onChange={setColor}
+      >
+        <Label>Hue</Label>
+        <ColorField.Group>
+          <ColorField.Input />
+        </ColorField.Group>
+      </ColorField>
+
+      <ColorField
+        channel="saturation"
+        colorSpace="hsl"
+        value={color}
+        onChange={setColor}
+      >
+        <Label>Saturation</Label>
+        <ColorField.Group>
+          <ColorField.Input />
+          <ColorField.Suffix>
+            <span className="text-sm text-muted">%</span>
+          </ColorField.Suffix>
+        </ColorField.Group>
+      </ColorField>
+
+      <ColorField
+        channel="lightness"
+        colorSpace="hsl"
+        value={color}
+        onChange={setColor}
+      >
+        <Label>Lightness</Label>
+        <ColorField.Group>
+          <ColorField.Input />
+          <ColorField.Suffix>
+            <span className="text-sm text-muted">%</span>
+          </ColorField.Suffix>
+        </ColorField.Group>
+      </ColorField>
+    </div>
+  );
+}
+```
+
+### Required
+
+```tsx
+import { ColorField, Label } from "@heroui/react";
+
+export default function Example() {
+  return (
+    <ColorField isRequired className="w-[280px]">
+      <Label>Brand Color</Label>
+      <ColorField.Group>
+        <ColorField.Input placeholder="#000000" />
+      </ColorField.Group>
+    </ColorField>
+  );
+}
+```
+
+### Invalid
+
+```tsx
+import { ColorField, Label, FieldError } from "@heroui/react";
+
+export default function Example() {
+  return (
+    <ColorField isInvalid isRequired className="w-[280px]">
+      <Label>Color</Label>
+      <ColorField.Group>
+        <ColorField.Input placeholder="#000000" />
+      </ColorField.Group>
+      <FieldError>Please enter a valid hex color</FieldError>
+    </ColorField>
+  );
+}
+```
+
+### Disabled
+
+```tsx
+import { ColorField, Label, Description } from "@heroui/react";
+import { parseColor } from "react-aria-components";
+
+export default function Example() {
+  return (
+    <ColorField isDisabled className="w-[280px]" defaultValue={parseColor("#0485F7")}>
+      <Label>Color</Label>
+      <ColorField.Group>
+        <ColorField.Input />
+      </ColorField.Group>
+      <Description>This color field is disabled</Description>
+    </ColorField>
+  );
+}
+```
+
+## Components
+
+- **ColorField** - Root component that manages the field state
+- **ColorField.Group** - Container for input and prefix/suffix elements
+- **ColorField.Input** - Text input element
+- **ColorField.Prefix** - Content before the input (e.g., color swatch)
+- **ColorField.Suffix** - Content after the input (e.g., unit labels)
+
+## API Reference
+
+### ColorField Props
+
+<ParamField path="defaultValue" type="string | Color">
+  The default color value (uncontrolled).
+</ParamField>
+
+<ParamField path="value" type="string | Color">
+  The current color value (controlled).
+</ParamField>
+
+<ParamField path="onChange" type="(color: Color | null) => void">
+  Handler called when the color changes.
+</ParamField>
+
+<ParamField path="channel" type="ColorChannel">
+  The specific color channel to edit (optional).
+</ParamField>
+
+<ParamField path="colorSpace" type="'rgb' | 'hsl' | 'hsb'">
+  The color space to use when editing a specific channel.
+</ParamField>
+
+<ParamField path="isRequired" type="boolean" default="false">
+  Whether the field is required.
+</ParamField>
+
+<ParamField path="isInvalid" type="boolean" default="false">
+  Whether the field is in an invalid state.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the field is disabled.
+</ParamField>
+
+<ParamField path="fullWidth" type="boolean" default="false">
+  Whether the field should take full width.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS class for the field container.
+</ParamField>
+
+### ColorField.Group Props
+
+<ParamField path="variant" type="'primary' | 'secondary'" default="primary">
+  The visual variant of the input group.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS class for the group element.
+</ParamField>
+
+### ColorField.Input Props
+
+<ParamField path="placeholder" type="string">
+  Placeholder text for the input.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS class for the input element.
+</ParamField>
+
+### ColorField.Prefix / Suffix Props
+
+<ParamField path="children" type="ReactNode">
+  Content to display in the prefix or suffix area.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS class for the prefix/suffix element.
+</ParamField>
+
+## Supported Color Formats
+
+- Hex: `#RGB`, `#RRGGBB`, `#RRGGBBAA`
+- RGB: `rgb(r, g, b)`, `rgba(r, g, b, a)`
+- HSL: `hsl(h, s%, l%)`, `hsla(h, s%, l%, a)`
+- HSB: `hsb(h, s%, b%)`
+- Color names: `red`, `blue`, etc.
+
+## Accessibility
+
+- Built on React Aria Components ColorField primitive
+- Full keyboard support
+- Screen reader announcements for validation states
+- Proper ARIA labels and descriptions
+- Form integration support
+
+## Examples
+
+For more examples and use cases, check the [Storybook stories](https://github.com/heroui/heroui/blob/main/packages/react/src/components/color-field/color-field.stories.tsx).

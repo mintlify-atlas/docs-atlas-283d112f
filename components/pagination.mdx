@@ -1,0 +1,377 @@
+---
+title: "Pagination"
+description: "Navigate through multiple pages of content with page numbers and controls"
+icon: "ellipsis"
+---
+
+## Overview
+
+Pagination helps users navigate through large sets of data split across multiple pages. It provides controls for moving between pages and shows the current position in the data set.
+
+## Import
+
+```tsx
+import { Pagination } from "@heroui/react";
+```
+
+## Usage
+
+### Basic Pagination
+
+```tsx
+<Pagination>
+  <Pagination.Content>
+    <Pagination.Item>
+      <Pagination.Previous>
+        <Pagination.PreviousIcon />
+        Previous
+      </Pagination.Previous>
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Link>1</Pagination.Link>
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Link isActive>2</Pagination.Link>
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Link>3</Pagination.Link>
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Next>
+        Next
+        <Pagination.NextIcon />
+      </Pagination.Next>
+    </Pagination.Item>
+  </Pagination.Content>
+</Pagination>
+```
+
+### With Ellipsis
+
+```tsx
+<Pagination>
+  <Pagination.Content>
+    <Pagination.Item>
+      <Pagination.Previous>
+        <Pagination.PreviousIcon />
+      </Pagination.Previous>
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Link>1</Pagination.Link>
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Ellipsis />
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Link>5</Pagination.Link>
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Link isActive>6</Pagination.Link>
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Link>7</Pagination.Link>
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Ellipsis />
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Link>20</Pagination.Link>
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Next>
+        <Pagination.NextIcon />
+      </Pagination.Next>
+    </Pagination.Item>
+  </Pagination.Content>
+</Pagination>
+```
+
+### With Summary
+
+```tsx
+<Pagination>
+  <Pagination.Summary>Showing 1-10 of 100 results</Pagination.Summary>
+  <Pagination.Content>
+    <Pagination.Item>
+      <Pagination.Previous>
+        <Pagination.PreviousIcon />
+      </Pagination.Previous>
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Link isActive>1</Pagination.Link>
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Link>2</Pagination.Link>
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Link>3</Pagination.Link>
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Next>
+        <Pagination.NextIcon />
+      </Pagination.Next>
+    </Pagination.Item>
+  </Pagination.Content>
+</Pagination>
+```
+
+### Controlled Pagination
+
+```tsx
+import { useState } from "react";
+
+function PaginationExample() {
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = 10;
+
+  return (
+    <Pagination>
+      <Pagination.Content>
+        <Pagination.Item>
+          <Pagination.Previous
+            isDisabled={currentPage === 1}
+            onPress={() => setCurrentPage(currentPage - 1)}
+          >
+            <Pagination.PreviousIcon />
+          </Pagination.Previous>
+        </Pagination.Item>
+        {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+          <Pagination.Item key={page}>
+            <Pagination.Link
+              isActive={page === currentPage}
+              onPress={() => setCurrentPage(page)}
+            >
+              {page}
+            </Pagination.Link>
+          </Pagination.Item>
+        ))}
+        <Pagination.Item>
+          <Pagination.Next
+            isDisabled={currentPage === totalPages}
+            onPress={() => setCurrentPage(currentPage + 1)}
+          >
+            <Pagination.NextIcon />
+          </Pagination.Next>
+        </Pagination.Item>
+      </Pagination.Content>
+    </Pagination>
+  );
+}
+```
+
+### Size Variants
+
+```tsx
+{/* Small */}
+<Pagination size="sm">
+  {/* ... */}
+</Pagination>
+
+{/* Medium (default) */}
+<Pagination size="md">
+  {/* ... */}
+</Pagination>
+
+{/* Large */}
+<Pagination size="lg">
+  {/* ... */}
+</Pagination>
+```
+
+### Custom Icons
+
+```tsx
+<Pagination>
+  <Pagination.Content>
+    <Pagination.Item>
+      <Pagination.Previous>
+        <Pagination.PreviousIcon>
+          <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" />
+          </svg>
+        </Pagination.PreviousIcon>
+      </Pagination.Previous>
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Link isActive>1</Pagination.Link>
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Next>
+        <Pagination.NextIcon>
+          <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" />
+          </svg>
+        </Pagination.NextIcon>
+      </Pagination.Next>
+    </Pagination.Item>
+  </Pagination.Content>
+</Pagination>
+```
+
+## API Reference
+
+### Pagination (Root)
+
+The root pagination container.
+
+<ParamField path="size" type="'sm' | 'md' | 'lg'" default="'md'">
+  The size of the pagination controls.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The pagination content and controls.
+</ParamField>
+
+### Pagination.Summary
+
+Displays summary information about the current page.
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The summary text content.
+</ParamField>
+
+### Pagination.Content
+
+Container for pagination items.
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The pagination items.
+</ParamField>
+
+### Pagination.Item
+
+Wrapper for individual pagination elements.
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The pagination element (Link, Previous, Next, or Ellipsis).
+</ParamField>
+
+### Pagination.Link
+
+Clickable page number link.
+
+<ParamField path="isActive" type="boolean" default="false">
+  Whether this page is currently active.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the link is disabled.
+</ParamField>
+
+<ParamField path="onPress" type="() => void">
+  Handler called when the link is pressed.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The page number or label.
+</ParamField>
+
+### Pagination.Previous
+
+Previous page button.
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the button is disabled.
+</ParamField>
+
+<ParamField path="onPress" type="() => void">
+  Handler called when the button is pressed.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The button content (typically icon and/or text).
+</ParamField>
+
+### Pagination.PreviousIcon
+
+Icon for the previous button.
+
+<ParamField path="children" type="ReactNode">
+  Custom icon. Defaults to chevron left icon.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+### Pagination.Next
+
+Next page button.
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the button is disabled.
+</ParamField>
+
+<ParamField path="onPress" type="() => void">
+  Handler called when the button is pressed.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The button content (typically icon and/or text).
+</ParamField>
+
+### Pagination.NextIcon
+
+Icon for the next button.
+
+<ParamField path="children" type="ReactNode">
+  Custom icon. Defaults to chevron right icon.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+### Pagination.Ellipsis
+
+Ellipsis indicator for skipped pages.
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+## Accessibility
+
+- Uses semantic `<nav>` element with proper ARIA labels
+- Current page marked with `aria-current="page"`
+- Keyboard navigation with Tab key
+- Disabled states properly announced
+- Screen readers announce page numbers and navigation
+
+## Best Practices
+
+- Show 5-7 page numbers at most for better usability
+- Use ellipsis to indicate skipped pages
+- Always show first and last page numbers
+- Disable Previous/Next buttons at boundaries
+- Include a summary showing total results when helpful
+- Consider infinite scroll for mobile interfaces
+- Show loading states during page transitions

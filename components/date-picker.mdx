@@ -1,0 +1,350 @@
+---
+title: DatePicker
+description: A component that combines a date input field with a calendar popover for selecting dates.
+---
+
+## Import
+
+```tsx
+import { DatePicker } from "@heroui/react";
+import { DateField } from "@heroui/react";
+import { Calendar } from "@heroui/react";
+```
+
+## Usage
+
+```tsx
+<DatePicker name="date" className="w-64">
+  <Label>Date</Label>
+  <DateField.Group fullWidth>
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateField.Suffix>
+      <DatePicker.Trigger>
+        <DatePicker.TriggerIndicator />
+      </DatePicker.Trigger>
+    </DateField.Suffix>
+  </DateField.Group>
+  <DatePicker.Popover>
+    <Calendar aria-label="Selected date">
+      <Calendar.Header>
+        <Calendar.YearPickerTrigger>
+          <Calendar.YearPickerTriggerHeading />
+          <Calendar.YearPickerTriggerIndicator />
+        </Calendar.YearPickerTrigger>
+        <Calendar.NavButton slot="previous" />
+        <Calendar.NavButton slot="next" />
+      </Calendar.Header>
+      <Calendar.Grid>
+        <Calendar.GridHeader>
+          {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+        </Calendar.GridHeader>
+        <Calendar.GridBody>
+          {(date) => <Calendar.Cell date={date} />}
+        </Calendar.GridBody>
+      </Calendar.Grid>
+      <Calendar.YearPickerGrid>
+        <Calendar.YearPickerGridBody>
+          {({ year }) => <Calendar.YearPickerCell year={year} />}
+        </Calendar.YearPickerGridBody>
+      </Calendar.YearPickerGrid>
+    </Calendar>
+  </DatePicker.Popover>
+</DatePicker>
+```
+
+## Examples
+
+### Controlled
+
+```tsx
+import { useState } from "react";
+import { DateValue } from "react-aria-components";
+import { today, getLocalTimeZone } from "@internationalized/date";
+
+const [value, setValue] = useState<DateValue | null>(today(getLocalTimeZone()));
+
+<DatePicker name="date" value={value} onChange={setValue}>
+  <Label>Date</Label>
+  <DateField.Group fullWidth>
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateField.Suffix>
+      <DatePicker.Trigger>
+        <DatePicker.TriggerIndicator />
+      </DatePicker.Trigger>
+    </DateField.Suffix>
+  </DateField.Group>
+  <Description>Current value: {value ? value.toString() : "(empty)"}</Description>
+  <DatePicker.Popover>
+    <Calendar aria-label="Selected date">
+      {/* Calendar content */}
+    </Calendar>
+  </DatePicker.Popover>
+</DatePicker>
+```
+
+### Disabled
+
+```tsx
+import { today, getLocalTimeZone } from "@internationalized/date";
+
+<DatePicker isDisabled name="date" value={today(getLocalTimeZone())} className="w-64">
+  <Label>Date</Label>
+  <DateField.Group fullWidth>
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateField.Suffix>
+      <DatePicker.Trigger>
+        <DatePicker.TriggerIndicator />
+      </DatePicker.Trigger>
+    </DateField.Suffix>
+  </DateField.Group>
+  <DatePicker.Popover>
+    <Calendar aria-label="Selected date">
+      {/* Calendar content */}
+    </Calendar>
+  </DatePicker.Popover>
+</DatePicker>
+```
+
+### With Validation
+
+```tsx
+import { useState } from "react";
+import { today, getLocalTimeZone } from "@internationalized/date";
+
+const [value, setValue] = useState<DateValue | null>(null);
+const currentDate = today(getLocalTimeZone());
+const isInvalid = value != null && value.compare(currentDate) < 0;
+
+<DatePicker
+  isRequired
+  name="date"
+  value={value}
+  onChange={setValue}
+  isInvalid={isInvalid}
+  minValue={currentDate}
+  className="w-64"
+>
+  <Label>Appointment date</Label>
+  <DateField.Group fullWidth>
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateField.Suffix>
+      <DatePicker.Trigger>
+        <DatePicker.TriggerIndicator />
+      </DatePicker.Trigger>
+    </DateField.Suffix>
+  </DateField.Group>
+  {isInvalid ? (
+    <FieldError>Date must be today or in the future.</FieldError>
+  ) : (
+    <Description>Select a date from today onward.</Description>
+  )}
+  <DatePicker.Popover>
+    <Calendar aria-label="Selected date">
+      {/* Calendar content */}
+    </Calendar>
+  </DatePicker.Popover>
+</DatePicker>
+```
+
+### With Custom Indicator
+
+```tsx
+import { Icon } from "@iconify/react";
+
+<DatePicker name="date" className="w-64">
+  <Label>Date</Label>
+  <DateField.Group fullWidth>
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateField.Suffix>
+      <DatePicker.Trigger>
+        <DatePicker.TriggerIndicator>
+          <Icon className="size-4" icon="gravity-ui:chevron-down" />
+        </DatePicker.TriggerIndicator>
+      </DatePicker.Trigger>
+    </DateField.Suffix>
+  </DateField.Group>
+  <Description>Use a custom trigger icon while keeping DatePicker behavior.</Description>
+  <DatePicker.Popover>
+    <Calendar aria-label="Selected date">
+      {/* Calendar content */}
+    </Calendar>
+  </DatePicker.Popover>
+</DatePicker>
+```
+
+### Form Example
+
+```tsx
+import { useState } from "react";
+import { today, getLocalTimeZone } from "@internationalized/date";
+
+const [value, setValue] = useState<DateValue | null>(null);
+const [isSubmitting, setIsSubmitting] = useState(false);
+const currentDate = today(getLocalTimeZone());
+const isInvalid = value != null && value.compare(currentDate) < 0;
+
+const handleSubmit = (e: React.FormEvent) => {
+  e.preventDefault();
+  if (!value || isInvalid) return;
+  setIsSubmitting(true);
+  // Submit logic
+};
+
+<Form className="flex w-64 flex-col gap-3" onSubmit={handleSubmit}>
+  <DatePicker
+    isRequired
+    name="appointmentDate"
+    value={value}
+    onChange={setValue}
+    isInvalid={isInvalid}
+    minValue={currentDate}
+  >
+    <Label>Appointment date</Label>
+    <DateField.Group fullWidth>
+      <DateField.Input>
+        {(segment) => <DateField.Segment segment={segment} />}
+      </DateField.Input>
+      <DateField.Suffix>
+        <DatePicker.Trigger>
+          <DatePicker.TriggerIndicator />
+        </DatePicker.Trigger>
+      </DateField.Suffix>
+    </DateField.Group>
+    {isInvalid ? (
+      <FieldError>Date must be today or in the future.</FieldError>
+    ) : (
+      <Description>Choose a valid appointment date.</Description>
+    )}
+    <DatePicker.Popover>
+      <Calendar aria-label="Selected date">
+        {/* Calendar content */}
+      </Calendar>
+    </DatePicker.Popover>
+  </DatePicker>
+  <Button
+    className="w-full"
+    type="submit"
+    isDisabled={!value || isInvalid}
+    isPending={isSubmitting}
+  >
+    {isSubmitting ? "Submitting..." : "Submit"}
+  </Button>
+</Form>
+```
+
+## API Reference
+
+### DatePicker (Root)
+
+<ParamField path="name" type="string">
+  The name of the date picker, used when submitting an HTML form.
+</ParamField>
+
+<ParamField path="value" type="DateValue | null">
+  The current value (controlled).
+</ParamField>
+
+<ParamField path="defaultValue" type="DateValue">
+  The default value (uncontrolled).
+</ParamField>
+
+<ParamField path="onChange" type="(value: DateValue | null) => void">
+  Handler called when the value changes.
+</ParamField>
+
+<ParamField path="minValue" type="DateValue">
+  The minimum allowed date that a user may select.
+</ParamField>
+
+<ParamField path="maxValue" type="DateValue">
+  The maximum allowed date that a user may select.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean">
+  Whether the date picker is disabled.
+</ParamField>
+
+<ParamField path="isReadOnly" type="boolean">
+  Whether the date picker is read-only.
+</ParamField>
+
+<ParamField path="isRequired" type="boolean">
+  Whether the date picker is required.
+</ParamField>
+
+<ParamField path="isInvalid" type="boolean">
+  Whether the date picker should display its invalid state.
+</ParamField>
+
+<ParamField path="onOpenChange" type="(isOpen: boolean) => void">
+  Handler called when the popover open state changes.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the date picker.
+</ParamField>
+
+### DatePicker.Trigger
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the trigger button.
+</ParamField>
+
+### DatePicker.TriggerIndicator
+
+<ParamField path="children" type="React.ReactNode">
+  Custom icon to display. Defaults to a calendar icon.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the indicator.
+</ParamField>
+
+### DatePicker.Popover
+
+<ParamField path="placement" type="'top' | 'bottom' | 'left' | 'right'" default="'bottom'">
+  The placement of the popover relative to the trigger.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the popover.
+</ParamField>
+
+## Composition
+
+DatePicker is designed to be composed with:
+
+- **DateField** - For the input field that displays the selected date
+- **Calendar** - For the calendar interface in the popover
+- **Label** - For labeling the date picker
+- **Description** - For helper text
+- **FieldError** - For validation error messages
+
+## Accessibility
+
+- Uses React Aria Components for ARIA-compliant date picker interactions
+- Keyboard navigation support (Enter/Space to open, Escape to close)
+- Focus management between input field and calendar
+- Screen reader announcements for selected dates
+- Proper ARIA labels and roles
+
+## Data Attributes
+
+The date picker exposes data attributes for styling:
+
+- `[data-slot="date-picker"]` - The root element
+- `[data-slot="date-picker-trigger"]` - The trigger button
+- `[data-slot="date-picker-trigger-indicator"]` - The trigger icon
+- `[data-required]` - Applied when `isRequired` is true
+- `[data-disabled]` - Applied when disabled
+- `[data-invalid]` - Applied when invalid

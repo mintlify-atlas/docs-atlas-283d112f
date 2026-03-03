@@ -1,0 +1,302 @@
+---
+title: "Color Slider"
+description: "A slider component for adjusting individual color channels like hue, saturation, brightness, and alpha."
+---
+
+## Installation
+
+```bash
+npm install @heroui/react
+```
+
+## Import
+
+```tsx
+import { ColorSlider } from "@heroui/react";
+```
+
+## Usage
+
+ColorSlider allows users to adjust a single color channel value using a draggable slider.
+
+### Default
+
+```tsx
+import { ColorSlider, Label } from "@heroui/react";
+
+export default function Example() {
+  return (
+    <ColorSlider channel="hue" defaultValue="hsl(0, 100%, 50%)">
+      <Label>Hue</Label>
+      <ColorSlider.Output />
+      <ColorSlider.Track>
+        <ColorSlider.Thumb />
+      </ColorSlider.Track>
+    </ColorSlider>
+  );
+}
+```
+
+### Color Channels
+
+```tsx
+import { ColorSlider, Label } from "@heroui/react";
+
+export default function Example() {
+  return (
+    <div className="flex flex-col gap-4">
+      {/* Hue channel */}
+      <ColorSlider channel="hue" defaultValue="hsl(0, 100%, 50%)">
+        <Label>Hue</Label>
+        <ColorSlider.Output />
+        <ColorSlider.Track>
+          <ColorSlider.Thumb />
+        </ColorSlider.Track>
+      </ColorSlider>
+
+      {/* Saturation channel */}
+      <ColorSlider channel="saturation" colorSpace="hsl" defaultValue="hsl(0, 100%, 50%)">
+        <Label>Saturation</Label>
+        <ColorSlider.Output />
+        <ColorSlider.Track>
+          <ColorSlider.Thumb />
+        </ColorSlider.Track>
+      </ColorSlider>
+
+      {/* Lightness channel */}
+      <ColorSlider channel="lightness" colorSpace="hsl" defaultValue="hsl(0, 100%, 50%)">
+        <Label>Lightness</Label>
+        <ColorSlider.Output />
+        <ColorSlider.Track>
+          <ColorSlider.Thumb />
+        </ColorSlider.Track>
+      </ColorSlider>
+
+      {/* Alpha channel */}
+      <ColorSlider channel="alpha" defaultValue="hsla(0, 100%, 50%, 0.5)">
+        <Label>Alpha</Label>
+        <ColorSlider.Output />
+        <ColorSlider.Track>
+          <ColorSlider.Thumb />
+        </ColorSlider.Track>
+      </ColorSlider>
+    </div>
+  );
+}
+```
+
+### RGB Channels
+
+```tsx
+import { ColorSlider, Label } from "@heroui/react";
+import { parseColor } from "react-aria-components";
+import { useState } from "react";
+
+export default function Example() {
+  const [color, setColor] = useState(parseColor("rgb(255, 0, 0)"));
+
+  return (
+    <div className="flex flex-col gap-4">
+      <ColorSlider channel="red" colorSpace="rgb" value={color} onChange={setColor}>
+        <Label>Red</Label>
+        <ColorSlider.Output />
+        <ColorSlider.Track>
+          <ColorSlider.Thumb />
+        </ColorSlider.Track>
+      </ColorSlider>
+
+      <ColorSlider channel="green" colorSpace="rgb" value={color} onChange={setColor}>
+        <Label>Green</Label>
+        <ColorSlider.Output />
+        <ColorSlider.Track>
+          <ColorSlider.Thumb />
+        </ColorSlider.Track>
+      </ColorSlider>
+
+      <ColorSlider channel="blue" colorSpace="rgb" value={color} onChange={setColor}>
+        <Label>Blue</Label>
+        <ColorSlider.Output />
+        <ColorSlider.Track>
+          <ColorSlider.Thumb />
+        </ColorSlider.Track>
+      </ColorSlider>
+    </div>
+  );
+}
+```
+
+### Vertical Orientation
+
+```tsx
+import { ColorSlider } from "@heroui/react";
+
+export default function Example() {
+  return (
+    <div className="flex h-64 gap-8">
+      <ColorSlider channel="hue" defaultValue="hsl(0, 100%, 50%)" orientation="vertical">
+        <ColorSlider.Track>
+          <ColorSlider.Thumb />
+        </ColorSlider.Track>
+      </ColorSlider>
+
+      <ColorSlider channel="saturation" defaultValue="hsl(0, 100%, 50%)" orientation="vertical">
+        <ColorSlider.Track>
+          <ColorSlider.Thumb />
+        </ColorSlider.Track>
+      </ColorSlider>
+
+      <ColorSlider channel="lightness" defaultValue="hsl(0, 100%, 50%)" orientation="vertical">
+        <ColorSlider.Track>
+          <ColorSlider.Thumb />
+        </ColorSlider.Track>
+      </ColorSlider>
+    </div>
+  );
+}
+```
+
+### Disabled
+
+```tsx
+import { ColorSlider, Label } from "@heroui/react";
+
+export default function Example() {
+  return (
+    <ColorSlider isDisabled channel="hue" defaultValue="hsl(200, 100%, 50%)">
+      <Label>Hue</Label>
+      <ColorSlider.Output />
+      <ColorSlider.Track>
+        <ColorSlider.Thumb />
+      </ColorSlider.Track>
+    </ColorSlider>
+  );
+}
+```
+
+### Without Label
+
+```tsx
+import { ColorSlider } from "@heroui/react";
+
+export default function Example() {
+  return (
+    <ColorSlider channel="hue" defaultValue="hsl(200, 100%, 50%)" aria-label="Hue">
+      <ColorSlider.Track>
+        <ColorSlider.Thumb />
+      </ColorSlider.Track>
+    </ColorSlider>
+  );
+}
+```
+
+## Components
+
+- **ColorSlider** - Root component that manages slider state
+- **ColorSlider.Track** - The track/rail that the thumb moves along
+- **ColorSlider.Thumb** - Draggable thumb to adjust the value
+- **ColorSlider.Output** - Displays the current channel value
+
+## API Reference
+
+### ColorSlider Props
+
+<ParamField path="channel" type="ColorChannel" required>
+  The color channel to control. Can be `hue`, `saturation`, `brightness`, `lightness`, `alpha`, `red`, `green`, or `blue`.
+</ParamField>
+
+<ParamField path="colorSpace" type="'rgb' | 'hsl' | 'hsb'">
+  The color space to use. Required for certain channel/colorSpace combinations.
+</ParamField>
+
+<ParamField path="defaultValue" type="string | Color">
+  The default color value (uncontrolled).
+</ParamField>
+
+<ParamField path="value" type="string | Color">
+  The current color value (controlled).
+</ParamField>
+
+<ParamField path="onChange" type="(color: Color) => void">
+  Handler called when the color changes.
+</ParamField>
+
+<ParamField path="orientation" type="'horizontal' | 'vertical'" default="horizontal">
+  The orientation of the slider.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the slider is disabled.
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label for the slider (required when no visible label is present).
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS class for the slider container.
+</ParamField>
+
+### ColorSlider.Track Props
+
+<ParamField path="children" type="ReactNode">
+  The thumb element(s) to render on the track.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS class for the track element.
+</ParamField>
+
+### ColorSlider.Thumb Props
+
+<ParamField path="className" type="string">
+  Additional CSS class for the thumb element.
+</ParamField>
+
+### ColorSlider.Output Props
+
+<ParamField path="className" type="string">
+  Additional CSS class for the output element.
+</ParamField>
+
+## Color Channels by Color Space
+
+### HSB (Hue, Saturation, Brightness)
+- `hue` (0-360°)
+- `saturation` (0-100%)
+- `brightness` (0-100%)
+- `alpha` (0-1)
+
+### HSL (Hue, Saturation, Lightness)
+- `hue` (0-360°)
+- `saturation` (0-100%)
+- `lightness` (0-100%)
+- `alpha` (0-1)
+
+### RGB (Red, Green, Blue)
+- `red` (0-255)
+- `green` (0-255)
+- `blue` (0-255)
+- `alpha` (0-1)
+
+## Channel Validation
+
+The ColorSlider automatically validates and corrects invalid channel/colorSpace combinations:
+
+- RGB channels (`red`, `green`, `blue`) require `colorSpace="rgb"`
+- `lightness` requires `colorSpace="hsl"`
+- `brightness` requires `colorSpace="hsb"`
+- `hue` and `saturation` work with both HSL and HSB, but not RGB
+- `alpha` works with all color spaces
+
+## Accessibility
+
+- Built on React Aria Components ColorSlider primitive
+- Full keyboard navigation (arrow keys to adjust)
+- Home/End keys to jump to min/max values
+- Page Up/Down for larger increments
+- Screen reader announcements for current value
+- Proper ARIA labels and roles
+
+## Examples
+
+For more examples and use cases, check the [Storybook stories](https://github.com/heroui/heroui/blob/main/packages/react/src/components/color-slider/color-slider.stories.tsx).

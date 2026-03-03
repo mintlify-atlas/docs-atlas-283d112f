@@ -1,0 +1,353 @@
+---
+title: "Color Swatch Picker"
+description: "A component for selecting colors from a predefined palette of color swatches."
+---
+
+## Installation
+
+```bash
+npm install @heroui/react
+```
+
+## Import
+
+```tsx
+import { ColorSwatchPicker } from "@heroui/react";
+```
+
+## Usage
+
+ColorSwatchPicker allows users to select from a predefined set of color swatches, perfect for brand colors or limited color palettes.
+
+### Default
+
+```tsx
+import { ColorSwatchPicker } from "@heroui/react";
+
+const colors = ["#F43F5E", "#D946EF", "#8B5CF6", "#3B82F6", "#06B6D4", "#10B981", "#84CC16"];
+
+export default function Example() {
+  return (
+    <ColorSwatchPicker>
+      {colors.map((color) => (
+        <ColorSwatchPicker.Item key={color} color={color}>
+          <ColorSwatchPicker.Swatch />
+          <ColorSwatchPicker.Indicator />
+        </ColorSwatchPicker.Item>
+      ))}
+    </ColorSwatchPicker>
+  );
+}
+```
+
+### Sizes
+
+```tsx
+import { ColorSwatchPicker } from "@heroui/react";
+
+const colors = ["#F43F5E", "#D946EF", "#8B5CF6", "#3B82F6", "#06B6D4", "#10B981"];
+
+export default function Example() {
+  return (
+    <div className="flex flex-col gap-8">
+      <ColorSwatchPicker size="xs">
+        {colors.map((color) => (
+          <ColorSwatchPicker.Item key={color} color={color}>
+            <ColorSwatchPicker.Swatch />
+            <ColorSwatchPicker.Indicator />
+          </ColorSwatchPicker.Item>
+        ))}
+      </ColorSwatchPicker>
+
+      <ColorSwatchPicker size="sm">
+        {colors.map((color) => (
+          <ColorSwatchPicker.Item key={color} color={color}>
+            <ColorSwatchPicker.Swatch />
+            <ColorSwatchPicker.Indicator />
+          </ColorSwatchPicker.Item>
+        ))}
+      </ColorSwatchPicker>
+
+      <ColorSwatchPicker size="md">
+        {colors.map((color) => (
+          <ColorSwatchPicker.Item key={color} color={color}>
+            <ColorSwatchPicker.Swatch />
+            <ColorSwatchPicker.Indicator />
+          </ColorSwatchPicker.Item>
+        ))}
+      </ColorSwatchPicker>
+
+      <ColorSwatchPicker size="lg">
+        {colors.map((color) => (
+          <ColorSwatchPicker.Item key={color} color={color}>
+            <ColorSwatchPicker.Swatch />
+            <ColorSwatchPicker.Indicator />
+          </ColorSwatchPicker.Item>
+        ))}
+      </ColorSwatchPicker>
+
+      <ColorSwatchPicker size="xl">
+        {colors.map((color) => (
+          <ColorSwatchPicker.Item key={color} color={color}>
+            <ColorSwatchPicker.Swatch />
+            <ColorSwatchPicker.Indicator />
+          </ColorSwatchPicker.Item>
+        ))}
+      </ColorSwatchPicker>
+    </div>
+  );
+}
+```
+
+### Variants
+
+```tsx
+import { ColorSwatchPicker } from "@heroui/react";
+
+const colors = ["#F43F5E", "#D946EF", "#8B5CF6", "#3B82F6", "#06B6D4", "#10B981"];
+
+export default function Example() {
+  return (
+    <div className="flex flex-col gap-8">
+      <ColorSwatchPicker variant="circle">
+        {colors.map((color) => (
+          <ColorSwatchPicker.Item key={color} color={color}>
+            <ColorSwatchPicker.Swatch />
+            <ColorSwatchPicker.Indicator />
+          </ColorSwatchPicker.Item>
+        ))}
+      </ColorSwatchPicker>
+
+      <ColorSwatchPicker variant="square">
+        {colors.map((color) => (
+          <ColorSwatchPicker.Item key={color} color={color}>
+            <ColorSwatchPicker.Swatch />
+            <ColorSwatchPicker.Indicator />
+          </ColorSwatchPicker.Item>
+        ))}
+      </ColorSwatchPicker>
+    </div>
+  );
+}
+```
+
+### Layouts
+
+```tsx
+import { ColorSwatchPicker } from "@heroui/react";
+
+const colors = ["#F43F5E", "#D946EF", "#8B5CF6", "#3B82F6", "#06B6D4", "#10B981"];
+
+export default function Example() {
+  return (
+    <div className="flex flex-col gap-8">
+      <ColorSwatchPicker layout="grid">
+        {colors.map((color) => (
+          <ColorSwatchPicker.Item key={color} color={color}>
+            <ColorSwatchPicker.Swatch />
+            <ColorSwatchPicker.Indicator />
+          </ColorSwatchPicker.Item>
+        ))}
+      </ColorSwatchPicker>
+
+      <ColorSwatchPicker layout="stack">
+        {colors.map((color) => (
+          <ColorSwatchPicker.Item key={color} color={color}>
+            <ColorSwatchPicker.Swatch />
+            <ColorSwatchPicker.Indicator />
+          </ColorSwatchPicker.Item>
+        ))}
+      </ColorSwatchPicker>
+    </div>
+  );
+}
+```
+
+### Controlled
+
+```tsx
+import { ColorSwatchPicker } from "@heroui/react";
+import { parseColor } from "react-aria-components";
+import { useState } from "react";
+
+const colors = ["#F43F5E", "#D946EF", "#8B5CF6", "#3B82F6", "#06B6D4", "#10B981"];
+
+export default function Example() {
+  const [value, setValue] = useState(parseColor("#F43F5E"));
+
+  return (
+    <div className="flex flex-col gap-4">
+      <ColorSwatchPicker value={value} onChange={setValue}>
+        {colors.map((color) => (
+          <ColorSwatchPicker.Item key={color} color={color}>
+            <ColorSwatchPicker.Swatch />
+            <ColorSwatchPicker.Indicator />
+          </ColorSwatchPicker.Item>
+        ))}
+      </ColorSwatchPicker>
+      <p className="text-sm text-muted">
+        Selected: <span className="font-medium">{value.toString("hex")}</span>
+      </p>
+    </div>
+  );
+}
+```
+
+### With Default Value
+
+```tsx
+import { ColorSwatchPicker } from "@heroui/react";
+
+const colors = ["#F43F5E", "#D946EF", "#8B5CF6", "#3B82F6", "#06B6D4", "#10B981"];
+
+export default function Example() {
+  return (
+    <ColorSwatchPicker defaultValue="#8B5CF6">
+      {colors.map((color) => (
+        <ColorSwatchPicker.Item key={color} color={color}>
+          <ColorSwatchPicker.Swatch />
+          <ColorSwatchPicker.Indicator />
+        </ColorSwatchPicker.Item>
+      ))}
+    </ColorSwatchPicker>
+  );
+}
+```
+
+### Disabled Items
+
+```tsx
+import { ColorSwatchPicker } from "@heroui/react";
+
+const colors = ["#F43F5E", "#D946EF", "#8B5CF6", "#3B82F6", "#06B6D4", "#10B981"];
+
+export default function Example() {
+  return (
+    <ColorSwatchPicker>
+      {colors.map((color) => (
+        <ColorSwatchPicker.Item key={color} isDisabled color={color}>
+          <ColorSwatchPicker.Swatch />
+          <ColorSwatchPicker.Indicator />
+        </ColorSwatchPicker.Item>
+      ))}
+    </ColorSwatchPicker>
+  );
+}
+```
+
+### Custom Indicator
+
+```tsx
+import { ColorSwatchPicker } from "@heroui/react";
+import { Icon } from "@iconify/react";
+
+const colors = ["#F43F5E", "#D946EF", "#8B5CF6", "#3B82F6", "#06B6D4", "#10B981"];
+
+export default function Example() {
+  return (
+    <ColorSwatchPicker>
+      {colors.map((color) => (
+        <ColorSwatchPicker.Item key={color} color={color}>
+          <ColorSwatchPicker.Swatch />
+          <ColorSwatchPicker.Indicator>
+            <Icon icon="gravity-ui:star-fill" />
+          </ColorSwatchPicker.Indicator>
+        </ColorSwatchPicker.Item>
+      ))}
+    </ColorSwatchPicker>
+  );
+}
+```
+
+## Components
+
+- **ColorSwatchPicker** - Root component that manages selection state
+- **ColorSwatchPicker.Item** - Individual selectable color item
+- **ColorSwatchPicker.Swatch** - Color preview within an item
+- **ColorSwatchPicker.Indicator** - Selection indicator (checkmark by default)
+
+## API Reference
+
+### ColorSwatchPicker Props
+
+<ParamField path="defaultValue" type="string | Color">
+  The default selected color (uncontrolled).
+</ParamField>
+
+<ParamField path="value" type="string | Color">
+  The current selected color (controlled).
+</ParamField>
+
+<ParamField path="onChange" type="(color: Color) => void">
+  Handler called when the selected color changes.
+</ParamField>
+
+<ParamField path="size" type="'xs' | 'sm' | 'md' | 'lg' | 'xl'" default="md">
+  The size of the color swatches.
+</ParamField>
+
+<ParamField path="variant" type="'circle' | 'square'" default="circle">
+  The shape of the color swatches.
+</ParamField>
+
+<ParamField path="layout" type="'grid' | 'stack'" default="grid">
+  The layout style for the color swatches.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS class for the picker container.
+</ParamField>
+
+### ColorSwatchPicker.Item Props
+
+<ParamField path="color" type="string | Color" required>
+  The color value for this item.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether this item is disabled.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS class for the item element.
+</ParamField>
+
+### ColorSwatchPicker.Swatch Props
+
+<ParamField path="className" type="string">
+  Additional CSS class for the swatch element.
+</ParamField>
+
+### ColorSwatchPicker.Indicator Props
+
+<ParamField path="children" type="ReactNode | (props: RenderProps) => ReactNode">
+  Custom indicator content (default is a checkmark icon).
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS class for the indicator element.
+</ParamField>
+
+## Features
+
+### Automatic Contrast Detection
+
+The indicator automatically adjusts its color (white or black) based on the background color's luminance for optimal visibility.
+
+### Keyboard Navigation
+
+- Arrow keys to navigate between swatches
+- Enter/Space to select a swatch
+- Tab to focus in/out of the picker
+
+## Accessibility
+
+- Built on React Aria Components ColorSwatchPicker primitive
+- Full keyboard navigation support
+- Screen reader announcements for selection
+- Proper ARIA labels and roles
+- Focus management
+
+## Examples
+
+For more examples and use cases, check the [Storybook stories](https://github.com/heroui/heroui/blob/main/packages/react/src/components/color-swatch-picker/color-swatch-picker.stories.tsx).

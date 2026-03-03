@@ -1,0 +1,298 @@
+---
+title: Popover
+description: A floating content container that appears above other UI elements, triggered by user interaction. Perfect for tooltips, menus, and contextual information.
+---
+
+## Installation
+
+```bash
+npm install @heroui/react
+```
+
+## Import
+
+```tsx
+import { Popover } from "@heroui/react";
+```
+
+## Usage
+
+The Popover component follows a compound component pattern, giving you full control over its structure and styling.
+
+### Basic Popover
+
+```tsx
+<Popover>
+  <Button isIconOnly aria-label="Popover trigger" variant="tertiary">
+    <Icon icon="gravity-ui:circle-info" />
+  </Button>
+  <Popover.Content>
+    <Popover.Dialog>
+      <Popover.Heading>Popover heading</Popover.Heading>
+      <p>This is the popover content</p>
+    </Popover.Dialog>
+  </Popover.Content>
+</Popover>
+```
+
+### With Arrow
+
+Add a visual arrow pointing to the trigger element.
+
+```tsx
+<Popover>
+  <Button isIconOnly aria-label="Popover trigger" variant="tertiary">
+    <Icon icon="gravity-ui:circle-info" />
+  </Button>
+  <Popover.Content>
+    <Popover.Dialog>
+      <Popover.Arrow />
+      <Popover.Heading>Popover heading</Popover.Heading>
+      <p>This is the popover content</p>
+    </Popover.Dialog>
+  </Popover.Content>
+</Popover>
+```
+
+### Placement
+
+Control where the popover appears relative to the trigger.
+
+```tsx
+<Popover>
+  <Button variant="secondary">Open</Button>
+  <Popover.Content placement="top">
+    <Popover.Dialog>
+      <Popover.Arrow />
+      <Popover.Heading>Top Placement</Popover.Heading>
+      <p>This popover appears above the trigger</p>
+    </Popover.Dialog>
+  </Popover.Content>
+</Popover>
+```
+
+### Custom Trigger
+
+Use any element as the trigger with `Popover.Trigger`.
+
+```tsx
+<Popover>
+  <Popover.Trigger aria-label="Popover trigger">
+    <div className="flex items-center gap-2">
+      <Avatar size="sm">
+        <Avatar.Image alt="Zoe" src="https://img.heroui.chat/image/avatar?w=400&h=400&u=5" />
+        <Avatar.Fallback>Z</Avatar.Fallback>
+      </Avatar>
+      <div className="flex flex-col gap-0">
+        <p className="text-sm leading-5 font-medium">Zoe</p>
+        <p className="text-xs leading-none text-muted">zoe@heroui.com</p>
+      </div>
+    </div>
+  </Popover.Trigger>
+  <Popover.Content className="w-[290px]">
+    <Popover.Dialog className="flex flex-col gap-3">
+      {/* Custom content */}
+    </Popover.Dialog>
+  </Popover.Content>
+</Popover>
+```
+
+### With Custom Content
+
+```tsx
+<Popover>
+  <Popover.Trigger aria-label="User profile">
+    <Avatar size="sm">
+      <Avatar.Image alt="Zoe" src="https://img.heroui.chat/image/avatar?w=400&h=400&u=5" />
+      <Avatar.Fallback>Z</Avatar.Fallback>
+    </Avatar>
+  </Popover.Trigger>
+  <Popover.Content className="w-[290px]">
+    <Popover.Dialog className="flex flex-col gap-3">
+      <Popover.Heading>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Avatar size="md">
+              <Avatar.Image alt="Zoe" src="https://img.heroui.chat/image/avatar?w=400&h=400&u=5" />
+              <Avatar.Fallback>Z</Avatar.Fallback>
+            </Avatar>
+            <div className="flex h-full flex-col items-start justify-center">
+              <span className="text-sm font-medium">Zoey Lang</span>
+              <span className="text-sm leading-4 font-normal tracking-tight text-muted">
+                @zoe
+              </span>
+            </div>
+          </div>
+          <Button className="rounded-full text-xs font-normal" size="sm" variant="primary">
+            Follow
+          </Button>
+        </div>
+      </Popover.Heading>
+      <div>
+        <p className="pl-px text-sm">
+          Design Engineer, @hero_ui lover she/her. SF Bay Area 🎉
+        </p>
+      </div>
+      <div className="flex gap-3">
+        <div className="flex gap-1">
+          <p className="text-sm font-semibold">4</p>
+          <p className="text-sm text-muted">Following</p>
+        </div>
+        <div className="flex gap-1">
+          <p className="text-sm font-semibold">97.1K</p>
+          <p className="text-sm text-muted">Followers</p>
+        </div>
+      </div>
+    </Popover.Dialog>
+  </Popover.Content>
+</Popover>
+```
+
+### In a Card
+
+Popovers work great for providing help text in cards.
+
+```tsx
+<Card className="w-[400px]">
+  <Card.Header>
+    <div className="flex items-center gap-2">
+      <Card.Title>Card Title</Card.Title>
+      <Popover>
+        <Popover.Trigger aria-label="Help information">
+          <Button isIconOnly aria-label="Help" size="sm" variant="ghost">
+            <Icon className="text-muted" icon="gravity-ui:circle-info" />
+          </Button>
+        </Popover.Trigger>
+        <Popover.Content className="max-w-[200px]" placement="right">
+          <Popover.Dialog>
+            <Popover.Arrow />
+            <Popover.Heading>Help Information</Popover.Heading>
+            <p className="text-sm text-muted">
+              This is a helptext popover that provides additional context.
+            </p>
+          </Popover.Dialog>
+        </Popover.Content>
+      </Popover>
+    </div>
+  </Card.Header>
+  <Card.Content>
+    <p className="text-sm">Card content here...</p>
+  </Card.Content>
+</Card>
+```
+
+### Custom Animations
+
+```tsx
+<Popover>
+  <Button>Click for Spring Animation</Button>
+  <Popover.Content
+    className="data-[entering]:ease-spring data-[entering]:animate-in data-[entering]:duration-600 data-[entering]:fade-in-0 data-[entering]:zoom-in-90"
+  >
+    <Popover.Dialog>
+      <Popover.Arrow />
+      <Popover.Heading>Spring Animation 🎉</Popover.Heading>
+      <p className="mt-2 text-sm text-muted">
+        Notice the subtle bounce effect when the popover appears.
+      </p>
+    </Popover.Dialog>
+  </Popover.Content>
+</Popover>
+```
+
+## API Reference
+
+### Popover (Root)
+
+The root component that provides context for all child components.
+
+<ParamField path="children" type="ReactNode" required>
+  The popover content including trigger and content.
+</ParamField>
+
+### Popover.Trigger
+
+A custom trigger element for opening the popover.
+
+<ParamField path="children" type="ReactNode" required>
+  The trigger content.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### Popover.Content
+
+The popover content container.
+
+<ParamField path="children" type="ReactNode" required>
+  The popover content.
+</ParamField>
+
+<ParamField path="placement" type="PlacementAxis">
+  The placement of the popover relative to the trigger. Options include:
+  - `"bottom"`, `"bottom left"`, `"bottom right"`, `"bottom start"`, `"bottom end"`
+  - `"top"`, `"top left"`, `"top right"`, `"top start"`, `"top end"`
+  - `"left"`, `"left top"`, `"left bottom"`
+  - `"right"`, `"right top"`, `"right bottom"`
+  - `"start"`, `"start top"`, `"start bottom"`
+  - `"end"`, `"end top"`, `"end bottom"`
+</ParamField>
+
+<ParamField path="offset" type="number">
+  The offset (in pixels) from the trigger element.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### Popover.Dialog
+
+The accessible dialog element containing the popover content.
+
+<ParamField path="children" type="ReactNode" required>
+  The dialog content.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### Popover.Arrow
+
+An optional arrow that points to the trigger element.
+
+<ParamField path="children" type="ReactNode">
+  Optional custom arrow element. If not provided, uses a default SVG arrow.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### Popover.Heading
+
+The heading/title of the popover.
+
+<ParamField path="children" type="ReactNode" required>
+  The heading text or content.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+## Accessibility
+
+- Built on React Aria Components for ARIA compliance
+- Automatically positions content to stay in viewport
+- Supports keyboard navigation
+- Proper ARIA roles and labels
+- Screen reader announcements
+- Focus management when opened/closed
+
+## Examples
+
+See the [Popover Storybook](https://storybook.heroui.com/?path=/docs/components-overlays-popover) for more examples.

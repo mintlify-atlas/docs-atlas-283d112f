@@ -1,0 +1,307 @@
+---
+title: 'Accordion'
+description: 'A collapsible content component that allows users to expand and collapse multiple sections'
+icon: 'list'
+---
+
+## Overview
+
+The Accordion component is a compound component built on React Aria Components that provides collapsible content sections. It supports single or multiple expanded items, keyboard navigation, and full accessibility.
+
+## Installation
+
+```bash
+import { Accordion } from '@heroui/react';
+```
+
+## Usage
+
+### Basic Example
+
+```jsx
+<Accordion>
+  <Accordion.Item>
+    <Accordion.Heading>
+      <Accordion.Trigger>
+        How do I place an order?
+        <Accordion.Indicator />
+      </Accordion.Trigger>
+    </Accordion.Heading>
+    <Accordion.Panel>
+      <Accordion.Body>
+        Browse our products, add items to your cart, and proceed to checkout.
+      </Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+  
+  <Accordion.Item>
+    <Accordion.Heading>
+      <Accordion.Trigger>
+        What payment methods do you accept?
+        <Accordion.Indicator />
+      </Accordion.Trigger>
+    </Accordion.Heading>
+    <Accordion.Panel>
+      <Accordion.Body>
+        We accept all major credit cards, including Visa, Mastercard, and American Express.
+      </Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+### Allow Multiple Expanded
+
+```jsx
+<Accordion allowsMultipleExpanded>
+  <Accordion.Item>
+    <Accordion.Heading>
+      <Accordion.Trigger>
+        Section 1
+        <Accordion.Indicator />
+      </Accordion.Trigger>
+    </Accordion.Heading>
+    <Accordion.Panel>
+      <Accordion.Body>Content 1</Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+  
+  <Accordion.Item>
+    <Accordion.Heading>
+      <Accordion.Trigger>
+        Section 2
+        <Accordion.Indicator />
+      </Accordion.Trigger>
+    </Accordion.Heading>
+    <Accordion.Panel>
+      <Accordion.Body>Content 2</Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+### Surface Variant
+
+```jsx
+<Accordion variant="surface">
+  <Accordion.Item>
+    <Accordion.Heading>
+      <Accordion.Trigger>
+        Question
+        <Accordion.Indicator />
+      </Accordion.Trigger>
+    </Accordion.Heading>
+    <Accordion.Panel>
+      <Accordion.Body>Answer content</Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+### Without Separator
+
+```jsx
+<Accordion hideSeparator>
+  <Accordion.Item>
+    <Accordion.Heading>
+      <Accordion.Trigger>
+        Question
+        <Accordion.Indicator />
+      </Accordion.Trigger>
+    </Accordion.Heading>
+    <Accordion.Panel>
+      <Accordion.Body>Answer</Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+### With Custom Icons
+
+```jsx
+import { Icon } from '@iconify/react';
+
+<Accordion>
+  <Accordion.Item>
+    <Accordion.Heading>
+      <Accordion.Trigger>
+        <Icon className="mr-3 size-4 shrink-0 text-muted" icon="gravity-ui:shopping-bag" />
+        How do I place an order?
+        <Accordion.Indicator>
+          <Icon icon="gravity-ui:chevron-down" />
+        </Accordion.Indicator>
+      </Accordion.Trigger>
+    </Accordion.Heading>
+    <Accordion.Panel>
+      <Accordion.Body>Content here</Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+## Component Structure
+
+The Accordion is a compound component with the following parts:
+
+- **Accordion** (Root) - The main container
+- **Accordion.Item** - Individual accordion item
+- **Accordion.Heading** - Heading wrapper for the trigger
+- **Accordion.Trigger** - Clickable trigger button
+- **Accordion.Panel** - Collapsible content wrapper
+- **Accordion.Body** - Content body with padding
+- **Accordion.Indicator** - Chevron/arrow indicator
+
+## API Reference
+
+### Accordion (Root)
+
+<ParamField path="variant" type="'default' | 'surface'" default="'default'">
+  Visual style variant of the accordion
+</ParamField>
+
+<ParamField path="hideSeparator" type="boolean" default="false">
+  Hide the separator lines between items
+</ParamField>
+
+<ParamField path="allowsMultipleExpanded" type="boolean" default="false">
+  Allow multiple items to be expanded at once
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Disable all accordion items
+</ParamField>
+
+<ParamField path="expandedKeys" type="Iterable<Key>">
+  The currently expanded keys (controlled)
+</ParamField>
+
+<ParamField path="defaultExpandedKeys" type="Iterable<Key>">
+  The default expanded keys (uncontrolled)
+</ParamField>
+
+<ParamField path="onExpandedChange" type="(keys: Set<Key>) => void">
+  Handler called when expanded items change
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes
+</ParamField>
+
+### Accordion.Item
+
+<ParamField path="id" type="Key">
+  Unique identifier for the accordion item
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the item is disabled
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes
+</ParamField>
+
+### Accordion.Heading
+
+<ParamField path="level" type="1 | 2 | 3 | 4 | 5 | 6" default="3">
+  Semantic heading level
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes
+</ParamField>
+
+### Accordion.Trigger
+
+<ParamField path="className" type="string">
+  Additional CSS classes
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Trigger content
+</ParamField>
+
+### Accordion.Panel
+
+<ParamField path="className" type="string">
+  Additional CSS classes
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Panel content
+</ParamField>
+
+### Accordion.Body
+
+<ParamField path="className" type="string">
+  Additional CSS classes for the inner body wrapper
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Body content
+</ParamField>
+
+### Accordion.Indicator
+
+<ParamField path="className" type="string">
+  Additional CSS classes
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Custom indicator icon (defaults to chevron)
+</ParamField>
+
+## Accessibility
+
+- Follows WAI-ARIA accordion pattern
+- Full keyboard navigation support
+- Screen reader announcements for expanded/collapsed state
+- Semantic heading structure
+- Focus management
+
+## Examples
+
+### FAQ Section
+
+```jsx
+<Accordion allowsMultipleExpanded variant="surface">
+  {faqs.map((faq, index) => (
+    <Accordion.Item key={index}>
+      <Accordion.Heading>
+        <Accordion.Trigger>
+          {faq.question}
+          <Accordion.Indicator />
+        </Accordion.Trigger>
+      </Accordion.Heading>
+      <Accordion.Panel>
+        <Accordion.Body>{faq.answer}</Accordion.Body>
+      </Accordion.Panel>
+    </Accordion.Item>
+  ))}
+</Accordion>
+```
+
+### Grouped Categories
+
+```jsx
+{categories.map((category) => (
+  <div key={category.title}>
+    <p className="text-md mb-2 font-medium text-muted">{category.title}</p>
+    <Accordion variant="surface" allowsMultipleExpanded>
+      {category.items.map((item, index) => (
+        <Accordion.Item key={index}>
+          <Accordion.Heading>
+            <Accordion.Trigger>
+              {item.title}
+              <Accordion.Indicator />
+            </Accordion.Trigger>
+          </Accordion.Heading>
+          <Accordion.Panel>
+            <Accordion.Body>{item.content}</Accordion.Body>
+          </Accordion.Panel>
+        </Accordion.Item>
+      ))}
+    </Accordion>
+  </div>
+))}
+```

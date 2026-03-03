@@ -1,0 +1,413 @@
+---
+title: Modal
+description: A modal dialog component that displays content in a layer above the app, requiring user interaction before returning to the main view.
+---
+
+## Installation
+
+```bash
+npm install @heroui/react
+```
+
+## Import
+
+```tsx
+import { Modal } from "@heroui/react";
+```
+
+## Usage
+
+The Modal component follows a compound component pattern, giving you full control over its structure and styling.
+
+### Basic Modal
+
+```tsx
+<Modal>
+  <Button variant="secondary">Open Modal</Button>
+  <Modal.Backdrop>
+    <Modal.Container>
+      <Modal.Dialog className="sm:max-w-[360px]">
+        <Modal.CloseTrigger />
+        <Modal.Header>
+          <Modal.Icon className="bg-default text-foreground">
+            <Icon className="size-5" icon="gravity-ui:rocket" />
+          </Modal.Icon>
+          <Modal.Heading>Welcome to HeroUI</Modal.Heading>
+        </Modal.Header>
+        <Modal.Body>
+          <p>
+            A beautiful, fast, and modern React UI library for building accessible and
+            customizable web applications with ease.
+          </p>
+        </Modal.Body>
+        <Modal.Footer>
+          <Button className="w-full" slot="close">
+            Continue
+          </Button>
+        </Modal.Footer>
+      </Modal.Dialog>
+    </Modal.Container>
+  </Modal.Backdrop>
+</Modal>
+```
+
+### Placements
+
+Control where the modal appears on screen with the `placement` prop.
+
+```tsx
+<Modal>
+  <Button variant="secondary">Center</Button>
+  <Modal.Backdrop>
+    <Modal.Container placement="center">
+      <Modal.Dialog className="sm:max-w-[360px]">
+        {/* ... */}
+      </Modal.Dialog>
+    </Modal.Container>
+  </Modal.Backdrop>
+</Modal>
+```
+
+### Sizes
+
+The modal supports multiple size variants.
+
+```tsx
+<Modal>
+  <Button variant="secondary">Large Modal</Button>
+  <Modal.Backdrop>
+    <Modal.Container size="lg">
+      <Modal.Dialog>
+        {/* ... */}
+      </Modal.Dialog>
+    </Modal.Container>
+  </Modal.Backdrop>
+</Modal>
+```
+
+### Backdrop Variants
+
+Customize the backdrop appearance.
+
+```tsx
+<Modal>
+  <Button variant="secondary">Blur Backdrop</Button>
+  <Modal.Backdrop variant="blur">
+    <Modal.Container>
+      <Modal.Dialog className="sm:max-w-[360px]">
+        {/* ... */}
+      </Modal.Dialog>
+    </Modal.Container>
+  </Modal.Backdrop>
+</Modal>
+```
+
+### Controlled Modal
+
+Control the modal state externally.
+
+```tsx
+const [isOpen, setIsOpen] = useState(false);
+
+<>
+  <Button onPress={() => setIsOpen(true)}>Open Modal</Button>
+  <Modal.Backdrop isOpen={isOpen} onOpenChange={setIsOpen}>
+    <Modal.Container>
+      <Modal.Dialog className="sm:max-w-[360px]">
+        <Modal.CloseTrigger />
+        {/* ... */}
+      </Modal.Dialog>
+    </Modal.Container>
+  </Modal.Backdrop>
+</>
+```
+
+### With useOverlayState
+
+Use the `useOverlayState` hook for a cleaner API.
+
+```tsx
+const state = useOverlayState();
+
+<>
+  <Button onPress={state.open}>Open Modal</Button>
+  <Modal.Backdrop isOpen={state.isOpen} onOpenChange={state.setOpen}>
+    <Modal.Container>
+      <Modal.Dialog className="sm:max-w-[360px]">
+        <Modal.CloseTrigger />
+        {/* ... */}
+      </Modal.Dialog>
+    </Modal.Container>
+  </Modal.Backdrop>
+</>
+```
+
+### Scroll Behavior
+
+Control where scrolling happens.
+
+```tsx
+<Modal>
+  <Button variant="secondary">Open Modal</Button>
+  <Modal.Backdrop>
+    <Modal.Container scroll="inside">
+      <Modal.Dialog className="sm:max-w-[360px]">
+        {/* Long content here */}
+      </Modal.Dialog>
+    </Modal.Container>
+  </Modal.Backdrop>
+</Modal>
+```
+
+### With Form
+
+```tsx
+<Modal>
+  <Button variant="secondary">Open Contact Form</Button>
+  <Modal.Backdrop>
+    <Modal.Container placement="auto">
+      <Modal.Dialog className="sm:max-w-md">
+        <Modal.CloseTrigger />
+        <Modal.Header>
+          <Modal.Icon className="bg-accent-soft text-accent-soft-foreground">
+            <Icon className="size-5" icon="gravity-ui:envelope" />
+          </Modal.Icon>
+          <Modal.Heading>Contact Us</Modal.Heading>
+        </Modal.Header>
+        <Modal.Body className="p-6">
+          <form className="flex flex-col gap-4">
+            <TextField className="w-full" name="name" type="text">
+              <Label>Name</Label>
+              <Input placeholder="Enter your name" />
+            </TextField>
+            <TextField className="w-full" name="email" type="email">
+              <Label>Email</Label>
+              <Input placeholder="Enter your email" />
+            </TextField>
+          </form>
+        </Modal.Body>
+        <Modal.Footer>
+          <Button slot="close" variant="secondary">Cancel</Button>
+          <Button slot="close">Send Message</Button>
+        </Modal.Footer>
+      </Modal.Dialog>
+    </Modal.Container>
+  </Modal.Backdrop>
+</Modal>
+```
+
+### Custom Trigger
+
+```tsx
+<Modal>
+  <Modal.Trigger className="group flex items-center gap-3 rounded-2xl bg-surface p-4 shadow-xs">
+    <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-soft-foreground">
+      <Icon className="size-6" icon="gravity-ui:gear" />
+    </div>
+    <div className="flex flex-1 flex-col gap-0.5">
+      <p className="text-sm font-semibold">Settings</p>
+      <p className="text-xs text-muted">Manage your preferences</p>
+    </div>
+  </Modal.Trigger>
+  <Modal.Backdrop>
+    {/* ... */}
+  </Modal.Backdrop>
+</Modal>
+```
+
+## API Reference
+
+### Modal (Root)
+
+The root component that provides context for all child components.
+
+<ParamField path="children" type="ReactNode" required>
+  The modal content including trigger and backdrop.
+</ParamField>
+
+<ParamField path="state" type="UseOverlayStateReturn">
+  Optional state object from `useOverlayState` hook for controlled behavior.
+</ParamField>
+
+### Modal.Trigger
+
+A custom trigger element for opening the modal.
+
+<ParamField path="children" type="ReactNode" required>
+  The trigger content.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### Modal.Backdrop
+
+The overlay backdrop behind the modal.
+
+<ParamField path="variant" type="'opaque' | 'blur' | 'transparent'">
+  The visual style of the backdrop.
+</ParamField>
+
+<ParamField path="isDismissable" type="boolean" default="true">
+  Whether to close the modal when the user clicks outside it.
+</ParamField>
+
+<ParamField path="isKeyboardDismissDisabled" type="boolean">
+  Whether pressing the ESC key to close the modal should be disabled.
+</ParamField>
+
+<ParamField path="isOpen" type="boolean">
+  Whether the modal is open (controlled).
+</ParamField>
+
+<ParamField path="onOpenChange" type="(isOpen: boolean) => void">
+  Callback fired when the open state changes (controlled).
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### Modal.Container
+
+The modal container that holds the dialog.
+
+<ParamField path="placement" type="'auto' | 'top' | 'center' | 'bottom'" default="'auto'">
+  The placement of the modal on the screen. `auto` positions at bottom on mobile and center on desktop.
+</ParamField>
+
+<ParamField path="scroll" type="'inside' | 'outside'">
+  Controls where scrolling happens. `inside` scrolls within the modal body, `outside` allows page scrolling.
+</ParamField>
+
+<ParamField path="size" type="'xs' | 'sm' | 'md' | 'lg' | 'cover' | 'full'">
+  The size of the modal. `cover` spans full screen with margins, `full` is completely fullscreen.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### Modal.Dialog
+
+The accessible dialog element.
+
+<ParamField path="children" type="ReactNode | ((props: DialogRenderProps) => ReactNode)" required>
+  The dialog content. Can be a render function to access render props like `close()`.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### Modal.Header
+
+The header section of the modal.
+
+<ParamField path="children" type="ReactNode" required>
+  The header content.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### Modal.Heading
+
+The heading/title of the modal.
+
+<ParamField path="children" type="ReactNode" required>
+  The heading text.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### Modal.Icon
+
+An optional icon displayed in the header.
+
+<ParamField path="children" type="ReactNode" required>
+  The icon element.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### Modal.Body
+
+The main content area of the modal.
+
+<ParamField path="children" type="ReactNode" required>
+  The body content.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### Modal.Footer
+
+The footer section typically containing actions.
+
+<ParamField path="children" type="ReactNode" required>
+  The footer content (usually buttons).
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### Modal.CloseTrigger
+
+A close button positioned in the top-right corner.
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Optional custom close icon.
+</ParamField>
+
+## Close Methods
+
+### Using slot="close"
+
+The simplest way to close a modal - add `slot="close"` to any Button:
+
+```tsx
+<Button slot="close">Close</Button>
+```
+
+### Using Dialog render props
+
+Access the `close` method from Dialog's render props:
+
+```tsx
+<Modal.Dialog>
+  {(renderProps) => (
+    <>
+      <Modal.Body>Content here</Modal.Body>
+      <Modal.Footer>
+        <Button onPress={() => renderProps.close()}>Close</Button>
+      </Modal.Footer>
+    </>
+  )}
+</Modal.Dialog>
+```
+
+## Accessibility
+
+- Built on React Aria Components for ARIA compliance
+- Automatically traps focus within the modal
+- Supports keyboard navigation (ESC to close by default)
+- Proper ARIA roles and labels
+- Screen reader announcements
+
+## Examples
+
+See the [Modal Storybook](https://storybook.heroui.com/?path=/docs/components-overlays-modal) for more examples.

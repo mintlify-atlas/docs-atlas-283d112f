@@ -1,0 +1,247 @@
+---
+title: 'Button Group'
+description: 'Group multiple buttons together with shared styles and behavior'
+---
+
+## Overview
+
+Button Group allows you to group multiple buttons together with shared styles and behavior. Buttons within a group inherit size, variant, and disabled state from the group, while maintaining the ability to override individual properties.
+
+## Import
+
+```tsx
+import { ButtonGroup, Button } from '@heroui/react';
+```
+
+## Usage
+
+### Basic Example
+
+```tsx
+<ButtonGroup>
+  <Button>First</Button>
+  <Button>Second</Button>
+  <Button>Third</Button>
+</ButtonGroup>
+```
+
+### Sizes
+
+Control the size of all buttons in the group:
+
+```tsx
+<ButtonGroup size="sm">
+  <Button>First</Button>
+  <Button>Second</Button>
+  <Button>Third</Button>
+</ButtonGroup>
+
+<ButtonGroup size="md">
+  <Button>First</Button>
+  <Button>Second</Button>
+  <Button>Third</Button>
+</ButtonGroup>
+
+<ButtonGroup size="lg">
+  <Button>First</Button>
+  <Button>Second</Button>
+  <Button>Third</Button>
+</ButtonGroup>
+```
+
+### Variants
+
+Apply a variant style to all buttons:
+
+```tsx
+<ButtonGroup variant="primary">
+  <Button>First</Button>
+  <Button>Second</Button>
+  <Button>Third</Button>
+</ButtonGroup>
+
+<ButtonGroup variant="secondary">
+  <Button>First</Button>
+  <Button>Second</Button>
+  <Button>Third</Button>
+</ButtonGroup>
+
+<ButtonGroup variant="outline">
+  <Button>First</Button>
+  <Button>Second</Button>
+  <Button>Third</Button>
+</ButtonGroup>
+```
+
+### Full Width
+
+Make the button group span the full width of its container:
+
+```tsx
+<ButtonGroup fullWidth>
+  <Button>First</Button>
+  <Button>Second</Button>
+  <Button>Third</Button>
+</ButtonGroup>
+```
+
+### Disabled State
+
+Disable all buttons in the group:
+
+```tsx
+<ButtonGroup isDisabled>
+  <Button>First</Button>
+  <Button>Second</Button>
+  <Button>Third</Button>
+</ButtonGroup>
+```
+
+Individual buttons can override the group's disabled state:
+
+```tsx
+<ButtonGroup isDisabled>
+  <Button>First (disabled)</Button>
+  <Button>Second (disabled)</Button>
+  <Button isDisabled={false}>Third (enabled)</Button>
+</ButtonGroup>
+```
+
+### Without Separator
+
+Hide the separator between buttons:
+
+```tsx
+<ButtonGroup hideSeparator>
+  <Button>First</Button>
+  <Button>Second</Button>
+  <Button>Third</Button>
+</ButtonGroup>
+```
+
+### With Icons
+
+```tsx
+import { Icon } from '@iconify/react';
+
+<ButtonGroup variant="secondary">
+  <Button>
+    <Icon icon="gravity-ui:globe" />
+    Search
+  </Button>
+  <Button>
+    <Icon icon="gravity-ui:plus" />
+    Add
+  </Button>
+  <Button>
+    <Icon icon="gravity-ui:trash-bin" />
+    Delete
+  </Button>
+</ButtonGroup>
+```
+
+### Icon-Only Buttons
+
+```tsx
+<ButtonGroup variant="tertiary">
+  <Button isIconOnly>
+    <Icon icon="gravity-ui:text-align-left" />
+  </Button>
+  <Button isIconOnly>
+    <Icon icon="gravity-ui:text-align-center" />
+  </Button>
+  <Button isIconOnly>
+    <Icon icon="gravity-ui:text-align-right" />
+  </Button>
+</ButtonGroup>
+```
+
+## Examples
+
+### Split Button with Dropdown
+
+```tsx
+<ButtonGroup>
+  <Button>Merge pull request</Button>
+  <Dropdown>
+    <Button isIconOnly aria-label="More options">
+      <Icon icon="gravity-ui:chevron-down" />
+    </Button>
+    <Dropdown.Popover placement="bottom end">
+      <Dropdown.Menu>
+        <Dropdown.Item id="merge">Create a merge commit</Dropdown.Item>
+        <Dropdown.Item id="squash">Squash and merge</Dropdown.Item>
+        <Dropdown.Item id="rebase">Rebase and merge</Dropdown.Item>
+      </Dropdown.Menu>
+    </Dropdown.Popover>
+  </Dropdown>
+</ButtonGroup>
+```
+
+### Navigation Buttons
+
+```tsx
+<ButtonGroup variant="tertiary">
+  <Button>
+    <Icon icon="gravity-ui:chevron-left" />
+    Previous
+  </Button>
+  <Button>
+    Next
+    <Icon icon="gravity-ui:chevron-right" />
+  </Button>
+</ButtonGroup>
+```
+
+## API Reference
+
+### ButtonGroup Props
+
+<ParamField path="size" type="'sm' | 'md' | 'lg'">
+  Size of all buttons in the group. Individual buttons can override this.
+</ParamField>
+
+<ParamField path="variant" type="'primary' | 'secondary' | 'tertiary' | 'outline' | 'ghost' | 'danger'">
+  Visual style variant for all buttons in the group. Individual buttons can override this.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether all buttons in the group are disabled. Individual buttons can override this.
+</ParamField>
+
+<ParamField path="fullWidth" type="boolean" default="false">
+  Whether the button group should span the full width of its container.
+</ParamField>
+
+<ParamField path="hideSeparator" type="boolean" default="false">
+  Whether to hide the separator between buttons.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the button group container.
+</ParamField>
+
+<ParamField path="children" type="React.ReactNode">
+  Button components to group together.
+</ParamField>
+
+## Accessibility
+
+- Button Group wraps buttons but doesn't change their individual accessibility features
+- Each button maintains its own focus state and keyboard navigation
+- Use appropriate `aria-label` attributes on icon-only buttons
+- Disabled buttons are properly marked with `aria-disabled`
+
+## Best Practices
+
+<Tip>
+  Use Button Group when you have related actions that should be visually connected. For example, text formatting tools, navigation controls, or split buttons with dropdowns.
+</Tip>
+
+<Warning>
+  Don't use Button Group for unrelated actions. Keep grouped buttons semantically related to maintain clear user intent.
+</Warning>
+
+<Note>
+  Individual buttons within a group can override the group's `size`, `variant`, and `isDisabled` props for more flexible layouts.
+</Note>

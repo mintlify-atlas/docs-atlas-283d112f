@@ -1,0 +1,171 @@
+---
+title: "FieldError"
+description: "Error message component for displaying validation errors on form fields."
+icon: "triangle-exclamation"
+---
+
+FieldError displays validation error messages for form fields.
+
+## Import
+
+```tsx
+import { FieldError } from "@heroui/react";
+```
+
+## Usage
+
+### Basic FieldError
+
+```tsx
+<FieldError>This field is required</FieldError>
+```
+
+### With TextField
+
+```tsx
+<TextField isInvalid isRequired>
+  <Label>Email</Label>
+  <Input placeholder="Enter your email" />
+  <FieldError>Please enter a valid email address</FieldError>
+</TextField>
+```
+
+### With SearchField
+
+```tsx
+<SearchField isInvalid isRequired value="ab">
+  <Label>Search</Label>
+  <SearchField.Group>
+    <SearchField.SearchIcon />
+    <SearchField.Input placeholder="Search..." />
+    <SearchField.ClearButton />
+  </SearchField.Group>
+  <FieldError>Search query must be at least 3 characters</FieldError>
+</SearchField>
+```
+
+### With NumberField
+
+```tsx
+<NumberField isInvalid isRequired minValue={0} value={-5}>
+  <Label>Quantity</Label>
+  <NumberField.Group>
+    <NumberField.DecrementButton />
+    <NumberField.Input />
+    <NumberField.IncrementButton />
+  </NumberField.Group>
+  <FieldError>Quantity must be greater than or equal to 0</FieldError>
+</NumberField>
+```
+
+### With ComboBox
+
+```tsx
+<ComboBox isRequired isInvalid>
+  <Label>Favorite Animal</Label>
+  <ComboBox.InputGroup>
+    <Input placeholder="Search animals..." />
+    <ComboBox.Trigger />
+  </ComboBox.InputGroup>
+  <ComboBox.Popover>
+    <ListBox>
+      <ListBox.Item id="cat">Cat</ListBox.Item>
+    </ListBox>
+  </ComboBox.Popover>
+  <FieldError>Please select an animal</FieldError>
+</ComboBox>
+```
+
+### With Autocomplete
+
+```tsx
+<Autocomplete isRequired isInvalid selectionMode="single">
+  <Label>State</Label>
+  <Autocomplete.Trigger>
+    <Autocomplete.Value />
+    <Autocomplete.Indicator />
+  </Autocomplete.Trigger>
+  <Autocomplete.Popover>
+    {/* ... */}
+  </Autocomplete.Popover>
+  <FieldError>Please select a state</FieldError>
+</Autocomplete>
+```
+
+### Dynamic Error Messages
+
+```tsx
+const [value, setValue] = useState("");
+const isInvalid = value.length > 0 && value.length < 3;
+
+<TextField isInvalid={isInvalid} value={value} onChange={setValue}>
+  <Label>Username</Label>
+  <Input />
+  {isInvalid ? (
+    <FieldError>Username must be at least 3 characters</FieldError>
+  ) : (
+    <Description>Choose a unique username</Description>
+  )}
+</TextField>
+```
+
+### With Custom Validation
+
+```tsx
+<TextField
+  isRequired
+  validate={(value) => {
+    if (value.length < 3) {
+      return "Name must be at least 3 characters";
+    }
+    if (!/^[a-zA-Z\s]+$/.test(value)) {
+      return "Name can only contain letters and spaces";
+    }
+    return null;
+  }}
+>
+  <Label>Name</Label>
+  <Input />
+  <FieldError />
+</TextField>
+```
+
+### Render Props
+
+```tsx
+<TextField isInvalid isRequired>
+  <Label>Email</Label>
+  <Input />
+  <FieldError>
+    {({ validationErrors }) => (
+      <>
+        {validationErrors.map((error, i) => (
+          <div key={i}>{error}</div>
+        ))}
+      </>
+    )}
+  </FieldError>
+</TextField>
+```
+
+## API Reference
+
+### FieldError Props
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+<ParamField path="children" type="ReactNode | RenderProps">
+  The error message content or render function. Render function receives validation state.
+</ParamField>
+
+Inherits all React Aria FieldError props.
+
+## Accessibility
+
+- Automatically associated with form controls via ARIA
+- Uses `role="alert"` for immediate error announcement
+- Announced by screen readers when validation fails
+- Hidden when field is valid
+- Links to the field via `aria-describedby`

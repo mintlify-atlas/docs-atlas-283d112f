@@ -1,0 +1,120 @@
+---
+title: composeTwRenderProps
+description: Utility function for composing Tailwind CSS classes with React Aria render props
+---
+
+## Overview
+
+`composeTwRenderProps` is a utility function that merges Tailwind CSS classes with React Aria Components' render prop pattern. It enables seamless integration of dynamic styling with React Aria's component state.
+
+## Import
+
+```tsx
+import { composeTwRenderProps } from "@heroui/react";
+```
+
+## Signature
+
+```typescript
+function composeTwRenderProps<T>(
+  className: string | ((v: T) => string) | undefined,
+  tailwind?: string | ((v: T) => string | undefined)
+): string | ((v: T) => string)
+```
+
+## Parameters
+
+<ParamField path="className" type="string | ((v: T) => string) | undefined">
+  The base className that can be a string, a function that returns a string based on render props, or undefined.
+</ParamField>
+
+<ParamField path="tailwind" type="string | ((v: T) => string | undefined)" default="undefined">
+  The Tailwind CSS classes to merge. Can be a static string or a function that receives render props and returns classes.
+</ParamField>
+
+## Returns
+
+Returns a string or a function that returns a string, suitable for use as a className prop in React Aria Components.
+
+## Usage
+
+### Basic Usage
+
+```tsx
+import { Button as ButtonPrimitive } from "react-aria-components";
+import { composeTwRenderProps } from "@heroui/react";
+
+const Button = ({ className, children, ...props }) => {
+  return (
+    <ButtonPrimitive
+      className={composeTwRenderProps(
+        className,
+        "px-4 py-2 rounded-lg bg-blue-500 text-white"
+      )}
+      {...props}
+    >
+      {children}
+    </ButtonPrimitive>
+  );
+};
+```
+
+### With Render Props
+
+```tsx
+import { Button as ButtonPrimitive } from "react-aria-components";
+import { composeTwRenderProps } from "@heroui/react";
+
+const Button = ({ className, children, ...props }) => {
+  return (
+    <ButtonPrimitive
+      className={composeTwRenderProps(
+        className,
+        (renderProps) => {
+          return renderProps.isPressed
+            ? "bg-blue-700 scale-95"
+            : "bg-blue-500";
+        }
+      )}
+      {...props}
+    >
+      {children}
+    </ButtonPrimitive>
+  );
+};
+```
+
+### With Tailwind Variants
+
+```tsx
+import { Button as ButtonPrimitive } from "react-aria-components";
+import { composeTwRenderProps, buttonVariants } from "@heroui/react";
+
+const Button = ({ className, variant, size, ...props }) => {
+  const styles = buttonVariants({ variant, size });
+
+  return (
+    <ButtonPrimitive
+      className={composeTwRenderProps(className, styles)}
+      {...props}
+    >
+      {(renderProps) => (
+        typeof children === "function" ? children(renderProps) : children
+      )}
+    </ButtonPrimitive>
+  );
+};
+```
+
+## How It Works
+
+The function internally uses React Aria's `composeRenderProps` and Tailwind Variants' `cx` utility to:
+
+1. Handle both static strings and render prop functions
+2. Merge classes using Tailwind's class merging logic
+3. Preserve React Aria's render prop state (hover, pressed, focused, etc.)
+
+## Related
+
+- [tailwind-variants](/api/tailwind-variants) - For creating variant-based styles
+- [CSS Variables](/api/css-variables) - Design token reference

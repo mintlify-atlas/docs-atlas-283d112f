@@ -1,0 +1,197 @@
+---
+title: "Color Area"
+description: "A two-dimensional color area component that allows users to select colors by adjusting two color channels simultaneously."
+---
+
+## Installation
+
+```bash
+npm install @heroui/react
+```
+
+## Import
+
+```tsx
+import { ColorArea } from "@heroui/react";
+```
+
+## Usage
+
+ColorArea allows users to adjust two color channels at once using a 2D gradient interface.
+
+### Default
+
+```tsx
+import { ColorArea } from "@heroui/react";
+
+export default function Example() {
+  return (
+    <ColorArea defaultValue="hsl(50, 100%, 50%)">
+      <ColorArea.Thumb />
+    </ColorArea>
+  );
+}
+```
+
+### With Dots Pattern
+
+```tsx
+import { ColorArea } from "@heroui/react";
+
+export default function Example() {
+  return (
+    <ColorArea defaultValue="hsl(50, 100%, 50%)" showDots>
+      <ColorArea.Thumb />
+    </ColorArea>
+  );
+}
+```
+
+### Controlled
+
+```tsx
+import { ColorArea } from "@heroui/react";
+import { parseColor } from "react-aria-components";
+import { useState } from "react";
+
+export default function Example() {
+  const [color, setColor] = useState(parseColor("hsl(50, 100%, 50%)"));
+
+  return (
+    <div className="flex flex-col gap-4">
+      <ColorArea value={color} onChange={setColor}>
+        <ColorArea.Thumb />
+      </ColorArea>
+      <p className="text-sm text-muted">
+        Current color: <span className="font-medium">{color.toString("hsl")}</span>
+      </p>
+    </div>
+  );
+}
+```
+
+### Color Channels
+
+You can customize which color channels are used for the X and Y axes:
+
+```tsx
+import { ColorArea } from "@heroui/react";
+
+export default function Example() {
+  return (
+    <div className="flex flex-col gap-8">
+      {/* HSB: Saturation vs Brightness (default) */}
+      <ColorArea defaultValue="hsl(30, 100%, 50%)">
+        <ColorArea.Thumb />
+      </ColorArea>
+
+      {/* RGB: Red vs Green */}
+      <ColorArea defaultValue="rgb(255, 100, 50)" xChannel="red" yChannel="green">
+        <ColorArea.Thumb />
+      </ColorArea>
+
+      {/* RGB: Blue vs Green */}
+      <ColorArea defaultValue="rgb(50, 100, 255)" xChannel="blue" yChannel="green">
+        <ColorArea.Thumb />
+      </ColorArea>
+    </div>
+  );
+}
+```
+
+### Disabled
+
+```tsx
+import { ColorArea } from "@heroui/react";
+
+export default function Example() {
+  return (
+    <ColorArea isDisabled defaultValue="hsl(200, 100%, 50%)">
+      <ColorArea.Thumb />
+    </ColorArea>
+  );
+}
+```
+
+## Components
+
+- **ColorArea** - Root component that renders the color gradient
+- **ColorArea.Thumb** - Draggable thumb to select a color point
+
+## API Reference
+
+### ColorArea Props
+
+<ParamField path="defaultValue" type="string | Color">
+  The default color value (uncontrolled).
+</ParamField>
+
+<ParamField path="value" type="string | Color">
+  The current color value (controlled).
+</ParamField>
+
+<ParamField path="onChange" type="(color: Color) => void">
+  Handler called when the color changes.
+</ParamField>
+
+<ParamField path="colorSpace" type="'rgb' | 'hsl' | 'hsb'" default="hsb">
+  The color space to use for the color area.
+</ParamField>
+
+<ParamField path="xChannel" type="ColorChannel" default="saturation">
+  The color channel for the horizontal axis.
+</ParamField>
+
+<ParamField path="yChannel" type="ColorChannel" default="brightness">
+  The color channel for the vertical axis.
+</ParamField>
+
+<ParamField path="showDots" type="boolean" default="false">
+  Whether to show a dot pattern overlay on the color area.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the color area is disabled.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS class for the color area.
+</ParamField>
+
+### ColorArea.Thumb Props
+
+<ParamField path="className" type="string">
+  Additional CSS class for the thumb element.
+</ParamField>
+
+## Color Channels by Color Space
+
+### HSB (Hue, Saturation, Brightness)
+- `hue`
+- `saturation`
+- `brightness`
+- `alpha`
+
+### HSL (Hue, Saturation, Lightness)
+- `hue`
+- `saturation`
+- `lightness`
+- `alpha`
+
+### RGB (Red, Green, Blue)
+- `red`
+- `green`
+- `blue`
+- `alpha`
+
+## Accessibility
+
+- Built on React Aria Components ColorArea primitive
+- Full keyboard navigation support
+- Arrow keys move the thumb
+- Shift + arrow keys for larger increments
+- Proper ARIA labels and roles
+
+## Examples
+
+For more examples and use cases, check the [Storybook stories](https://github.com/heroui/heroui/blob/main/packages/react/src/components/color-area/color-area.stories.tsx).

@@ -1,0 +1,163 @@
+---
+title: "Breadcrumbs"
+description: "Navigation component showing the current page's location in the site hierarchy"
+icon: "list"
+---
+
+## Overview
+
+Breadcrumbs help users understand their current location in a navigation hierarchy and provide a way to navigate back to parent pages. Built on React Aria Components for accessibility.
+
+## Import
+
+```tsx
+import { Breadcrumbs } from "@heroui/react";
+```
+
+## Usage
+
+### Basic Breadcrumbs
+
+```tsx
+<Breadcrumbs>
+  <Breadcrumbs.Item href="/">Home</Breadcrumbs.Item>
+  <Breadcrumbs.Item href="/products">Products</Breadcrumbs.Item>
+  <Breadcrumbs.Item href="/products/electronics">Electronics</Breadcrumbs.Item>
+  <Breadcrumbs.Item>Laptops</Breadcrumbs.Item>
+</Breadcrumbs>
+```
+
+### Custom Separator
+
+```tsx
+<Breadcrumbs separator={<span>/</span>}>
+  <Breadcrumbs.Item href="/">Home</Breadcrumbs.Item>
+  <Breadcrumbs.Item href="/docs">Docs</Breadcrumbs.Item>
+  <Breadcrumbs.Item>Components</Breadcrumbs.Item>
+</Breadcrumbs>
+```
+
+### Custom Icon Separator
+
+```tsx
+<Breadcrumbs separator={
+  <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+    <path d="M5.555 17.776l8-16 .894.448-8 16-.894-.448z" />
+  </svg>
+}>
+  <Breadcrumbs.Item href="/">Home</Breadcrumbs.Item>
+  <Breadcrumbs.Item href="/blog">Blog</Breadcrumbs.Item>
+  <Breadcrumbs.Item>Post</Breadcrumbs.Item>
+</Breadcrumbs>
+```
+
+### With Link Props
+
+```tsx
+<Breadcrumbs>
+  <Breadcrumbs.Item href="/" target="_blank" rel="noopener">
+    Home
+  </Breadcrumbs.Item>
+  <Breadcrumbs.Item href="/settings">Settings</Breadcrumbs.Item>
+  <Breadcrumbs.Item>Profile</Breadcrumbs.Item>
+</Breadcrumbs>
+```
+
+### Disabled Item
+
+```tsx
+<Breadcrumbs>
+  <Breadcrumbs.Item href="/">Home</Breadcrumbs.Item>
+  <Breadcrumbs.Item isDisabled href="/admin">
+    Admin
+  </Breadcrumbs.Item>
+  <Breadcrumbs.Item>Settings</Breadcrumbs.Item>
+</Breadcrumbs>
+```
+
+## API Reference
+
+### Breadcrumbs (Root)
+
+The container for breadcrumb items.
+
+<ParamField path="separator" type="ReactNode">
+  Custom separator to display between breadcrumb items. Defaults to a chevron right icon.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the breadcrumbs container.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The breadcrumb items.
+</ParamField>
+
+### Breadcrumbs.Item
+
+Individual breadcrumb item representing a page in the hierarchy.
+
+<ParamField path="href" type="string">
+  The URL the breadcrumb item links to. If not provided, the item is treated as the current page.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the breadcrumb item is disabled.
+</ParamField>
+
+<ParamField path="target" type="string">
+  Where to open the linked document.
+</ParamField>
+
+<ParamField path="rel" type="string">
+  The relationship between the current and linked document.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the breadcrumb item.
+</ParamField>
+
+<ParamField path="children" type="ReactNode | Function" required>
+  The content of the breadcrumb item. Can be a render function receiving `{ isCurrent }` for custom rendering.
+</ParamField>
+
+## Accessibility
+
+- Uses semantic `<nav>` element with breadcrumb navigation
+- Current page is marked with `aria-current="page"`
+- Keyboard navigation with Tab key
+- Screen readers announce the breadcrumb trail correctly
+- Separators are decorative and properly hidden from assistive technologies
+
+## Styling
+
+The Breadcrumbs component provides slots for styling different parts:
+
+- `base`: The root breadcrumbs container
+- `item`: Individual breadcrumb item wrapper
+- `link`: The link element within each item
+- `separator`: The separator between items
+
+### Customization
+
+```tsx
+<Breadcrumbs className="text-sm">
+  <Breadcrumbs.Item href="/" className="font-semibold">
+    Home
+  </Breadcrumbs.Item>
+  <Breadcrumbs.Item href="/products">
+    Products
+  </Breadcrumbs.Item>
+  <Breadcrumbs.Item className="text-muted">
+    Current Page
+  </Breadcrumbs.Item>
+</Breadcrumbs>
+```
+
+## Best Practices
+
+- Always include the current page as the last item (without href)
+- Keep breadcrumb labels concise
+- Show the full path from home to current page
+- Consider collapsing middle items on mobile with an ellipsis for long paths
+- Use meaningful, descriptive labels that match page titles

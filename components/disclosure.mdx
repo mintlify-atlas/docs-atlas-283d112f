@@ -1,0 +1,318 @@
+---
+title: 'Disclosure'
+description: 'A simple expand/collapse component for showing and hiding content'
+icon: 'chevron-down'
+---
+
+## Overview
+
+The Disclosure component is a simple compound component that allows users to toggle the visibility of content. Unlike Accordion, it's designed for standalone use cases where you need a single expandable section.
+
+## Installation
+
+```bash
+import { Disclosure } from '@heroui/react';
+```
+
+## Usage
+
+### Basic Example
+
+```jsx
+import { Disclosure } from '@heroui/react';
+import { Button } from '@heroui/react';
+
+function Example() {
+  const [isExpanded, setIsExpanded] = React.useState(false);
+
+  return (
+    <Disclosure isExpanded={isExpanded} onExpandedChange={setIsExpanded}>
+      <Disclosure.Heading>
+        <Button slot="trigger" variant="secondary">
+          Toggle content
+          <Disclosure.Indicator />
+        </Button>
+      </Disclosure.Heading>
+      <Disclosure.Content>
+        <Disclosure.Body>
+          This content can be shown or hidden.
+        </Disclosure.Body>
+      </Disclosure.Content>
+    </Disclosure>
+  );
+}
+```
+
+### With Custom Trigger
+
+```jsx
+<Disclosure isExpanded={isExpanded} onExpandedChange={setIsExpanded}>
+  <Disclosure.Trigger className="flex w-full items-center justify-between rounded-md border px-4 py-2">
+    <span>View details</span>
+    <Disclosure.Indicator />
+  </Disclosure.Trigger>
+  <Disclosure.Content>
+    <Disclosure.Body className="rounded-lg border p-4">
+      <p>Detailed information goes here.</p>
+    </Disclosure.Body>
+  </Disclosure.Content>
+</Disclosure>
+```
+
+### QR Code Example
+
+```jsx
+import { Icon } from '@iconify/react';
+
+<Disclosure isExpanded={isExpanded} onExpandedChange={setIsExpanded}>
+  <Disclosure.Heading>
+    <Button slot="trigger" variant="secondary">
+      <Icon icon="gravity-ui:qr-code" />
+      Preview HeroUI Native
+      <Disclosure.Indicator />
+    </Button>
+  </Disclosure.Heading>
+  <Disclosure.Content>
+    <Disclosure.Body className="flex flex-col items-center rounded-3xl bg-surface p-4 shadow-surface">
+      <p className="text-sm text-muted">
+        Scan this QR code with your camera app.
+      </p>
+      <img
+        alt="QR Code"
+        className="aspect-square w-full max-w-54 object-cover"
+        src="/qr-code.png"
+      />
+      <Button className="mt-4" variant="primary">
+        Download App
+      </Button>
+    </Disclosure.Body>
+  </Disclosure.Content>
+</Disclosure>
+```
+
+### Custom Indicator
+
+```jsx
+import { Icon } from '@iconify/react';
+
+<Disclosure isExpanded={isExpanded} onExpandedChange={setIsExpanded}>
+  <Disclosure.Trigger className="flex items-center justify-between">
+    <span>Product Details</span>
+    <Disclosure.Indicator>
+      <Icon 
+        icon={isExpanded ? "gravity-ui:chevron-up" : "gravity-ui:chevron-down"} 
+      />
+    </Disclosure.Indicator>
+  </Disclosure.Trigger>
+  <Disclosure.Content>
+    <Disclosure.Body>
+      Product information...
+    </Disclosure.Body>
+  </Disclosure.Content>
+</Disclosure>
+```
+
+### Initially Expanded
+
+```jsx
+<Disclosure defaultExpanded>
+  <Disclosure.Trigger>
+    Toggle me
+    <Disclosure.Indicator />
+  </Disclosure.Trigger>
+  <Disclosure.Content>
+    <Disclosure.Body>
+      This content starts expanded
+    </Disclosure.Body>
+  </Disclosure.Content>
+</Disclosure>
+```
+
+### Disabled State
+
+```jsx
+<Disclosure isDisabled>
+  <Disclosure.Trigger>
+    Disabled disclosure
+    <Disclosure.Indicator />
+  </Disclosure.Trigger>
+  <Disclosure.Content>
+    <Disclosure.Body>
+      This content cannot be toggled
+    </Disclosure.Body>
+  </Disclosure.Content>
+</Disclosure>
+```
+
+## Component Structure
+
+The Disclosure is a compound component with the following parts:
+
+- **Disclosure** (Root) - The main container
+- **Disclosure.Heading** - Optional heading wrapper for the trigger
+- **Disclosure.Trigger** - Clickable trigger button
+- **Disclosure.Content** - Collapsible content wrapper with animation
+- **Disclosure.Body** - Content body with padding and styling
+- **Disclosure.Indicator** - Chevron/arrow indicator that rotates
+
+## API Reference
+
+### Disclosure (Root)
+
+<ParamField path="isExpanded" type="boolean">
+  Whether the disclosure is expanded (controlled)
+</ParamField>
+
+<ParamField path="defaultExpanded" type="boolean" default="false">
+  Whether the disclosure is expanded by default (uncontrolled)
+</ParamField>
+
+<ParamField path="onExpandedChange" type="(isExpanded: boolean) => void">
+  Handler called when the expanded state changes
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the disclosure is disabled
+</ParamField>
+
+<ParamField path="id" type="string">
+  Unique identifier for the disclosure
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes
+</ParamField>
+
+<ParamField path="children" type="ReactNode | ((values: DisclosureRenderProps) => ReactNode)">
+  Disclosure content (supports render props)
+</ParamField>
+
+### Disclosure.Heading
+
+<ParamField path="level" type="1 | 2 | 3 | 4 | 5 | 6" default="3">
+  Semantic heading level
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Heading content (typically contains Disclosure.Trigger)
+</ParamField>
+
+### Disclosure.Trigger
+
+<ParamField path="slot" type="'trigger'">
+  Slot name (use when inside Disclosure.Heading)
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes
+</ParamField>
+
+<ParamField path="children" type="ReactNode | ((values: ButtonRenderProps) => ReactNode)">
+  Trigger content (supports render props)
+</ParamField>
+
+### Disclosure.Content
+
+<ParamField path="className" type="string">
+  Additional CSS classes
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Content that will be shown/hidden
+</ParamField>
+
+### Disclosure.Body
+
+<ParamField path="className" type="string">
+  Additional CSS classes for the inner body wrapper
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Body content
+</ParamField>
+
+### Disclosure.Indicator
+
+<ParamField path="className" type="string">
+  Additional CSS classes
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Custom indicator icon (defaults to chevron that rotates on expand)
+</ParamField>
+
+## Accessibility
+
+- Follows WAI-ARIA disclosure pattern
+- Keyboard navigation support (Space/Enter to toggle)
+- Screen reader announcements for expanded/collapsed state
+- Proper ARIA attributes (`aria-expanded`, `aria-controls`)
+- Focus management
+
+## Examples
+
+### Controlled Disclosure
+
+```jsx
+function ControlledExample() {
+  const [isExpanded, setIsExpanded] = React.useState(false);
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center gap-4">
+        <Button onPress={() => setIsExpanded(!isExpanded)}>
+          {isExpanded ? 'Collapse' : 'Expand'} from outside
+        </Button>
+        <Chip color={isExpanded ? 'success' : 'default'}>
+          State: {isExpanded ? 'Expanded' : 'Collapsed'}
+        </Chip>
+      </div>
+      
+      <Disclosure isExpanded={isExpanded} onExpandedChange={setIsExpanded}>
+        <Disclosure.Trigger>
+          Toggle content
+          <Disclosure.Indicator />
+        </Disclosure.Trigger>
+        <Disclosure.Content>
+          <Disclosure.Body>
+            This disclosure is controlled from outside.
+          </Disclosure.Body>
+        </Disclosure.Content>
+      </Disclosure>
+    </div>
+  );
+}
+```
+
+### Product Details
+
+```jsx
+<Disclosure>
+  <Disclosure.Trigger className="flex items-center justify-between border rounded-md p-4">
+    <span className="flex items-center gap-2">
+      <Icon icon="gravity-ui:box" />
+      View product details
+    </span>
+    <Disclosure.Indicator />
+  </Disclosure.Trigger>
+  <Disclosure.Content>
+    <Disclosure.Body className="border rounded-lg p-4 space-y-4">
+      <h3 className="text-lg font-semibold">Product Details</h3>
+      <div className="grid gap-2 text-sm">
+        <div className="flex justify-between">
+          <span className="text-muted">Material:</span>
+          <span>100% Cotton</span>
+        </div>
+        <div className="flex justify-between">
+          <span className="text-muted">Size:</span>
+          <span>Medium (38-40)</span>
+        </div>
+      </div>
+    </Disclosure.Body>
+  </Disclosure.Content>
+</Disclosure>
+```

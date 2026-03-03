@@ -1,0 +1,298 @@
+---
+title: ListBox
+description: ListBox displays a list of selectable items with keyboard navigation support.
+---
+
+## Installation
+
+```bash
+npm install @heroui/react
+```
+
+## Import
+
+```tsx
+import { ListBox } from "@heroui/react";
+```
+
+## Usage
+
+### Basic
+
+```tsx
+<ListBox aria-label="Users" selectionMode="single">
+  <ListBox.Item id="1" textValue="Bob">
+    <Avatar size="sm">
+      <Avatar.Image src="/bob.jpg" />
+      <Avatar.Fallback>B</Avatar.Fallback>
+    </Avatar>
+    <div className="flex flex-col">
+      <Label>Bob</Label>
+      <Description>bob@heroui.com</Description>
+    </div>
+    <ListBox.ItemIndicator />
+  </ListBox.Item>
+  <ListBox.Item id="2" textValue="Fred">
+    <Avatar size="sm">
+      <Avatar.Image src="/fred.jpg" />
+      <Avatar.Fallback>F</Avatar.Fallback>
+    </Avatar>
+    <div className="flex flex-col">
+      <Label>Fred</Label>
+      <Description>fred@heroui.com</Description>
+    </div>
+    <ListBox.ItemIndicator />
+  </ListBox.Item>
+</ListBox>
+```
+
+### With Sections
+
+Group items into sections with headers.
+
+```tsx
+import { Header, Separator } from "@heroui/react";
+
+<ListBox aria-label="File actions" selectionMode="none" onAction={(key) => alert(key)}>
+  <ListBox.Section>
+    <Header>Actions</Header>
+    <ListBox.Item id="new-file" textValue="New file">
+      <Icon icon="gravity-ui:square-plus" className="size-4 text-muted" />
+      <div className="flex flex-col">
+        <Label>New file</Label>
+        <Description>Create a new file</Description>
+      </div>
+      <Kbd variant="light">
+        <Kbd.Abbr keyValue="command" />
+        <Kbd.Content>N</Kbd.Content>
+      </Kbd>
+    </ListBox.Item>
+    <ListBox.Item id="edit-file" textValue="Edit file">
+      <Icon icon="gravity-ui:pencil" className="size-4 text-muted" />
+      <div className="flex flex-col">
+        <Label>Edit file</Label>
+        <Description>Make changes</Description>
+      </div>
+      <Kbd variant="light">
+        <Kbd.Abbr keyValue="command" />
+        <Kbd.Content>E</Kbd.Content>
+      </Kbd>
+    </ListBox.Item>
+  </ListBox.Section>
+  <Separator />
+  <ListBox.Section>
+    <Header>Danger zone</Header>
+    <ListBox.Item id="delete-file" textValue="Delete file" variant="danger">
+      <Icon icon="gravity-ui:trash-bin" className="size-4 text-danger" />
+      <div className="flex flex-col">
+        <Label>Delete file</Label>
+        <Description>Move to trash</Description>
+      </div>
+      <Kbd variant="light">
+        <Kbd.Abbr keyValue="command" />
+        <Kbd.Abbr keyValue="shift" />
+        <Kbd.Content>D</Kbd.Content>
+      </Kbd>
+    </ListBox.Item>
+  </ListBox.Section>
+</ListBox>
+```
+
+### Multiple Selection
+
+Enable multiple item selection.
+
+```tsx
+<ListBox aria-label="Users" selectionMode="multiple">
+  <ListBox.Item id="1" textValue="Bob">
+    <Avatar size="sm">
+      <Avatar.Image src="/bob.jpg" />
+      <Avatar.Fallback>B</Avatar.Fallback>
+    </Avatar>
+    <div className="flex flex-col">
+      <Label>Bob</Label>
+      <Description>bob@heroui.com</Description>
+    </div>
+    <ListBox.ItemIndicator />
+  </ListBox.Item>
+  <ListBox.Item id="2" textValue="Fred">
+    <Avatar size="sm">
+      <Avatar.Image src="/fred.jpg" />
+      <Avatar.Fallback>F</Avatar.Fallback>
+    </Avatar>
+    <div className="flex flex-col">
+      <Label>Fred</Label>
+      <Description>fred@heroui.com</Description>
+    </div>
+    <ListBox.ItemIndicator />
+  </ListBox.Item>
+</ListBox>
+```
+
+### Disabled Items
+
+Disable specific items.
+
+```tsx
+<ListBox
+  aria-label="File actions"
+  disabledKeys={["delete-file"]}
+  selectionMode="none"
+  onAction={(key) => alert(key)}
+>
+  <ListBox.Item id="new-file" textValue="New file">
+    <Icon icon="gravity-ui:square-plus" className="size-4 text-muted" />
+    <div className="flex flex-col">
+      <Label>New file</Label>
+      <Description>Create a new file</Description>
+    </div>
+  </ListBox.Item>
+  <ListBox.Item id="delete-file" textValue="Delete file">
+    <Icon icon="gravity-ui:trash-bin" className="size-4 text-muted" />
+    <div className="flex flex-col">
+      <Label>Delete file</Label>
+      <Description>This action is disabled</Description>
+    </div>
+  </ListBox.Item>
+</ListBox>
+```
+
+### Custom Indicator
+
+Customize the selection indicator.
+
+```tsx
+<ListBox aria-label="Users" selectionMode="multiple">
+  <ListBox.Item id="1" textValue="Bob">
+    <Avatar size="sm">
+      <Avatar.Image src="/bob.jpg" />
+      <Avatar.Fallback>B</Avatar.Fallback>
+    </Avatar>
+    <div className="flex flex-col">
+      <Label>Bob</Label>
+      <Description>bob@heroui.com</Description>
+    </div>
+    <ListBox.ItemIndicator>
+      {({ isSelected }) =>
+        isSelected ? <Icon icon="gravity-ui:check" className="size-4 text-accent" /> : null
+      }
+    </ListBox.ItemIndicator>
+  </ListBox.Item>
+</ListBox>
+```
+
+### Controlled Selection
+
+```tsx
+import { useState } from "react";
+
+const [selected, setSelected] = useState(new Set(["1"]));
+
+<ListBox
+  aria-label="Users"
+  selectedKeys={selected}
+  selectionMode="multiple"
+  onSelectionChange={setSelected}
+>
+  <ListBox.Item id="1" textValue="Bob">
+    <Avatar size="sm">
+      <Avatar.Image src="/bob.jpg" />
+      <Avatar.Fallback>B</Avatar.Fallback>
+    </Avatar>
+    <div className="flex flex-col">
+      <Label>Bob</Label>
+      <Description>bob@heroui.com</Description>
+    </div>
+    <ListBox.ItemIndicator />
+  </ListBox.Item>
+  <ListBox.Item id="2" textValue="Fred">
+    <Avatar size="sm">
+      <Avatar.Image src="/fred.jpg" />
+      <Avatar.Fallback>F</Avatar.Fallback>
+    </Avatar>
+    <div className="flex flex-col">
+      <Label>Fred</Label>
+      <Description>fred@heroui.com</Description>
+    </div>
+    <ListBox.ItemIndicator />
+  </ListBox.Item>
+</ListBox>
+```
+
+## API Reference
+
+### ListBox
+
+The root listbox component with keyboard navigation.
+
+<ParamField path="variant" type="string">
+  The visual variant of the listbox.
+</ParamField>
+
+<ParamField path="selectionMode" type="'none' | 'single' | 'multiple'" default="'none'">
+  The selection behavior.
+</ParamField>
+
+<ParamField path="selectedKeys" type="Selection">
+  The currently selected keys (controlled).
+</ParamField>
+
+<ParamField path="onSelectionChange" type="(keys: Selection) => void">
+  Handler called when selection changes.
+</ParamField>
+
+<ParamField path="disabledKeys" type="Iterable<Key>">
+  Keys of items that are disabled.
+</ParamField>
+
+<ParamField path="onAction" type="(key: Key) => void">
+  Handler called when an item is activated.
+</ParamField>
+
+<ParamField path="aria-label" type="string" required>
+  Accessibility label for the listbox.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes.
+</ParamField>
+
+### ListBox.Item
+
+A selectable item in the listbox.
+
+<ParamField path="id" type="string | number" required>
+  Unique identifier for the item.
+</ParamField>
+
+<ParamField path="textValue" type="string" required>
+  Text content for accessibility and filtering.
+</ParamField>
+
+<ParamField path="variant" type="'danger' | ...">
+  Visual variant for the item.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes.
+</ParamField>
+
+### ListBox.ItemIndicator
+
+Displays a selection indicator for the item.
+
+<ParamField path="children" type="({ isSelected: boolean }) => ReactNode">
+  Render function to customize the indicator based on selection state.
+</ParamField>
+
+### ListBox.Section
+
+Groups related items together.
+
+<ParamField path="className" type="string">
+  Additional CSS classes.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The items and optional header in this section.
+</ParamField>

@@ -1,0 +1,365 @@
+---
+title: "Autocomplete"
+description: "A searchable select component with filter support for single and multiple selection."
+icon: "magnifying-glass"
+---
+
+Autocomplete provides a searchable dropdown with filtering capabilities for selecting one or multiple items.
+
+## Import
+
+```tsx
+import { Autocomplete } from "@heroui/react";
+import { Label } from "@heroui/react";
+import { SearchField } from "@heroui/react";
+import { ListBox } from "@heroui/react";
+```
+
+## Usage
+
+### Basic Autocomplete
+
+```tsx
+const [selectedKey, setSelectedKey] = useState<Key | null>(null);
+const { contains } = useFilter({ sensitivity: "base" });
+
+<Autocomplete
+  className="w-[256px]"
+  placeholder="Select an animal"
+  selectionMode="single"
+  value={selectedKey}
+  onChange={setSelectedKey}
+>
+  <Label>Favorite Animal</Label>
+  <Autocomplete.Trigger>
+    <Autocomplete.Value />
+    <Autocomplete.Indicator />
+  </Autocomplete.Trigger>
+  <Autocomplete.Popover>
+    <Autocomplete.Filter filter={contains}>
+      <SearchField autoFocus name="search" variant="secondary">
+        <SearchField.Group>
+          <SearchField.SearchIcon />
+          <SearchField.Input placeholder="Search animals..." />
+          <SearchField.ClearButton />
+        </SearchField.Group>
+      </SearchField>
+      <ListBox renderEmptyState={() => <EmptyState>No results found</EmptyState>}>
+        <ListBox.Item id="cat" textValue="Cat">
+          Cat
+          <ListBox.ItemIndicator />
+        </ListBox.Item>
+      </ListBox>
+    </Autocomplete.Filter>
+  </Autocomplete.Popover>
+</Autocomplete>
+```
+
+### With Clear Button
+
+```tsx
+<Autocomplete
+  className="w-[256px]"
+  placeholder="Select an animal"
+  selectionMode="single"
+  value={selectedKey}
+  onChange={setSelectedKey}
+>
+  <Label>Favorite Animal</Label>
+  <Autocomplete.Trigger>
+    <Autocomplete.Value />
+    <Autocomplete.ClearButton />
+    <Autocomplete.Indicator />
+  </Autocomplete.Trigger>
+  <Autocomplete.Popover>
+    {/* ... */}
+  </Autocomplete.Popover>
+</Autocomplete>
+```
+
+### Variants
+
+```tsx
+{/* Primary variant */}
+<Autocomplete
+  className="w-[256px]"
+  placeholder="Select one"
+  selectionMode="single"
+  variant="primary"
+>
+  <Label>Primary variant</Label>
+  <Autocomplete.Trigger>
+    <Autocomplete.Value />
+    <Autocomplete.Indicator />
+  </Autocomplete.Trigger>
+  <Autocomplete.Popover>
+    {/* ... */}
+  </Autocomplete.Popover>
+</Autocomplete>
+
+{/* Secondary variant */}
+<Autocomplete
+  className="w-[256px]"
+  placeholder="Select one"
+  selectionMode="single"
+  variant="secondary"
+>
+  <Label>Secondary variant</Label>
+  <Autocomplete.Trigger>
+    <Autocomplete.Value />
+    <Autocomplete.Indicator />
+  </Autocomplete.Trigger>
+  <Autocomplete.Popover>
+    {/* ... */}
+  </Autocomplete.Popover>
+</Autocomplete>
+```
+
+### Multiple Selection
+
+```tsx
+const [selectedKeys, setSelectedKeys] = useState<Key[]>([]);
+const onRemoveTags = (keys: Set<Key>) => {
+  setSelectedKeys((prev) => prev.filter((key) => !keys.has(key)));
+};
+
+<Autocomplete
+  className="w-[256px]"
+  placeholder="Select states"
+  selectionMode="multiple"
+  value={selectedKeys}
+  onChange={(keys) => setSelectedKeys(keys as Key[])}
+>
+  <Label>States</Label>
+  <Autocomplete.Trigger>
+    <Autocomplete.Value>
+      {({ defaultChildren, isPlaceholder, state }) => {
+        if (isPlaceholder || state.selectedItems.length === 0) {
+          return defaultChildren;
+        }
+        const selectedItemsKeys = state.selectedItems.map((item) => item.key);
+        return (
+          <TagGroup size="sm" onRemove={onRemoveTags}>
+            <TagGroup.List>
+              {selectedItemsKeys.map((key) => (
+                <Tag key={key} id={key}>
+                  {items.find((s) => s.id === key)?.name}
+                </Tag>
+              ))}
+            </TagGroup.List>
+          </TagGroup>
+        );
+      }}
+    </Autocomplete.Value>
+    <Autocomplete.ClearButton />
+    <Autocomplete.Indicator />
+  </Autocomplete.Trigger>
+  <Autocomplete.Popover>
+    {/* ... */}
+  </Autocomplete.Popover>
+</Autocomplete>
+```
+
+### Full Width
+
+```tsx
+<Autocomplete
+  fullWidth
+  placeholder="Select one"
+  selectionMode="single"
+  variant="secondary"
+>
+  <Label>State</Label>
+  <Autocomplete.Trigger>
+    <Autocomplete.Value />
+    <Autocomplete.Indicator />
+  </Autocomplete.Trigger>
+  <Autocomplete.Popover>
+    {/* ... */}
+  </Autocomplete.Popover>
+</Autocomplete>
+```
+
+### With Sections
+
+```tsx
+<Autocomplete
+  className="w-[256px]"
+  placeholder="Select a country"
+  selectionMode="single"
+>
+  <Label>Country</Label>
+  <Autocomplete.Trigger>
+    <Autocomplete.Value />
+    <Autocomplete.Indicator />
+  </Autocomplete.Trigger>
+  <Autocomplete.Popover>
+    <Autocomplete.Filter filter={contains}>
+      <SearchField autoFocus name="search" variant="secondary">
+        <SearchField.Group>
+          <SearchField.SearchIcon />
+          <SearchField.Input placeholder="Search countries..." />
+          <SearchField.ClearButton />
+        </SearchField.Group>
+      </SearchField>
+      <ListBox>
+        <ListBox.Section>
+          <Header>North America</Header>
+          <ListBox.Item id="usa" textValue="United States">
+            United States
+            <ListBox.ItemIndicator />
+          </ListBox.Item>
+        </ListBox.Section>
+        <Separator />
+        <ListBox.Section>
+          <Header>Europe</Header>
+          <ListBox.Item id="uk" textValue="United Kingdom">
+            United Kingdom
+            <ListBox.ItemIndicator />
+          </ListBox.Item>
+        </ListBox.Section>
+      </ListBox>
+    </Autocomplete.Filter>
+  </Autocomplete.Popover>
+</Autocomplete>
+```
+
+### Asynchronous Filtering
+
+```tsx
+const list = useAsyncList<Pokemon>({
+  async load({ filterText, signal }) {
+    const res = await fetch(`https://swapi.py4e.com/api/people/?search=${filterText}`, { signal });
+    const json = await res.json();
+    return { items: json.results };
+  },
+});
+
+<Autocomplete className="w-[256px]" placeholder="Search..." selectionMode="single">
+  <Label>Search Star Wars characters</Label>
+  <Autocomplete.Trigger>
+    <Autocomplete.Value />
+    <Autocomplete.Indicator />
+  </Autocomplete.Trigger>
+  <Autocomplete.Popover>
+    <Autocomplete.Filter inputValue={list.filterText} onInputChange={list.setFilterText}>
+      <SearchField autoFocus name="search" variant="secondary">
+        <SearchField.Group>
+          <SearchField.SearchIcon />
+          <SearchField.Input placeholder="Search characters..." />
+          <Spinner size="sm" className={cn({ "opacity-0": !list.isLoading })} />
+        </SearchField.Group>
+      </SearchField>
+      <ListBox items={list.items}>
+        {(item: Pokemon) => (
+          <ListBox.Item id={item.name} textValue={item.name}>
+            {item.name}
+            <ListBox.ItemIndicator />
+          </ListBox.Item>
+        )}
+      </ListBox>
+    </Autocomplete.Filter>
+  </Autocomplete.Popover>
+</Autocomplete>
+```
+
+## API Reference
+
+### Autocomplete Props
+
+<ParamField path="variant" type="'primary' | 'secondary'" default="'primary'">
+  The visual style variant.
+</ParamField>
+
+<ParamField path="fullWidth" type="boolean" default="false">
+  Make the autocomplete take the full width of its container.
+</ParamField>
+
+<ParamField path="selectionMode" type="'single' | 'multiple'" default="'single'">
+  The selection mode.
+</ParamField>
+
+<ParamField path="placeholder" type="string">
+  Placeholder text for the trigger.
+</ParamField>
+
+<ParamField path="value" type="Key | null | Key[]">
+  The currently selected key(s) (controlled).
+</ParamField>
+
+<ParamField path="defaultValue" type="Key | Key[]">
+  The initial selected key(s) (uncontrolled).
+</ParamField>
+
+<ParamField path="onChange" type="(key: Key | null | Key[]) => void">
+  Handler called when the selection changes.
+</ParamField>
+
+<ParamField path="isRequired" type="boolean" default="false">
+  Whether user input is required before form submission.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the autocomplete is disabled.
+</ParamField>
+
+<ParamField path="isOpen" type="boolean">
+  Whether the popover is open (controlled).
+</ParamField>
+
+<ParamField path="onOpenChange" type="(isOpen: boolean) => void">
+  Handler called when the popover open state changes.
+</ParamField>
+
+<ParamField path="disabledKeys" type="Iterable<Key>">
+  The item keys that are disabled.
+</ParamField>
+
+<ParamField path="onClear" type="() => void">
+  Handler called when the clear button is pressed.
+</ParamField>
+
+<ParamField path="name" type="string">
+  The name of the input element, used for form submission.
+</ParamField>
+
+### Autocomplete.Value Props
+
+<ParamField path="children" type="ReactNode | RenderProps">
+  Custom render function or content. Receives `{ defaultChildren, isPlaceholder, state }`.
+</ParamField>
+
+### Autocomplete.Filter Props
+
+<ParamField path="filter" type="FilterFn">
+  Filter function from `useFilter` hook.
+</ParamField>
+
+<ParamField path="inputValue" type="string">
+  Controlled input value for async filtering.
+</ParamField>
+
+<ParamField path="onInputChange" type="(value: string) => void">
+  Handler for input value changes.
+</ParamField>
+
+### Autocomplete.ClearButton Props
+
+Standard button props.
+
+### Autocomplete.Indicator Props
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Custom indicator icon.
+</ParamField>
+
+## Accessibility
+
+- Uses ARIA select pattern with search functionality
+- Supports keyboard navigation (Arrow keys, Enter, Escape, Tab)
+- Announces selection changes to screen readers
+- Full keyboard support for filtering and selecting

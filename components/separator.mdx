@@ -1,0 +1,161 @@
+---
+title: 'Separator'
+description: 'Visually separate content with horizontal or vertical dividers'
+icon: 'grip-lines'
+---
+
+The Separator component provides a visual divider to separate content sections. It supports both horizontal and vertical orientations with multiple visual variants.
+
+## Import
+
+```tsx
+import { Separator } from '@heroui/react';
+```
+
+## Usage
+
+### Basic Separator
+
+```tsx
+<div className="max-w-md">
+  <div className="space-y-1">
+    <h4 className="text-medium font-medium">HeroUI v3 Components</h4>
+    <p className="text-small text-default-400">Beautiful, fast and modern React UI library.</p>
+  </div>
+  <Separator className="my-4" />
+  <div className="flex h-5 items-center space-x-4 text-small">
+    <div>Blog</div>
+    <Separator orientation="vertical" />
+    <div>Docs</div>
+    <Separator orientation="vertical" />
+    <div>Source</div>
+  </div>
+</div>
+```
+
+### Vertical Separator
+
+Use the `orientation` prop to create vertical separators for inline content:
+
+```tsx
+<div className="flex h-5 items-center space-x-4 text-small">
+  <div>Blog</div>
+  <Separator orientation="vertical" />
+  <div>Docs</div>
+  <Separator orientation="vertical" />
+  <div>Source</div>
+</div>
+```
+
+### Separator Variants
+
+The Separator supports three visual variants to match different surface levels:
+
+```tsx
+<div className="flex flex-col items-center gap-3">
+  <div>Default Variant</div>
+  <Separator variant="default" />
+  
+  <div>Secondary Variant</div>
+  <Separator variant="secondary" />
+  
+  <div>Tertiary Variant</div>
+  <Separator variant="tertiary" />
+</div>
+```
+
+### Separator in Content
+
+Use Separator to divide content sections within a card or list:
+
+```tsx
+<div className="max-w-md space-y-4 rounded-3xl bg-surface p-4 shadow-surface">
+  {items.map((item, index) => (
+    <div key={index}>
+      <div className="flex items-center gap-3">
+        <img alt={item.title} className="size-12" src={item.iconUrl} />
+        <div className="flex-1 space-y-0">
+          <h4 className="text-small font-medium">{item.title}</h4>
+          <p className="text-sm text-muted">{item.subtitle}</p>
+        </div>
+      </div>
+      {index < items.length - 1 && <Separator className="my-4" />}
+    </div>
+  ))}
+</div>
+```
+
+## API Reference
+
+### Separator
+
+<ParamField path="orientation" type="string" default="horizontal">
+  The orientation of the separator.
+  
+  Options: `"horizontal"` | `"vertical"`
+  
+  - **horizontal**: Divides content vertically (default)
+  - **vertical**: Divides content horizontally
+</ParamField>
+
+<ParamField path="variant" type="string" default="default">
+  The visual style of the separator.
+  
+  Options: `"default"` | `"secondary"` | `"tertiary"`
+  
+  - **default**: Standard separator color
+  - **secondary**: Lighter separator for secondary surfaces
+  - **tertiary**: Separator for tertiary surfaces
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the separator.
+</ParamField>
+
+## Accessibility
+
+The Separator component is built on React Aria Components and includes:
+
+- Proper ARIA role (`separator`)
+- Appropriate `aria-orientation` attribute
+- Semantic HTML structure
+- Keyboard navigation support (when used in interactive contexts)
+- Screen reader announcements
+
+The component uses React Aria's `Separator` primitive which ensures:
+
+- Correct ARIA attributes
+- Proper semantic meaning for assistive technologies
+- Support for both decorative and interactive separators
+
+## Best Practices
+
+- Use horizontal separators to divide content sections vertically
+- Use vertical separators for inline navigation or breadcrumbs
+- Match the separator variant to the surface it's on for proper contrast
+- Add appropriate spacing using margin utilities (`my-4`, `mx-4`, etc.)
+- Use Separator instead of custom borders for semantic clarity
+- Avoid overusing separators - whitespace can be equally effective
+
+## Styling
+
+The Separator component uses BEM-style CSS classes:
+
+- `.separator` - Base separator class
+- `.separator--horizontal` - Horizontal orientation
+- `.separator--vertical` - Vertical orientation
+- `.separator--default` - Default variant
+- `.separator--secondary` - Secondary variant
+- `.separator--tertiary` - Tertiary variant
+
+You can customize the separator's appearance by:
+
+1. Using the `className` prop for additional Tailwind classes
+2. Applying custom CSS to the BEM classes
+3. Using design tokens for consistent theming
+
+## Related Components
+
+- **Card** - Often uses Separator to divide sections
+- **Menu** - May use Separator to group menu items
+- **Breadcrumbs** - Uses vertical separators between items

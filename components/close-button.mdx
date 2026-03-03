@@ -1,0 +1,184 @@
+---
+title: 'Close Button'
+description: 'A button component for closing or dismissing UI elements'
+---
+
+## Overview
+
+Close Button is a specialized button component designed for closing or dismissing UI elements like dialogs, modals, alerts, and notifications. It provides a consistent close affordance across your application.
+
+## Import
+
+```tsx
+import { CloseButton } from '@heroui/react';
+```
+
+## Usage
+
+### Basic Example
+
+```tsx
+<CloseButton />
+```
+
+The Close Button includes a default close icon and `aria-label="Close"` for accessibility.
+
+### With Custom Icon
+
+Replace the default close icon with a custom one:
+
+```tsx
+import { Icon } from '@iconify/react';
+
+<CloseButton>
+  <Icon icon="gravity-ui:circle-xmark" />
+</CloseButton>
+```
+
+### Interactive Example
+
+```tsx
+import { useState } from 'react';
+
+function Example() {
+  const [isVisible, setIsVisible] = useState(true);
+
+  if (!isVisible) {
+    return <Button onPress={() => setIsVisible(true)}>Show Alert</Button>;
+  }
+
+  return (
+    <div className="flex items-center gap-2 rounded-lg bg-surface-secondary p-4">
+      <p>This is a dismissible alert</p>
+      <CloseButton onPress={() => setIsVisible(false)} />
+    </div>
+  );
+}
+```
+
+### In Alerts
+
+```tsx
+<Alert>
+  <Alert.Icon />
+  <Alert.Title>Success</Alert.Title>
+  <Alert.Description>
+    Your changes have been saved successfully.
+  </Alert.Description>
+  <CloseButton slot="action" />
+</Alert>
+```
+
+### In Dialogs
+
+```tsx
+<Dialog>
+  <Dialog.Header>
+    <Dialog.Title>Confirm Action</Dialog.Title>
+    <CloseButton />
+  </Dialog.Header>
+  <Dialog.Body>
+    <p>Are you sure you want to proceed?</p>
+  </Dialog.Body>
+  <Dialog.Footer>
+    <Button>Cancel</Button>
+    <Button variant="primary">Confirm</Button>
+  </Dialog.Footer>
+</Dialog>
+```
+
+### Custom Aria Label
+
+```tsx
+<CloseButton aria-label="Dismiss notification" />
+```
+
+### Disabled State
+
+```tsx
+<CloseButton isDisabled />
+```
+
+## API Reference
+
+### CloseButton Props
+
+<ParamField path="variant" type="'default'" default="'default'">
+  Visual style variant for the close button. Currently only `default` is available.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the button is disabled and cannot be interacted with.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the button.
+</ParamField>
+
+<ParamField path="children" type="React.ReactNode">
+  Custom icon to display. If not provided, a default close icon is used.
+</ParamField>
+
+<ParamField path="onPress" type="(e: PressEvent) => void">
+  Handler called when the button is pressed.
+</ParamField>
+
+<ParamField path="aria-label" type="string" default="'Close'">
+  Accessible label for screen readers. Defaults to "Close".
+</ParamField>
+
+<ParamField path="slot" type="string">
+  Slot name for use within React Aria Components contexts (e.g., `"action"` in Alert).
+</ParamField>
+
+### Inherited Props
+
+Close Button is built on top of React Aria's `Button` component and inherits all its props, including:
+
+- `onPressStart`
+- `onPressEnd`
+- `onPressUp`
+- `onPressChange`
+- `autoFocus`
+- `excludeFromTabOrder`
+- And more from [React Aria Button](https://react-spectrum.adobe.com/react-aria/Button.html)
+
+## Accessibility
+
+- Includes default `aria-label="Close"` for screen reader users
+- Fully keyboard accessible (Space/Enter to activate)
+- Focus visible state for keyboard navigation
+- Disabled state properly communicated to assistive technologies
+- Uses semantic button element
+
+## Best Practices
+
+<Tip>
+  Always provide a descriptive `aria-label` when the close button's context isn't obvious. For example, use "Close dialog" or "Dismiss notification" instead of just "Close".
+</Tip>
+
+<Note>
+  Close Button works seamlessly with React Aria's slot system, allowing you to position it within compound components like Alert, Dialog, or custom components.
+</Note>
+
+<Warning>
+  Don't use Close Button for primary actions. It should only be used for dismissing or closing UI elements, not for form submissions or navigation.
+</Warning>
+
+## Styling
+
+The Close Button uses CSS classes that can be customized:
+
+```css
+.close-button {
+  /* Base close button styles */
+}
+
+.close-button--default {
+  /* Default variant styles */
+}
+
+.close-button-icon {
+  /* Icon styles */
+}
+```

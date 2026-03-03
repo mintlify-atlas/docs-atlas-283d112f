@@ -1,0 +1,201 @@
+---
+title: Kbd
+description: Kbd displays keyboard shortcuts and key combinations.
+---
+
+## Installation
+
+```bash
+npm install @heroui/react
+```
+
+## Import
+
+```tsx
+import { Kbd } from "@heroui/react";
+```
+
+## Usage
+
+### Basic
+
+```tsx
+<Kbd>
+  <Kbd.Abbr keyValue="command" />
+  <Kbd.Content>K</Kbd.Content>
+</Kbd>
+```
+
+### Single Key
+
+```tsx
+<Kbd>
+  <Kbd.Content>Esc</Kbd.Content>
+</Kbd>
+```
+
+### Multiple Keys
+
+Combine multiple modifier keys with content.
+
+```tsx
+<Kbd>
+  <Kbd.Abbr keyValue="command" />
+  <Kbd.Abbr keyValue="shift" />
+  <Kbd.Content>K</Kbd.Content>
+</Kbd>
+```
+
+### Variants
+
+Kbd supports two variants: `default` and `light`.
+
+```tsx
+<Kbd variant="default">
+  <Kbd.Abbr keyValue="command" />
+  <Kbd.Content>K</Kbd.Content>
+</Kbd>
+
+<Kbd variant="light">
+  <Kbd.Abbr keyValue="command" />
+  <Kbd.Content>K</Kbd.Content>
+</Kbd>
+```
+
+### Common Shortcuts
+
+```tsx
+{/* Copy */}
+<Kbd>
+  <Kbd.Abbr keyValue="command" />
+  <Kbd.Content>C</Kbd.Content>
+</Kbd>
+
+{/* Paste */}
+<Kbd>
+  <Kbd.Abbr keyValue="command" />
+  <Kbd.Content>V</Kbd.Content>
+</Kbd>
+
+{/* Undo */}
+<Kbd>
+  <Kbd.Abbr keyValue="command" />
+  <Kbd.Content>Z</Kbd.Content>
+</Kbd>
+
+{/* Redo */}
+<Kbd>
+  <Kbd.Abbr keyValue="command" />
+  <Kbd.Abbr keyValue="shift" />
+  <Kbd.Content>Z</Kbd.Content>
+</Kbd>
+```
+
+### Navigation Keys
+
+```tsx
+<Kbd>
+  <Kbd.Abbr keyValue="up" />
+</Kbd>
+
+<Kbd>
+  <Kbd.Abbr keyValue="down" />
+</Kbd>
+
+<Kbd>
+  <Kbd.Abbr keyValue="left" />
+</Kbd>
+
+<Kbd>
+  <Kbd.Abbr keyValue="right" />
+</Kbd>
+```
+
+### Special Keys
+
+```tsx
+<Kbd>
+  <Kbd.Abbr keyValue="enter" />
+</Kbd>
+
+<Kbd>
+  <Kbd.Abbr keyValue="delete" />
+</Kbd>
+
+<Kbd>
+  <Kbd.Abbr keyValue="escape" />
+</Kbd>
+
+<Kbd>
+  <Kbd.Abbr keyValue="tab" />
+</Kbd>
+
+<Kbd>
+  <Kbd.Abbr keyValue="space" />
+</Kbd>
+```
+
+### In Context
+
+Use Kbd inline with text to describe shortcuts.
+
+```tsx
+<p>
+  Press <Kbd><Kbd.Content>Esc</Kbd.Content></Kbd> to close the dialog.
+</p>
+
+<p>
+  Use <Kbd><Kbd.Abbr keyValue="command" /><Kbd.Content>K</Kbd.Content></Kbd> to open the command palette.
+</p>
+```
+
+## API Reference
+
+### Kbd
+
+The root keyboard shortcut component.
+
+<ParamField path="variant" type="'default' | 'light'" default="'default'">
+  The visual variant of the keyboard shortcut.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the kbd element.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The keyboard keys and content to display.
+</ParamField>
+
+### Kbd.Abbr
+
+Displays a modifier key with proper abbreviation and title.
+
+<ParamField path="keyValue" type="KbdKey" required>
+  The key to display. Supported values include: `command`, `shift`, `ctrl`, `option`, `enter`, `delete`, `escape`, `tab`, `capslock`, `up`, `down`, `left`, `right`, `pageup`, `pagedown`, `home`, `end`, `help`, `space`, `fn`.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the abbreviation.
+</ParamField>
+
+### Kbd.Content
+
+Displays the main key content (typically a letter or symbol).
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the content.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The key content to display.
+</ParamField>
+
+## Available Keys
+
+The following keys are available via `Kbd.Abbr`:
+
+- Modifiers: `command`, `shift`, `ctrl`, `option`, `fn`
+- Navigation: `up`, `down`, `left`, `right`
+- Actions: `enter`, `delete`, `escape`, `tab`, `space`
+- Special: `capslock`, `pageup`, `pagedown`, `home`, `end`, `help`

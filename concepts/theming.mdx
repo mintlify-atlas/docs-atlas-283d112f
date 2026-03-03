@@ -1,0 +1,309 @@
+---
+title: Theming
+description: Customize HeroUI's design system with CSS variables and themes
+---
+
+HeroUI v3 provides a powerful theming system built on CSS variables and Tailwind CSS v4, enabling you to customize the entire design system to match your brand.
+
+## Theme Structure
+
+HeroUI's theming system is organized into layers:
+
+- **CSS Variables**: Define colors, spacing, radius, and other design tokens
+- **Light/Dark Modes**: Automatic theme switching with sensible defaults
+- **Tailwind Integration**: All theme variables map to Tailwind utilities
+
+### Default Theme
+
+The default theme provides comprehensive light and dark mode support out of the box. Import it in your main CSS file:
+
+```css
+@import "@heroui/styles";
+```
+
+This imports:
+- Tailwind CSS base styles
+- HeroUI component styles
+- Default theme variables (light/dark)
+- Animation utilities
+
+## Color System
+
+HeroUI uses OKLCH color space for perceptually uniform colors across light and dark modes.
+
+### Primitive Colors
+
+These colors remain constant across themes:
+
+```css
+:root {
+  --white: oklch(100% 0 0);
+  --black: oklch(0% 0 0);
+  --snow: oklch(0.9911 0 0);
+  --eclipse: oklch(0.2103 0.0059 285.89);
+}
+```
+
+### Semantic Colors
+
+Semantic colors adapt between light and dark modes:
+
+```css
+:root {
+  /* Base Colors */
+  --background: oklch(0.9702 0 0);
+  --foreground: var(--eclipse);
+
+  /* Surface: Cards, accordions, non-overlay components */
+  --surface: var(--white);
+  --surface-foreground: var(--foreground);
+
+  /* Overlay: Tooltips, popovers, modals, menus */
+  --overlay: var(--white);
+  --overlay-foreground: var(--foreground);
+
+  /* Interactive Colors */
+  --accent: oklch(0.6204 0.195 253.83);
+  --accent-foreground: var(--snow);
+
+  /* Status Colors */
+  --success: oklch(0.7329 0.1935 150.81);
+  --warning: oklch(0.7819 0.1585 72.33);
+  --danger: oklch(0.6532 0.2328 25.74);
+}
+```
+
+<Note>
+  Use `--surface` for static components like cards and accordions. Use `--overlay` for floating components like popovers and modals.
+</Note>
+
+### Calculated Variables
+
+HeroUI automatically generates hover states and soft color variants:
+
+- **Hover states**: `--color-accent-hover`, `--color-success-hover`, `--color-danger-hover`
+- **Soft colors**: `--color-accent-soft`, `--color-danger-soft` (lighter backgrounds)
+- **Surface levels**: `--color-surface-secondary`, `--color-surface-tertiary`
+
+## Layout Tokens
+
+Customize spacing, borders, and other layout properties:
+
+```css
+:root {
+  /* Spacing */
+  --spacing: 0.25rem;
+
+  /* Border Radius */
+  --radius: 0.5rem;
+  --field-radius: calc(var(--radius) * 1.5);
+
+  /* Border Width */
+  --border-width: 1px;
+  --field-border-width: 0px; /* No border by default */
+
+  /* Focus Ring */
+  --ring-offset-width: 2px;
+
+  /* Opacity */
+  --disabled-opacity: 0.5;
+}
+```
+
+### Radius Scale
+
+HeroUI generates a complete radius scale from `--radius`:
+
+```css
+/* Generated automatically */
+--radius-xs: calc(var(--radius) * 0.5);
+--radius-sm: calc(var(--radius) * 0.75);
+--radius-md: var(--radius);
+--radius-lg: calc(var(--radius) * 1.5);
+--radius-xl: calc(var(--radius) * 2);
+--radius-2xl: calc(var(--radius) * 3);
+--radius-3xl: calc(var(--radius) * 4);
+--radius-4xl: calc(var(--radius) * 5);
+```
+
+## Dark Mode
+
+Enable dark mode by adding the `dark` class or `data-theme="dark"` attribute:
+
+```html
+<!-- Class-based dark mode -->
+<html class="dark">
+  <!-- Your app -->
+</html>
+
+<!-- Data attribute dark mode -->
+<html data-theme="dark">
+  <!-- Your app -->
+</html>
+```
+
+Dark mode overrides specific variables:
+
+```css
+.dark {
+  color-scheme: dark;
+
+  --background: oklch(12% 0.005 285.823);
+  --foreground: var(--snow);
+
+  --surface: oklch(0.2103 0.0059 285.89);
+  --overlay: oklch(0.2103 0.0059 285.89);
+
+  --muted: oklch(70.5% 0.015 286.067);
+
+  /* Different shadows for dark mode */
+  --surface-shadow: 0 0 0 0 transparent inset;
+  --overlay-shadow: 0 0 1px 0 rgba(255, 255, 255, 0.3) inset;
+}
+```
+
+<Tip>
+  Use the `color-scheme` property to ensure native elements (like form controls) also adapt to dark mode.
+</Tip>
+
+## Form Field Tokens
+
+Customize form fields independently from other components:
+
+```css
+:root {
+  --field-background: var(--white);
+  --field-foreground: oklch(0.2103 0.0059 285.89);
+  --field-placeholder: var(--muted);
+  --field-border: transparent;
+  --field-border-width: 0px;
+  --field-radius: calc(var(--radius) * 1.5);
+  --field-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.04);
+}
+```
+
+These variables automatically generate Tailwind utilities:
+
+```jsx
+<input className="bg-field text-field-foreground placeholder:text-field-placeholder rounded-field" />
+```
+
+## Customizing Themes
+
+Create custom themes by overriding CSS variables:
+
+```css
+/* custom-theme.css */
+:root {
+  /* Brand colors */
+  --accent: oklch(0.65 0.25 270); /* Purple accent */
+  --accent-foreground: var(--white);
+
+  /* Larger radius for rounder components */
+  --radius: 1rem;
+
+  /* Colored borders */
+  --border-width: 2px;
+  --border: oklch(0.8 0.1 270);
+}
+```
+
+Import your custom theme after HeroUI styles:
+
+```css
+@import "@heroui/styles";
+@import "./custom-theme.css";
+```
+
+<Warning>
+  Always use OKLCH color space for consistent perceptual lightness across your theme. Avoid hex or RGB values.
+</Warning>
+
+## Shadows
+
+HeroUI provides three shadow levels:
+
+```css
+:root {
+  /* Surface shadow: Cards, accordions */
+  --surface-shadow:
+    0 2px 4px 0 rgba(0, 0, 0, 0.04),
+    0 1px 2px 0 rgba(0, 0, 0, 0.06),
+    0 0 1px 0 rgba(0, 0, 0, 0.06);
+
+  /* Overlay shadow: Modals, popovers, menus */
+  --overlay-shadow:
+    0 2px 8px 0 rgba(0, 0, 0, 0.06),
+    0 -6px 12px 0 rgba(0, 0, 0, 0.03),
+    0 14px 28px 0 rgba(0, 0, 0, 0.08);
+
+  /* Field shadow: Form inputs */
+  --field-shadow:
+    0 2px 4px 0 rgba(0, 0, 0, 0.04),
+    0 1px 2px 0 rgba(0, 0, 0, 0.06),
+    0 0 1px 0 rgba(0, 0, 0, 0.06);
+}
+```
+
+Use these with Tailwind's shadow utilities:
+
+```jsx
+<div className="shadow-surface">Card content</div>
+<div className="shadow-overlay">Modal content</div>
+```
+
+## Best Practices
+
+### Use Semantic Colors
+
+Always use semantic color variables instead of hardcoded values:
+
+```css
+/* Good */
+.my-component {
+  background: var(--surface);
+  color: var(--surface-foreground);
+}
+
+/* Bad */
+.my-component {
+  background: white;
+  color: #333;
+}
+```
+
+### Test Both Modes
+
+Always test your customizations in both light and dark modes:
+
+```css
+/* Override for both modes */
+:root {
+  --accent: oklch(0.65 0.25 270);
+}
+
+.dark {
+  /* Adjust for better dark mode contrast */
+  --accent: oklch(0.70 0.20 270);
+}
+```
+
+### Leverage Calculated Variables
+
+Let HeroUI generate hover states automatically:
+
+```jsx
+// This automatically uses --color-accent-hover
+<Button variant="primary">Hover me</Button>
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Styling" icon="paintbrush" href="/concepts/styling">
+    Learn about styling components with Tailwind CSS v4
+  </Card>
+  <Card title="Composition" icon="layer-group" href="/concepts/composition">
+    Understand the compound component pattern
+  </Card>
+</CardGroup>

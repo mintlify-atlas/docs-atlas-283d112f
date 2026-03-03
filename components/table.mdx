@@ -1,0 +1,415 @@
+---
+title: Table
+description: Table displays data in rows and columns with sorting, selection, and pagination support.
+---
+
+## Installation
+
+```bash
+npm install @heroui/react
+```
+
+## Import
+
+```tsx
+import { Table } from "@heroui/react";
+```
+
+## Usage
+
+### Basic
+
+```tsx
+<Table>
+  <Table.ScrollContainer>
+    <Table.Content aria-label="Users">
+      <Table.Header>
+        <Table.Column>Name</Table.Column>
+        <Table.Column>Role</Table.Column>
+        <Table.Column>Email</Table.Column>
+      </Table.Header>
+      <Table.Body>
+        <Table.Row>
+          <Table.Cell>John Doe</Table.Cell>
+          <Table.Cell>Developer</Table.Cell>
+          <Table.Cell>john@example.com</Table.Cell>
+        </Table.Row>
+        <Table.Row>
+          <Table.Cell>Jane Smith</Table.Cell>
+          <Table.Cell>Designer</Table.Cell>
+          <Table.Cell>jane@example.com</Table.Cell>
+        </Table.Row>
+      </Table.Body>
+    </Table.Content>
+  </Table.ScrollContainer>
+</Table>
+```
+
+### Variants
+
+Table supports two variants: `primary` (default) and `secondary`.
+
+```tsx
+<Table variant="primary">
+  {/* content */}
+</Table>
+
+<Table variant="secondary">
+  {/* content */}
+</Table>
+```
+
+### Dynamic Collection
+
+Use the `items` prop with `Table.Collection` to render dynamic content.
+
+```tsx
+const columns = [
+  { id: "name", name: "Name" },
+  { id: "role", name: "Role" },
+  { id: "email", name: "Email" },
+];
+
+const users = [
+  { id: 1, name: "John Doe", role: "Developer", email: "john@example.com" },
+  { id: 2, name: "Jane Smith", role: "Designer", email: "jane@example.com" },
+];
+
+<Table>
+  <Table.ScrollContainer>
+    <Table.Content aria-label="Users">
+      <Table.Header columns={columns}>
+        {(column) => <Table.Column>{column.name}</Table.Column>}
+      </Table.Header>
+      <Table.Body items={users}>
+        {(user) => (
+          <Table.Row>
+            <Table.Collection items={columns}>
+              {(column) => <Table.Cell>{user[column.id]}</Table.Cell>}
+            </Table.Collection>
+          </Table.Row>
+        )}
+      </Table.Body>
+    </Table.Content>
+  </Table.ScrollContainer>
+</Table>
+```
+
+### With Selection
+
+Enable row selection with checkboxes.
+
+```tsx
+import { Checkbox } from "@heroui/react";
+
+const [selectedKeys, setSelectedKeys] = useState(new Set());
+
+<Table>
+  <Table.ScrollContainer>
+    <Table.Content
+      selectionMode="multiple"
+      selectedKeys={selectedKeys}
+      onSelectionChange={setSelectedKeys}
+    >
+      <Table.Header>
+        <Table.Column>
+          <Checkbox slot="selection" aria-label="Select all">
+            <Checkbox.Control>
+              <Checkbox.Indicator />
+            </Checkbox.Control>
+          </Checkbox>
+        </Table.Column>
+        <Table.Column>Name</Table.Column>
+        <Table.Column>Email</Table.Column>
+      </Table.Header>
+      <Table.Body>
+        <Table.Row>
+          <Table.Cell>
+            <Checkbox slot="selection" variant="secondary">
+              <Checkbox.Control>
+                <Checkbox.Indicator />
+              </Checkbox.Control>
+            </Checkbox>
+          </Table.Cell>
+          <Table.Cell>John Doe</Table.Cell>
+          <Table.Cell>john@example.com</Table.Cell>
+        </Table.Row>
+      </Table.Body>
+    </Table.Content>
+  </Table.ScrollContainer>
+</Table>
+```
+
+### Sortable Columns
+
+Enable sorting on columns.
+
+```tsx
+const [sortDescriptor, setSortDescriptor] = useState({
+  column: "name",
+  direction: "ascending",
+});
+
+<Table>
+  <Table.ScrollContainer>
+    <Table.Content
+      sortDescriptor={sortDescriptor}
+      onSortChange={setSortDescriptor}
+    >
+      <Table.Header>
+        <Table.Column allowsSorting id="name">
+          {({ sortDirection }) => (
+            <span className="flex items-center justify-between">
+              Name
+              {sortDirection && (
+                <Icon
+                  icon="gravity-ui:chevron-up"
+                  className={sortDirection === "descending" ? "rotate-180" : ""}
+                />
+              )}
+            </span>
+          )}
+        </Table.Column>
+        <Table.Column allowsSorting id="email">
+          Email
+        </Table.Column>
+      </Table.Header>
+      <Table.Body>{/* rows */}</Table.Body>
+    </Table.Content>
+  </Table.ScrollContainer>
+</Table>
+```
+
+### Column Resizing
+
+Enable column resizing with drag handles.
+
+```tsx
+<Table>
+  <Table.ResizableContainer>
+    <Table.Content>
+      <Table.Header>
+        <Table.Column defaultWidth="1fr" minWidth={160} id="name">
+          Name
+          <Table.ColumnResizer />
+        </Table.Column>
+        <Table.Column defaultWidth="1fr" minWidth={200} id="email">
+          Email
+        </Table.Column>
+      </Table.Header>
+      <Table.Body>{/* rows */}</Table.Body>
+    </Table.Content>
+  </Table.ResizableContainer>
+</Table>
+```
+
+### Empty State
+
+```tsx
+<Table>
+  <Table.ScrollContainer>
+    <Table.Content>
+      <Table.Header>{/* columns */}</Table.Header>
+      <Table.Body
+        renderEmptyState={() => (
+          <EmptyState className="flex h-full flex-col items-center justify-center">
+            <Icon icon="gravity-ui:tray" className="size-6 text-muted" />
+            <span className="text-sm text-muted">No results found</span>
+          </EmptyState>
+        )}
+      >
+        {[]}
+      </Table.Body>
+    </Table.Content>
+  </Table.ScrollContainer>
+</Table>
+```
+
+### Async Loading
+
+Load more data as the user scrolls.
+
+```tsx
+<Table>
+  <Table.ScrollContainer className="h-[280px] overflow-y-auto">
+    <Table.Content>
+      <Table.Header>{/* columns */}</Table.Header>
+      <Table.Body>
+        <Table.Collection items={items}>
+          {(item) => (
+            <Table.Row>{/* cells */}</Table.Row>
+          )}
+        </Table.Collection>
+        {hasMore && (
+          <Table.LoadMore isLoading={isLoading} onLoadMore={loadMore}>
+            <Table.LoadMoreContent>
+              <Spinner size="md" />
+            </Table.LoadMoreContent>
+          </Table.LoadMore>
+        )}
+      </Table.Body>
+    </Table.Content>
+  </Table.ScrollContainer>
+</Table>
+```
+
+### With Footer
+
+Add a footer section for pagination or actions.
+
+```tsx
+<Table>
+  <Table.ScrollContainer>
+    <Table.Content>{/* content */}</Table.Content>
+  </Table.ScrollContainer>
+  <Table.Footer>
+    <Pagination>{/* pagination controls */}</Pagination>
+  </Table.Footer>
+</Table>
+```
+
+## API Reference
+
+### Table
+
+The root table container.
+
+<ParamField path="variant" type="'primary' | 'secondary'" default="'primary'">
+  The visual variant of the table.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes.
+</ParamField>
+
+### Table.ScrollContainer
+
+Provides horizontal scrolling for the table.
+
+<ParamField path="className" type="string">
+  Additional CSS classes.
+</ParamField>
+
+### Table.Content
+
+The main table element with React Aria Components functionality.
+
+<ParamField path="selectionMode" type="'none' | 'single' | 'multiple'" default="'none'">
+  The selection behavior.
+</ParamField>
+
+<ParamField path="selectedKeys" type="Selection">
+  The currently selected keys (controlled).
+</ParamField>
+
+<ParamField path="onSelectionChange" type="(keys: Selection) => void">
+  Handler called when selection changes.
+</ParamField>
+
+<ParamField path="sortDescriptor" type="SortDescriptor">
+  The current sort state (controlled).
+</ParamField>
+
+<ParamField path="onSortChange" type="(descriptor: SortDescriptor) => void">
+  Handler called when sort changes.
+</ParamField>
+
+### Table.Header
+
+The table header row container.
+
+<ParamField path="columns" type="Array<any>">
+  Array of column data for dynamic rendering.
+</ParamField>
+
+### Table.Column
+
+A table column header.
+
+<ParamField path="allowsSorting" type="boolean" default={false}>
+  Whether the column is sortable.
+</ParamField>
+
+<ParamField path="isRowHeader" type="boolean" default={false}>
+  Whether this column is the row header.
+</ParamField>
+
+<ParamField path="defaultWidth" type="string">
+  Default width for resizable columns.
+</ParamField>
+
+<ParamField path="minWidth" type="number">
+  Minimum width for resizable columns.
+</ParamField>
+
+### Table.Body
+
+The table body container.
+
+<ParamField path="items" type="Array<any>">
+  Array of row data for dynamic rendering.
+</ParamField>
+
+<ParamField path="renderEmptyState" type="() => ReactNode">
+  Custom empty state to display when there are no items.
+</ParamField>
+
+### Table.Row
+
+A table row.
+
+<ParamField path="id" type="string | number">
+  Unique identifier for the row (required when using selection).
+</ParamField>
+
+### Table.Cell
+
+A table cell.
+
+<ParamField path="className" type="string">
+  Additional CSS classes.
+</ParamField>
+
+### Table.Footer
+
+The table footer section.
+
+<ParamField path="className" type="string">
+  Additional CSS classes.
+</ParamField>
+
+### Table.Collection
+
+Wrapper for dynamic cell rendering within rows.
+
+<ParamField path="items" type="Array<any>" required>
+  Array of items to render.
+</ParamField>
+
+### Table.ColumnResizer
+
+Drag handle for resizing columns.
+
+### Table.ResizableContainer
+
+Container required for column resizing functionality.
+
+### Table.LoadMore
+
+Infinite scroll trigger for loading more data.
+
+<ParamField path="isLoading" type="boolean" required>
+  Whether data is currently loading.
+</ParamField>
+
+<ParamField path="onLoadMore" type="() => void" required>
+  Callback when more data should be loaded.
+</ParamField>
+
+<ParamField path="scrollOffset" type="number" default={0}>
+  Offset in pixels before triggering load more.
+</ParamField>
+
+### Table.LoadMoreContent
+
+Content to display in the load more row (typically a spinner).

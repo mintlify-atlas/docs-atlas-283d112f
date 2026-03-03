@@ -1,0 +1,202 @@
+---
+title: "Installation"
+description: "Install HeroUI and configure your React application"
+---
+
+## Requirements
+
+Before installing HeroUI, ensure you have the following:
+
+- **Node.js**: v20 or higher
+- **React**: v19 or higher
+- **Tailwind CSS**: v4.0 or higher
+
+## Install HeroUI
+
+Choose your preferred package manager to install HeroUI:
+
+<CodeGroup>
+
+```bash npm
+npm install @heroui/react
+```
+
+```bash yarn
+yarn add @heroui/react
+```
+
+```bash pnpm
+pnpm add @heroui/react
+```
+
+</CodeGroup>
+
+<Note>
+  HeroUI requires React 19+ and Tailwind CSS 4.0+ as peer dependencies.
+</Note>
+
+## Configure Tailwind CSS
+
+HeroUI is built with Tailwind CSS 4.0. If you haven't set up Tailwind CSS yet, follow these steps:
+
+<Steps>
+  <Step title="Install Tailwind CSS">
+    Install Tailwind CSS and its dependencies:
+
+    <CodeGroup>
+
+    ```bash npm
+    npm install -D tailwindcss postcss autoprefixer
+    ```
+
+    ```bash yarn
+    yarn add -D tailwindcss postcss autoprefixer
+    ```
+
+    ```bash pnpm
+    pnpm add -D tailwindcss postcss autoprefixer
+    ```
+
+    </CodeGroup>
+  </Step>
+
+  <Step title="Import HeroUI styles">
+    Import the HeroUI styles in your main CSS file:
+
+    ```css app.css
+    @import "@heroui/react/styles";
+    ```
+
+    This imports the base HeroUI component styles built with Tailwind CSS.
+  </Step>
+
+  <Step title="Configure content paths (optional)">
+    If you're using Tailwind classes directly in your app, add your content paths to `tailwind.config.js`:
+
+    ```js tailwind.config.js
+    /** @type {import('tailwindcss').Config} */
+    export default {
+      content: [
+        './index.html',
+        './src/**/*.{js,ts,jsx,tsx}',
+      ],
+    }
+    ```
+
+    <Note>
+      HeroUI components use CSS-based styling, so you don't need to include `node_modules/@heroui` in your content paths.
+    </Note>
+  </Step>
+</Steps>
+
+## Framework-specific setup
+
+### Next.js
+
+For Next.js applications (App Router or Pages Router), ensure Tailwind CSS is configured:
+
+```js tailwind.config.js
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    './pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
+    './app/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
+}
+```
+
+Then import HeroUI styles in your root layout or `_app.tsx`:
+
+```tsx app/layout.tsx
+import '@heroui/react/styles';
+import './globals.css';
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+### Vite
+
+For Vite applications, import HeroUI styles in your `main.tsx` or `main.jsx`:
+
+```tsx src/main.tsx
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import '@heroui/react/styles';
+import './index.css';
+import App from './App';
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+```
+
+### Remix
+
+For Remix applications, import HeroUI styles in your `root.tsx`:
+
+```tsx app/root.tsx
+import type { LinksFunction } from '@remix-run/node';
+import heroUIStyles from '@heroui/react/styles?url';
+import styles from './tailwind.css?url';
+
+export const links: LinksFunction = () => [
+  { rel: 'stylesheet', href: heroUIStyles },
+  { rel: 'stylesheet', href: styles },
+];
+```
+
+## Verify installation
+
+Create a simple component to verify HeroUI is working:
+
+```tsx
+import { Button } from '@heroui/react';
+
+export default function TestComponent() {
+  return (
+    <div className="p-4">
+      <Button variant="primary">Hello HeroUI!</Button>
+    </div>
+  );
+}
+```
+
+If the button renders with proper styling, you're all set!
+
+## TypeScript support
+
+HeroUI is written in TypeScript and includes comprehensive type definitions. No additional configuration is needed for TypeScript projects.
+
+```tsx
+import type { ButtonProps } from '@heroui/react';
+import { Button } from '@heroui/react';
+
+const MyButton = (props: ButtonProps) => {
+  return <Button {...props} />;
+};
+```
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Build your first HeroUI component
+  </Card>
+
+  <Card title="Components" icon="grid" href="https://v3.heroui.com/docs">
+    Explore all available components
+  </Card>
+</CardGroup>

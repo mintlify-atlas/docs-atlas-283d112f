@@ -1,0 +1,372 @@
+---
+title: Tailwind Variants
+description: Type-safe variant system for building component styles with Tailwind CSS
+---
+
+## Overview
+
+HeroUI uses `tailwind-variants` to create type-safe, variant-based component styles. The `tv()` function provides a powerful API for defining base styles, variants, slots, and compound variants.
+
+## Import
+
+```tsx
+import { tv } from "@heroui/react";
+import type { VariantProps } from "@heroui/react";
+```
+
+Or from the styles package:
+
+```tsx
+import { tv } from "@heroui/styles";
+import type { VariantProps } from "@heroui/styles";
+```
+
+## Signature
+
+```typescript
+function tv(
+  options: TVOptions,
+  config?: TVConfig
+): TVReturnType
+```
+
+## Basic Usage
+
+### Simple Variants
+
+```tsx
+import { tv } from "tailwind-variants";
+
+const buttonVariants = tv({
+  base: "button",
+  variants: {
+    variant: {
+      primary: "button--primary",
+      secondary: "button--secondary",
+      ghost: "button--ghost",
+    },
+    size: {
+      sm: "button--sm",
+      md: "button--md",
+      lg: "button--lg",
+    },
+  },
+  defaultVariants: {
+    variant: "primary",
+    size: "md",
+  },
+});
+
+// Usage
+const classes = buttonVariants({ variant: "secondary", size: "lg" });
+// Returns: "button button--secondary button--lg"
+```
+
+### Extracting Variant Props Type
+
+```tsx
+import type { VariantProps } from "tailwind-variants";
+
+const buttonVariants = tv({
+  base: "button",
+  variants: {
+    variant: {
+      primary: "button--primary",
+      secondary: "button--secondary",
+    },
+    size: {
+      sm: "button--sm",
+      md: "button--md",
+      lg: "button--lg",
+    },
+  },
+});
+
+// Extract the variant props type
+export type ButtonVariants = VariantProps<typeof buttonVariants>;
+
+// Now you can use it in component props
+interface ButtonProps extends ButtonVariants {
+  children: React.ReactNode;
+}
+```
+
+## Slot-Based Variants
+
+For complex components with multiple parts:
+
+```tsx
+import { tv } from "tailwind-variants";
+
+const alertVariants = tv({
+  slots: {
+    base: "alert",
+    title: "alert__title",
+    description: "alert__description",
+    indicator: "alert__indicator",
+    content: "alert__content",
+  },
+  variants: {
+    status: {
+      default: {
+        base: "alert--default",
+      },
+      success: {
+        base: "alert--success",
+      },
+      danger: {
+        base: "alert--danger",
+      },
+    },
+  },
+  defaultVariants: {
+    status: "default",
+  },
+});
+
+// Usage
+const slots = alertVariants({ status: "success" });
+
+return (
+  <div className={slots.base()}>
+    <div className={slots.indicator()} />
+    <div className={slots.content()}>
+      <h3 className={slots.title()}>Success!</h3>
+      <p className={slots.description()}>Operation completed.</p>
+    </div>
+  </div>
+);
+```
+
+## Compound Variants
+
+Apply styles based on multiple variant combinations:
+
+```tsx
+const buttonVariants = tv({
+  base: "button",
+  variants: {
+    variant: {
+      primary: "button--primary",
+      ghost: "button--ghost",
+    },
+    size: {
+      sm: "button--sm",
+      lg: "button--lg",
+    },
+    isIconOnly: {
+      true: "button--icon-only",
+    },
+  },
+  compoundVariants: [
+    {
+      variant: "primary",
+      size: "lg",
+      class: "shadow-lg",
+    },
+    {
+      isIconOnly: true,
+      size: "sm",
+      class: "button--icon-only-sm",
+    },
+  ],
+});
+```
+
+## Real-World Examples
+
+### Button Component
+
+```tsx title="button.styles.ts"
+import type { VariantProps } from "tailwind-variants";
+import { tv } from "tailwind-variants";
+
+export const buttonVariants = tv({
+  base: "button",
+  variants: {
+    variant: {
+      primary: "button--primary",
+      secondary: "button--secondary",
+      tertiary: "button--tertiary",
+      ghost: "button--ghost",
+      outline: "button--outline",
+      danger: "button--danger",
+      "danger-soft": "button--danger-soft",
+    },
+    size: {
+      sm: "button--sm",
+      md: "button--md",
+      lg: "button--lg",
+    },
+    fullWidth: {
+      true: "button--full-width",
+    },
+    isIconOnly: {
+      true: "button--icon-only",
+    },
+  },
+  defaultVariants: {
+    variant: "primary",
+    size: "md",
+    fullWidth: false,
+    isIconOnly: false,
+  },
+});
+
+export type ButtonVariants = VariantProps<typeof buttonVariants>;
+```
+
+```tsx title="button.tsx"
+import { buttonVariants, type ButtonVariants } from "./button.styles";
+import { composeTwRenderProps } from "@heroui/react";
+
+interface ButtonProps extends ButtonVariants {
+  className?: string;
+  children: React.ReactNode;
+}
+
+const Button = ({ className, variant, size, fullWidth, isIconOnly, ...props }: ButtonProps) => {
+  const styles = buttonVariants({ variant, size, fullWidth, isIconOnly });
+
+  return (
+    <button
+      className={composeTwRenderProps(className, styles)}
+      {...props}
+    />
+  );
+};
+```
+
+### Checkbox Component with Slots
+
+```tsx title="checkbox.styles.ts"
+import type { VariantProps } from "tailwind-variants";
+import { tv } from "tailwind-variants";
+
+export const checkboxVariants = tv({
+  slots: {
+    base: "checkbox",
+    control: "checkbox__control",
+    indicator: "checkbox__indicator",
+    content: "checkbox__content",
+  },
+  variants: {
+    variant: {
+      default: {
+        control: "checkbox__control--default",
+      },
+      accent: {
+        control: "checkbox__control--accent",
+      },
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
+
+export type CheckboxVariants = VariantProps<typeof checkboxVariants>;
+```
+
+## HeroUI Configuration
+
+HeroUI's `tv()` function is pre-configured with:
+
+```typescript
+import { tv as tvBase } from "tailwind-variants";
+
+export const tv: TV = (options, config) =>
+  tvBase(options, {
+    ...config,
+    twMerge: config?.twMerge ?? false,
+    twMergeConfig: {
+      ...config?.twMergeConfig,
+      classGroups: {
+        ...config?.twMergeConfig?.classGroups,
+      },
+      theme: {
+        ...config?.twMergeConfig?.theme,
+      },
+    },
+  });
+```
+
+**Note**: `twMerge` is disabled by default in HeroUI to preserve BEM-style class names.
+
+## Best Practices
+
+### Use BEM-style Class Names
+
+```tsx
+// Good: BEM-style modifiers
+const buttonVariants = tv({
+  base: "button",
+  variants: {
+    variant: {
+      primary: "button--primary",
+      secondary: "button--secondary",
+    },
+  },
+});
+
+// Avoid: Utility classes in variants
+const buttonVariants = tv({
+  base: "px-4 py-2 rounded",
+  variants: {
+    variant: {
+      primary: "bg-blue-500 text-white",
+      secondary: "bg-gray-200 text-gray-900",
+    },
+  },
+});
+```
+
+### Export Variant Types
+
+```tsx
+export const buttonVariants = tv({ /* ... */ });
+export type ButtonVariants = VariantProps<typeof buttonVariants>;
+```
+
+### Use Slots for Complex Components
+
+```tsx
+// Good: Slots for multi-part components
+const cardVariants = tv({
+  slots: {
+    base: "card",
+    header: "card__header",
+    body: "card__body",
+    footer: "card__footer",
+  },
+});
+```
+
+## API Reference
+
+### TVOptions
+
+<ParamField path="base" type="string | string[]">
+  Base classes applied to all variants
+</ParamField>
+
+<ParamField path="slots" type="Record<string, string | string[]>">
+  Named slots for multi-part components
+</ParamField>
+
+<ParamField path="variants" type="Record<string, Record<string, ClassValue>>">
+  Variant definitions
+</ParamField>
+
+<ParamField path="defaultVariants" type="Record<string, string>">
+  Default variant values
+</ParamField>
+
+<ParamField path="compoundVariants" type="Array<CompoundVariant>">
+  Conditional styles based on variant combinations
+</ParamField>
+
+## Related
+
+- [composeTwRenderProps](/api/compose-tw-render-props) - Compose variants with render props
+- [CSS Variables](/api/css-variables) - Design token reference

@@ -1,0 +1,273 @@
+---
+title: 'CheckboxGroup'
+description: 'A group container for multiple related checkboxes with shared state and validation.'
+---
+
+## Installation
+
+```bash
+import { CheckboxGroup, Checkbox, Label, Description } from '@heroui/react';
+```
+
+## Usage
+
+### Basic
+
+```jsx
+import { CheckboxGroup, Checkbox, Label } from '@heroui/react';
+
+export default function App() {
+  return (
+    <CheckboxGroup name="preferences">
+      <Label>Notification preferences</Label>
+      <div className="flex flex-col gap-2">
+        <Checkbox id="email" value="email">
+          <Checkbox.Control>
+            <Checkbox.Indicator />
+          </Checkbox.Control>
+          <Checkbox.Content>
+            <Label htmlFor="email">Email</Label>
+          </Checkbox.Content>
+        </Checkbox>
+        <Checkbox id="sms" value="sms">
+          <Checkbox.Control>
+            <Checkbox.Indicator />
+          </Checkbox.Control>
+          <Checkbox.Content>
+            <Label htmlFor="sms">SMS</Label>
+          </Checkbox.Content>
+        </Checkbox>
+        <Checkbox id="push" value="push">
+          <Checkbox.Control>
+            <Checkbox.Indicator />
+          </Checkbox.Control>
+          <Checkbox.Content>
+            <Label htmlFor="push">Push notifications</Label>
+          </Checkbox.Content>
+        </Checkbox>
+      </div>
+    </CheckboxGroup>
+  );
+}
+```
+
+### With Description
+
+```jsx
+import { CheckboxGroup, Checkbox, Label, Description } from '@heroui/react';
+
+<CheckboxGroup name="preferences">
+  <Label>Notification preferences</Label>
+  <Description>Choose how you want to receive updates</Description>
+  <div className="flex flex-col gap-2">
+    <Checkbox id="email" value="email">
+      <Checkbox.Control>
+        <Checkbox.Indicator />
+      </Checkbox.Control>
+      <Checkbox.Content>
+        <Label htmlFor="email">Email notifications</Label>
+      </Checkbox.Content>
+    </Checkbox>
+    <Checkbox id="sms" value="sms">
+      <Checkbox.Control>
+        <Checkbox.Indicator />
+      </Checkbox.Control>
+      <Checkbox.Content>
+        <Label htmlFor="sms">SMS alerts</Label>
+      </Checkbox.Content>
+    </Checkbox>
+  </div>
+</CheckboxGroup>
+```
+
+### Variants
+
+CheckboxGroup provides a variant context that all child checkboxes inherit:
+
+```jsx
+<CheckboxGroup variant="secondary" name="features">
+  <Label>Features</Label>
+  <div className="flex flex-col gap-2">
+    <Checkbox id="feature1" value="feature1">
+      <Checkbox.Control>
+        <Checkbox.Indicator />
+      </Checkbox.Control>
+      <Checkbox.Content>
+        <Label htmlFor="feature1">Feature 1</Label>
+      </Checkbox.Content>
+    </Checkbox>
+    <Checkbox id="feature2" value="feature2">
+      <Checkbox.Control>
+        <Checkbox.Indicator />
+      </Checkbox.Control>
+      <Checkbox.Content>
+        <Label htmlFor="feature2">Feature 2</Label>
+      </Checkbox.Content>
+    </Checkbox>
+  </div>
+</CheckboxGroup>
+```
+
+### Controlled
+
+```jsx
+import { CheckboxGroup, Checkbox, Label } from '@heroui/react';
+import { useState } from 'react';
+
+function ControlledExample() {
+  const [selected, setSelected] = useState(['email', 'push']);
+
+  return (
+    <div className="flex flex-col gap-4">
+      <CheckboxGroup value={selected} onChange={setSelected} name="notifications">
+        <Label>Notifications</Label>
+        <div className="flex flex-col gap-2">
+          <Checkbox id="email" value="email">
+            <Checkbox.Control>
+              <Checkbox.Indicator />
+            </Checkbox.Control>
+            <Checkbox.Content>
+              <Label htmlFor="email">Email</Label>
+            </Checkbox.Content>
+          </Checkbox>
+          <Checkbox id="sms" value="sms">
+            <Checkbox.Control>
+              <Checkbox.Indicator />
+            </Checkbox.Control>
+            <Checkbox.Content>
+              <Label htmlFor="sms">SMS</Label>
+            </Checkbox.Content>
+          </Checkbox>
+          <Checkbox id="push" value="push">
+            <Checkbox.Control>
+              <Checkbox.Indicator />
+            </Checkbox.Control>
+            <Checkbox.Content>
+              <Label htmlFor="push">Push</Label>
+            </Checkbox.Content>
+          </Checkbox>
+        </div>
+      </CheckboxGroup>
+      <p className="text-sm text-muted">
+        Selected: {selected.join(', ') || 'None'}
+      </p>
+    </div>
+  );
+}
+```
+
+### Disabled
+
+```jsx
+<CheckboxGroup isDisabled name="options">
+  <Label>Options</Label>
+  <div className="flex flex-col gap-2">
+    <Checkbox id="option1" value="option1">
+      <Checkbox.Control>
+        <Checkbox.Indicator />
+      </Checkbox.Control>
+      <Checkbox.Content>
+        <Label htmlFor="option1">Option 1</Label>
+      </Checkbox.Content>
+    </Checkbox>
+    <Checkbox id="option2" value="option2">
+      <Checkbox.Control>
+        <Checkbox.Indicator />
+      </Checkbox.Control>
+      <Checkbox.Content>
+        <Label htmlFor="option2">Option 2</Label>
+      </Checkbox.Content>
+    </Checkbox>
+  </div>
+</CheckboxGroup>
+```
+
+## Props
+
+<ParamField path="variant" type="string">
+  The visual style variant shared by all child checkboxes.
+  
+  Options: `primary` | `secondary`
+</ParamField>
+
+<ParamField path="value" type="string[]">
+  The controlled selected values.
+</ParamField>
+
+<ParamField path="defaultValue" type="string[]">
+  The default selected values (uncontrolled).
+</ParamField>
+
+<ParamField path="onChange" type="function">
+  Handler called when the selection changes.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean">
+  Whether the entire group is disabled.
+</ParamField>
+
+<ParamField path="isRequired" type="boolean">
+  Whether at least one checkbox must be selected.
+</ParamField>
+
+<ParamField path="isInvalid" type="boolean">
+  Whether the group has a validation error.
+</ParamField>
+
+<ParamField path="name" type="string">
+  The name of the checkbox group for form submission.
+</ParamField>
+
+## Accessibility
+
+- Built on React Aria's `CheckboxGroup` component
+- Provides a group context for related checkboxes
+- Screen reader support with proper group labeling
+- Keyboard navigation between checkboxes
+- Form integration support
+- Validation state announcements
+
+## Examples
+
+### With Validation
+
+```jsx
+import { CheckboxGroup, Checkbox, Label, FieldError } from '@heroui/react';
+import { useState } from 'react';
+
+function ValidatedGroup() {
+  const [selected, setSelected] = useState([]);
+  const isInvalid = selected.length === 0;
+
+  return (
+    <CheckboxGroup 
+      isRequired 
+      isInvalid={isInvalid}
+      value={selected} 
+      onChange={setSelected}
+      name="required-options"
+    >
+      <Label>Required options</Label>
+      <div className="flex flex-col gap-2">
+        <Checkbox id="opt1" value="opt1">
+          <Checkbox.Control>
+            <Checkbox.Indicator />
+          </Checkbox.Control>
+          <Checkbox.Content>
+            <Label htmlFor="opt1">Option 1</Label>
+          </Checkbox.Content>
+        </Checkbox>
+        <Checkbox id="opt2" value="opt2">
+          <Checkbox.Control>
+            <Checkbox.Indicator />
+          </Checkbox.Control>
+          <Checkbox.Content>
+            <Label htmlFor="opt2">Option 2</Label>
+          </Checkbox.Content>
+        </Checkbox>
+      </div>
+      {isInvalid && <FieldError>Please select at least one option</FieldError>}
+    </CheckboxGroup>
+  );
+}
+```

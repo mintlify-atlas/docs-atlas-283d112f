@@ -1,0 +1,445 @@
+---
+title: DateRangePicker
+description: A component that combines date range input fields with a calendar popover for selecting date ranges.
+---
+
+## Import
+
+```tsx
+import { DateRangePicker } from "@heroui/react";
+import { DateField } from "@heroui/react";
+import { RangeCalendar } from "@heroui/react";
+```
+
+## Usage
+
+```tsx
+<DateRangePicker startName="startDate" endName="endDate" className="w-[320px]">
+  <Label>Trip dates</Label>
+  <DateField.Group fullWidth>
+    <DateField.Input slot="start">
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateRangePicker.RangeSeparator />
+    <DateField.Input slot="end">
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateField.Suffix>
+      <DateRangePicker.Trigger>
+        <DateRangePicker.TriggerIndicator />
+      </DateRangePicker.Trigger>
+    </DateField.Suffix>
+  </DateField.Group>
+  <DateRangePicker.Popover>
+    <RangeCalendar aria-label="Selected range">
+      <RangeCalendar.Header>
+        <RangeCalendar.YearPickerTrigger>
+          <RangeCalendar.YearPickerTriggerHeading />
+          <RangeCalendar.YearPickerTriggerIndicator />
+        </RangeCalendar.YearPickerTrigger>
+        <RangeCalendar.NavButton slot="previous" />
+        <RangeCalendar.NavButton slot="next" />
+      </RangeCalendar.Header>
+      <RangeCalendar.Grid>
+        <RangeCalendar.GridHeader>
+          {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
+        </RangeCalendar.GridHeader>
+        <RangeCalendar.GridBody>
+          {(date) => <RangeCalendar.Cell date={date} />}
+        </RangeCalendar.GridBody>
+      </RangeCalendar.Grid>
+      <RangeCalendar.YearPickerGrid>
+        <RangeCalendar.YearPickerGridBody>
+          {({ year }) => <RangeCalendar.YearPickerCell year={year} />}
+        </RangeCalendar.YearPickerGridBody>
+      </RangeCalendar.YearPickerGrid>
+    </RangeCalendar>
+  </DateRangePicker.Popover>
+</DateRangePicker>
+```
+
+## Examples
+
+### Controlled
+
+```tsx
+import { useState } from "react";
+import { DateValue } from "react-aria-components";
+import { today, getLocalTimeZone } from "@internationalized/date";
+
+type DateRange = { start: DateValue; end: DateValue };
+
+const start = today(getLocalTimeZone());
+const [value, setValue] = useState<DateRange | null>({
+  start,
+  end: start.add({ days: 4 }),
+});
+
+<DateRangePicker
+  startName="startDate"
+  endName="endDate"
+  value={value}
+  onChange={(nextValue) => setValue(nextValue as DateRange | null)}
+>
+  <Label>Trip dates</Label>
+  <DateField.Group fullWidth>
+    <DateField.Input slot="start">
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateRangePicker.RangeSeparator />
+    <DateField.Input slot="end">
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateField.Suffix>
+      <DateRangePicker.Trigger>
+        <DateRangePicker.TriggerIndicator />
+      </DateRangePicker.Trigger>
+    </DateField.Suffix>
+  </DateField.Group>
+  <Description>
+    Current value: {value ? `${value.start.toString()} -> ${value.end.toString()}` : "(empty)"}
+  </Description>
+  <DateRangePicker.Popover>
+    <RangeCalendar aria-label="Selected range">
+      {/* Calendar content */}
+    </RangeCalendar>
+  </DateRangePicker.Popover>
+</DateRangePicker>
+```
+
+### Disabled
+
+```tsx
+import { today, getLocalTimeZone } from "@internationalized/date";
+
+const start = today(getLocalTimeZone());
+
+<DateRangePicker
+  isDisabled
+  startName="startDate"
+  endName="endDate"
+  value={{ start, end: start.add({ days: 4 }) }}
+  className="w-[320px]"
+>
+  <Label>Trip dates</Label>
+  <DateField.Group fullWidth>
+    <DateField.Input slot="start">
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateRangePicker.RangeSeparator />
+    <DateField.Input slot="end">
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateField.Suffix>
+      <DateRangePicker.Trigger>
+        <DateRangePicker.TriggerIndicator />
+      </DateRangePicker.Trigger>
+    </DateField.Suffix>
+  </DateField.Group>
+  <DateRangePicker.Popover>
+    <RangeCalendar aria-label="Selected range">
+      {/* Calendar content */}
+    </RangeCalendar>
+  </DateRangePicker.Popover>
+</DateRangePicker>
+```
+
+### With Validation
+
+```tsx
+import { useState } from "react";
+import { today, getLocalTimeZone } from "@internationalized/date";
+
+type DateRange = { start: DateValue; end: DateValue };
+
+const [value, setValue] = useState<DateRange | null>(null);
+const currentDate = today(getLocalTimeZone());
+const isInvalid =
+  value != null && (value.start.compare(currentDate) < 0 || value.end.compare(value.start) < 0);
+
+<DateRangePicker
+  isRequired
+  startName="startDate"
+  endName="endDate"
+  value={value}
+  onChange={(nextValue) => setValue(nextValue as DateRange | null)}
+  isInvalid={isInvalid}
+  minValue={currentDate}
+  className="w-[320px]"
+>
+  <Label>Booking period</Label>
+  <DateField.Group fullWidth>
+    <DateField.Input slot="start">
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateRangePicker.RangeSeparator />
+    <DateField.Input slot="end">
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateField.Suffix>
+      <DateRangePicker.Trigger>
+        <DateRangePicker.TriggerIndicator />
+      </DateRangePicker.Trigger>
+    </DateField.Suffix>
+  </DateField.Group>
+  {isInvalid ? (
+    <FieldError>Select a valid range starting today or later.</FieldError>
+  ) : (
+    <Description>Choose a check-in and check-out date.</Description>
+  )}
+  <DateRangePicker.Popover>
+    <RangeCalendar aria-label="Selected range">
+      {/* Calendar content */}
+    </RangeCalendar>
+  </DateRangePicker.Popover>
+</DateRangePicker>
+```
+
+### With Custom Indicator
+
+```tsx
+import { Icon } from "@iconify/react";
+
+<DateRangePicker startName="startDate" endName="endDate" className="w-[320px]">
+  <Label>Trip dates</Label>
+  <DateField.Group fullWidth>
+    <DateField.Input slot="start">
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateRangePicker.RangeSeparator />
+    <DateField.Input slot="end">
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateField.Suffix>
+      <DateRangePicker.Trigger>
+        <DateRangePicker.TriggerIndicator>
+          <Icon className="size-4" icon="gravity-ui:chevron-down" />
+        </DateRangePicker.TriggerIndicator>
+      </DateRangePicker.Trigger>
+    </DateField.Suffix>
+  </DateField.Group>
+  <Description>Use a custom trigger icon while preserving DateRangePicker behavior.</Description>
+  <DateRangePicker.Popover>
+    <RangeCalendar aria-label="Selected range">
+      {/* Calendar content */}
+    </RangeCalendar>
+  </DateRangePicker.Popover>
+</DateRangePicker>
+```
+
+### Custom Range Separator
+
+```tsx
+<DateRangePicker startName="startDate" endName="endDate" className="w-[320px]">
+  <Label>Trip dates</Label>
+  <DateField.Group fullWidth>
+    <DateField.Input slot="start">
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateRangePicker.RangeSeparator>→</DateRangePicker.RangeSeparator>
+    <DateField.Input slot="end">
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateField.Suffix>
+      <DateRangePicker.Trigger>
+        <DateRangePicker.TriggerIndicator />
+      </DateRangePicker.Trigger>
+    </DateField.Suffix>
+  </DateField.Group>
+  <DateRangePicker.Popover>
+    <RangeCalendar aria-label="Selected range">
+      {/* Calendar content */}
+    </RangeCalendar>
+  </DateRangePicker.Popover>
+</DateRangePicker>
+```
+
+### Form Example
+
+```tsx
+import { useState } from "react";
+import { today, getLocalTimeZone } from "@internationalized/date";
+
+type DateRange = { start: DateValue; end: DateValue };
+
+const [value, setValue] = useState<DateRange | null>(null);
+const [isSubmitting, setIsSubmitting] = useState(false);
+const currentDate = today(getLocalTimeZone());
+const isInvalid =
+  value != null && (value.start.compare(currentDate) < 0 || value.end.compare(value.start) < 0);
+
+const handleSubmit = (event: React.FormEvent) => {
+  event.preventDefault();
+  if (!value || isInvalid) return;
+  setIsSubmitting(true);
+  // Submit logic
+};
+
+<Form className="flex w-[320px] flex-col gap-3" onSubmit={handleSubmit}>
+  <DateRangePicker
+    isRequired
+    startName="tripStartDate"
+    endName="tripEndDate"
+    value={value}
+    onChange={(nextValue) => setValue(nextValue as DateRange | null)}
+    isInvalid={isInvalid}
+    minValue={currentDate}
+  >
+    <Label>Trip dates</Label>
+    <DateField.Group fullWidth>
+      <DateField.Input slot="start">
+        {(segment) => <DateField.Segment segment={segment} />}
+      </DateField.Input>
+      <DateRangePicker.RangeSeparator />
+      <DateField.Input slot="end">
+        {(segment) => <DateField.Segment segment={segment} />}
+      </DateField.Input>
+      <DateField.Suffix>
+        <DateRangePicker.Trigger>
+          <DateRangePicker.TriggerIndicator />
+        </DateRangePicker.Trigger>
+      </DateField.Suffix>
+    </DateField.Group>
+    {isInvalid ? (
+      <FieldError>Please choose a valid range in the future.</FieldError>
+    ) : (
+      <Description>Select your check-in and check-out dates.</Description>
+    )}
+    <DateRangePicker.Popover>
+      <RangeCalendar aria-label="Selected range">
+        {/* Calendar content */}
+      </RangeCalendar>
+    </DateRangePicker.Popover>
+  </DateRangePicker>
+  <Button
+    className="w-full"
+    type="submit"
+    isDisabled={!value || isInvalid}
+    isPending={isSubmitting}
+  >
+    {isSubmitting ? "Submitting..." : "Submit"}
+  </Button>
+</Form>
+```
+
+## API Reference
+
+### DateRangePicker (Root)
+
+<ParamField path="startName" type="string">
+  The name for the start date field, used when submitting an HTML form.
+</ParamField>
+
+<ParamField path="endName" type="string">
+  The name for the end date field, used when submitting an HTML form.
+</ParamField>
+
+<ParamField path="value" type="{ start: DateValue; end: DateValue } | null">
+  The current value (controlled).
+</ParamField>
+
+<ParamField path="defaultValue" type="{ start: DateValue; end: DateValue }">
+  The default value (uncontrolled).
+</ParamField>
+
+<ParamField path="onChange" type="(value: DateRange | null) => void">
+  Handler called when the value changes.
+</ParamField>
+
+<ParamField path="minValue" type="DateValue">
+  The minimum allowed date that a user may select.
+</ParamField>
+
+<ParamField path="maxValue" type="DateValue">
+  The maximum allowed date that a user may select.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean">
+  Whether the date range picker is disabled.
+</ParamField>
+
+<ParamField path="isReadOnly" type="boolean">
+  Whether the date range picker is read-only.
+</ParamField>
+
+<ParamField path="isRequired" type="boolean">
+  Whether the date range picker is required.
+</ParamField>
+
+<ParamField path="isInvalid" type="boolean">
+  Whether the date range picker should display its invalid state.
+</ParamField>
+
+<ParamField path="onOpenChange" type="(isOpen: boolean) => void">
+  Handler called when the popover open state changes.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the date range picker.
+</ParamField>
+
+### DateRangePicker.Trigger
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the trigger button.
+</ParamField>
+
+### DateRangePicker.TriggerIndicator
+
+<ParamField path="children" type="React.ReactNode">
+  Custom icon to display. Defaults to a calendar icon.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the indicator.
+</ParamField>
+
+### DateRangePicker.RangeSeparator
+
+<ParamField path="children" type="React.ReactNode" default="' - '">
+  Custom separator to display between the start and end date inputs.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the separator.
+</ParamField>
+
+### DateRangePicker.Popover
+
+<ParamField path="placement" type="'top' | 'bottom' | 'left' | 'right'" default="'bottom'">
+  The placement of the popover relative to the trigger.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the popover.
+</ParamField>
+
+## Composition
+
+DateRangePicker is designed to be composed with:
+
+- **DateField** - For the input fields that display the selected date range
+- **RangeCalendar** - For the calendar interface in the popover
+- **Label** - For labeling the date range picker
+- **Description** - For helper text
+- **FieldError** - For validation error messages
+
+## Accessibility
+
+- Uses React Aria Components for ARIA-compliant date range picker interactions
+- Keyboard navigation support (Tab between fields, Enter/Space to open, Escape to close)
+- Focus management between input fields and calendar
+- Screen reader announcements for selected date ranges
+- Proper ARIA labels and roles
+
+## Data Attributes
+
+The date range picker exposes data attributes for styling:
+
+- `[data-slot="date-range-picker"]` - The root element
+- `[data-slot="date-range-picker-trigger"]` - The trigger button
+- `[data-slot="date-range-picker-trigger-indicator"]` - The trigger icon
+- `[data-slot="date-range-picker-range-separator"]` - The range separator
+- `[data-required]` - Applied when `isRequired` is true
+- `[data-disabled]` - Applied when disabled
+- `[data-invalid]` - Applied when invalid

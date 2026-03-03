@@ -1,0 +1,418 @@
+---
+title: "Dropdown"
+description: "A dropdown menu combining a trigger button with a menu popover"
+icon: "chevron-down"
+---
+
+## Overview
+
+The Dropdown component combines a trigger button with a popover menu. It's a complete solution for dropdown menus, context menus, and action menus. Built on React Aria Components with full accessibility support.
+
+## Import
+
+```tsx
+import { Dropdown } from "@heroui/react";
+```
+
+## Usage
+
+### Basic Dropdown
+
+```tsx
+<Dropdown>
+  <Dropdown.Trigger>Open Menu</Dropdown.Trigger>
+  <Dropdown.Popover>
+    <Dropdown.Menu>
+      <Dropdown.Item id="new">New File</Dropdown.Item>
+      <Dropdown.Item id="open">Open File</Dropdown.Item>
+      <Dropdown.Item id="save">Save</Dropdown.Item>
+      <Dropdown.Item id="close">Close</Dropdown.Item>
+    </Dropdown.Menu>
+  </Dropdown.Popover>
+</Dropdown>
+```
+
+### With Sections
+
+```tsx
+<Dropdown>
+  <Dropdown.Trigger>Actions</Dropdown.Trigger>
+  <Dropdown.Popover>
+    <Dropdown.Menu>
+      <Dropdown.Section>
+        <Dropdown.Item id="new">New File</Dropdown.Item>
+        <Dropdown.Item id="open">Open File</Dropdown.Item>
+      </Dropdown.Section>
+      <Dropdown.Section>
+        <Dropdown.Item id="save">Save</Dropdown.Item>
+        <Dropdown.Item id="save-as">Save As...</Dropdown.Item>
+      </Dropdown.Section>
+      <Dropdown.Section>
+        <Dropdown.Item id="close">Close</Dropdown.Item>
+      </Dropdown.Section>
+    </Dropdown.Menu>
+  </Dropdown.Popover>
+</Dropdown>
+```
+
+### Single Selection
+
+```tsx
+import { useState } from "react";
+
+function DropdownExample() {
+  const [selected, setSelected] = useState(new Set(["view"]));
+
+  return (
+    <Dropdown>
+      <Dropdown.Trigger>Mode: {Array.from(selected)[0]}</Dropdown.Trigger>
+      <Dropdown.Popover>
+        <Dropdown.Menu
+          selectionMode="single"
+          selectedKeys={selected}
+          onSelectionChange={setSelected}
+        >
+          <Dropdown.Item id="edit">
+            Edit Mode
+            <Dropdown.ItemIndicator />
+          </Dropdown.Item>
+          <Dropdown.Item id="view">
+            View Mode
+            <Dropdown.ItemIndicator />
+          </Dropdown.Item>
+          <Dropdown.Item id="preview">
+            Preview Mode
+            <Dropdown.ItemIndicator />
+          </Dropdown.Item>
+        </Dropdown.Menu>
+      </Dropdown.Popover>
+    </Dropdown>
+  );
+}
+```
+
+### Multiple Selection
+
+```tsx
+import { useState } from "react";
+
+function DropdownExample() {
+  const [selected, setSelected] = useState(new Set(["bold", "italic"]));
+
+  return (
+    <Dropdown>
+      <Dropdown.Trigger>Text Style</Dropdown.Trigger>
+      <Dropdown.Popover>
+        <Dropdown.Menu
+          selectionMode="multiple"
+          selectedKeys={selected}
+          onSelectionChange={setSelected}
+        >
+          <Dropdown.Item id="bold">
+            Bold
+            <Dropdown.ItemIndicator />
+          </Dropdown.Item>
+          <Dropdown.Item id="italic">
+            Italic
+            <Dropdown.ItemIndicator />
+          </Dropdown.Item>
+          <Dropdown.Item id="underline">
+            Underline
+            <Dropdown.ItemIndicator />
+          </Dropdown.Item>
+          <Dropdown.Item id="strikethrough">
+            Strikethrough
+            <Dropdown.ItemIndicator />
+          </Dropdown.Item>
+        </Dropdown.Menu>
+      </Dropdown.Popover>
+    </Dropdown>
+  );
+}
+```
+
+### With Actions
+
+```tsx
+<Dropdown>
+  <Dropdown.Trigger>Edit</Dropdown.Trigger>
+  <Dropdown.Popover>
+    <Dropdown.Menu onAction={(key) => alert(`Action: ${key}`)}>
+      <Dropdown.Item id="copy">Copy</Dropdown.Item>
+      <Dropdown.Item id="cut">Cut</Dropdown.Item>
+      <Dropdown.Item id="paste">Paste</Dropdown.Item>
+    </Dropdown.Menu>
+  </Dropdown.Popover>
+</Dropdown>
+```
+
+### Disabled Items
+
+```tsx
+<Dropdown>
+  <Dropdown.Trigger>Actions</Dropdown.Trigger>
+  <Dropdown.Popover>
+    <Dropdown.Menu>
+      <Dropdown.Item id="new">New</Dropdown.Item>
+      <Dropdown.Item id="open">Open</Dropdown.Item>
+      <Dropdown.Item id="save" isDisabled>Save (disabled)</Dropdown.Item>
+      <Dropdown.Item id="close">Close</Dropdown.Item>
+    </Dropdown.Menu>
+  </Dropdown.Popover>
+</Dropdown>
+```
+
+### Custom Placement
+
+```tsx
+<Dropdown>
+  <Dropdown.Trigger>Options</Dropdown.Trigger>
+  <Dropdown.Popover placement="bottom-end">
+    <Dropdown.Menu>
+      <Dropdown.Item id="profile">Profile</Dropdown.Item>
+      <Dropdown.Item id="settings">Settings</Dropdown.Item>
+      <Dropdown.Item id="logout">Logout</Dropdown.Item>
+    </Dropdown.Menu>
+  </Dropdown.Popover>
+</Dropdown>
+```
+
+### Nested Submenus
+
+```tsx
+<Dropdown>
+  <Dropdown.Trigger>File</Dropdown.Trigger>
+  <Dropdown.Popover>
+    <Dropdown.Menu>
+      <Dropdown.Item id="new">New</Dropdown.Item>
+      <Dropdown.Item id="open">Open</Dropdown.Item>
+      <Dropdown.SubmenuTrigger>
+        <Dropdown.Item id="recent">
+          Recent Files
+          <Dropdown.SubmenuIndicator />
+        </Dropdown.Item>
+        <Dropdown.Popover>
+          <Dropdown.Menu>
+            <Dropdown.Item id="file1">Document 1</Dropdown.Item>
+            <Dropdown.Item id="file2">Document 2</Dropdown.Item>
+            <Dropdown.Item id="file3">Document 3</Dropdown.Item>
+          </Dropdown.Menu>
+        </Dropdown.Popover>
+      </Dropdown.SubmenuTrigger>
+      <Dropdown.Item id="save">Save</Dropdown.Item>
+    </Dropdown.Menu>
+  </Dropdown.Popover>
+</Dropdown>
+```
+
+## API Reference
+
+### Dropdown (Root)
+
+The root dropdown container.
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The trigger and popover components.
+</ParamField>
+
+### Dropdown.Trigger
+
+Button that opens the dropdown menu.
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the trigger is disabled.
+</ParamField>
+
+<ParamField path="children" type="ReactNode | Function" required>
+  The button content. Can be a render function receiving state.
+</ParamField>
+
+### Dropdown.Popover
+
+Popover container for the menu.
+
+<ParamField path="placement" type="Placement" default="'bottom'">
+  Where to place the popover relative to the trigger. Options: `top`, `bottom`, `left`, `right`, with modifiers like `-start`, `-end`.
+</ParamField>
+
+<ParamField path="offset" type="number" default="8">
+  Distance in pixels from the trigger.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The Dropdown.Menu component.
+</ParamField>
+
+### Dropdown.Menu
+
+The menu containing selectable items.
+
+<ParamField path="selectionMode" type="'none' | 'single' | 'multiple'" default="'none'">
+  The type of selection allowed.
+</ParamField>
+
+<ParamField path="selectedKeys" type="Set<Key>">
+  The currently selected keys (controlled).
+</ParamField>
+
+<ParamField path="defaultSelectedKeys" type="Set<Key>">
+  The initial selected keys (uncontrolled).
+</ParamField>
+
+<ParamField path="onSelectionChange" type="(keys: Set<Key>) => void">
+  Handler called when the selection changes.
+</ParamField>
+
+<ParamField path="onAction" type="(key: Key) => void">
+  Handler called when a menu item is activated.
+</ParamField>
+
+<ParamField path="disabledKeys" type="Set<Key>">
+  The keys of disabled items.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The menu items and sections.
+</ParamField>
+
+### Dropdown.Item
+
+Individual menu item.
+
+<ParamField path="id" type="Key" required>
+  Unique identifier for the menu item.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the menu item is disabled.
+</ParamField>
+
+<ParamField path="textValue" type="string">
+  Text value for typeahead search.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The content of the menu item.
+</ParamField>
+
+### Dropdown.ItemIndicator
+
+Selection indicator (checkmark) for selected items.
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Custom indicator icon. Defaults to checkmark.
+</ParamField>
+
+### Dropdown.Section
+
+Groups related menu items.
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The menu items in this section.
+</ParamField>
+
+### Dropdown.SubmenuTrigger
+
+Trigger for nested submenus.
+
+<ParamField path="children" type="ReactNode" required>
+  The submenu trigger item and its submenu popover.
+</ParamField>
+
+### Dropdown.SubmenuIndicator
+
+Arrow indicator for submenu items.
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Custom indicator icon. Defaults to chevron right.
+</ParamField>
+
+## Accessibility
+
+- Full keyboard navigation support
+- Proper ARIA attributes for menus and menu items
+- Focus management and trapping
+- Screen reader announcements for selection state
+- Escape key closes the menu
+- Focus returns to trigger on close
+
+## Keyboard Interactions
+
+<ResponseField name="Enter/Space" type="key">
+  Open the dropdown (on trigger) or activate item (in menu)
+</ResponseField>
+
+<ResponseField name="Arrow Down" type="key">
+  Open dropdown and focus first item, or move to next item
+</ResponseField>
+
+<ResponseField name="Arrow Up" type="key">
+  Open dropdown and focus last item, or move to previous item
+</ResponseField>
+
+<ResponseField name="Arrow Right" type="key">
+  Open submenu (if applicable)
+</ResponseField>
+
+<ResponseField name="Arrow Left" type="key">
+  Close submenu
+</ResponseField>
+
+<ResponseField name="Home" type="key">
+  Focus first item
+</ResponseField>
+
+<ResponseField name="End" type="key">
+  Focus last item
+</ResponseField>
+
+<ResponseField name="Escape" type="key">
+  Close the dropdown
+</ResponseField>
+
+<ResponseField name="Type character" type="key">
+  Jump to item starting with that character
+</ResponseField>
+
+## Best Practices
+
+- Use clear, action-oriented labels for menu items
+- Group related items using sections
+- Disable unavailable actions instead of hiding them
+- Keep menu depth to 2-3 levels maximum
+- Show selection indicators for single/multiple selection modes
+- Place destructive actions at the bottom with visual separation
+- Consider using icons for better scannability
+- Ensure adequate spacing between items for touch targets

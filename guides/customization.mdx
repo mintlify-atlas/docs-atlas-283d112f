@@ -1,0 +1,482 @@
+---
+title: Customizing Components
+description: Learn how to customize HeroUI components with Tailwind CSS, CSS variables, and variant functions
+icon: palette
+---
+
+HeroUI provides multiple powerful ways to customize components to match your brand and design requirements. From simple className overrides to creating reusable variant systems, you have complete control over styling.
+
+## Styling Approaches
+
+HeroUI components support multiple styling methods:
+
+- **Tailwind CSS utilities** - Apply utility classes via `className`
+- **BEM classes** - Use semantic class names for global customization
+- **CSS variables** - Leverage design tokens for theming
+- **Variant functions** - Create type-safe, reusable component variants
+- **CSS-in-JS** - Integrate with styled-components or Emotion
+- **Render props** - Apply dynamic styling based on component state
+
+## Basic Customization
+
+### Using className
+
+All HeroUI components accept `className` props for Tailwind utilities or custom classes:
+
+```tsx
+import { Button, Avatar } from '@heroui/react';
+
+<Button className="bg-purple-500 hover:bg-purple-600 text-white font-semibold">
+  Custom Button
+</Button>
+
+<Avatar className="border-4 border-blue-500 shadow-lg">
+  <Avatar.Image src="/avatar.jpg" />
+  <Avatar.Fallback>JD</Avatar.Fallback>
+</Avatar>
+```
+
+### Using Inline Styles
+
+Components also accept standard React `style` props:
+
+```tsx
+<Button style={{ backgroundColor: '#8B5CF6', padding: '12px 24px' }}>
+  Styled Button
+</Button>
+```
+
+## BEM Class Customization
+
+HeroUI uses [BEM methodology](https://getbem.com/) for predictable, maintainable class naming. You can override component styles globally in your CSS:
+
+```css
+/* app/globals.css */
+
+@layer components {
+  /* Customize button base styles */
+  .button {
+    @apply font-semibold uppercase tracking-wide;
+  }
+
+  /* Customize primary variant */
+  .button--primary {
+    @apply bg-gradient-to-r from-purple-600 to-pink-600;
+    @apply hover:from-purple-700 hover:to-pink-700;
+  }
+
+  /* Add custom variant */
+  .button--gradient {
+    @apply bg-gradient-to-r from-cyan-500 to-blue-500;
+    @apply text-white shadow-lg;
+  }
+
+  /* Customize Avatar */
+  .avatar {
+    @apply ring-2 ring-offset-2 ring-blue-500;
+  }
+
+  .avatar__fallback {
+    @apply font-bold uppercase;
+  }
+}
+```
+
+**Using custom variants:**
+
+```tsx
+<button className="button button--gradient">
+  Custom Gradient
+</button>
+```
+
+### Common BEM Classes
+
+**Button:** `.button`, `.button--primary`, `.button--secondary`, `.button--tertiary`, `.button--danger`, `.button--ghost`, `.button--outline`, `.button--sm`, `.button--md`, `.button--lg`, `.button--icon-only`
+
+**Avatar:** `.avatar`, `.avatar__image`, `.avatar__fallback`, `.avatar--sm`, `.avatar--md`, `.avatar--lg`, `.avatar__fallback--default`, `.avatar__fallback--accent`, `.avatar__fallback--danger`
+
+**Accordion:** `.accordion`, `.accordion__item`, `.accordion__trigger`, `.accordion__panel`, `.accordion__indicator`, `.accordion--outline`
+
+> See individual component documentation for complete class references.
+
+## State-Based Styling
+
+HeroUI components expose their interactive state through data attributes, allowing you to style based on hover, press, focus, and disabled states:
+
+```css
+/* Style based on component state */
+.button[data-hovered="true"],
+.button:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.button[data-pressed="true"],
+.button:active {
+  transform: scale(0.97);
+}
+
+.button[data-focus-visible="true"],
+.button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+```
+
+**Using Tailwind with data attributes:**
+
+```tsx
+<Button className="data-[pressed=true]:scale-95 data-[hovered=true]:shadow-lg">
+  Interactive Button
+</Button>
+```
+
+## Render Props for Dynamic Styling
+
+Many HeroUI components support render props that provide access to component state:
+
+```tsx
+import { Button } from '@heroui/react';
+import { Icon } from '@iconify/react';
+
+<Button
+  className={({ isPressed, isHovered }) =>
+    isPressed
+      ? 'bg-blue-700 scale-95'
+      : isHovered
+      ? 'bg-blue-600'
+      : 'bg-blue-500'
+  }
+>
+  {({ isPressed, isHovered }) => (
+    <>
+      <Icon
+        icon="gravity-ui:heart"
+        className={isPressed ? 'text-red-500' : 'text-white'}
+      />
+      <span className={isHovered ? 'underline' : ''}>
+        Like
+      </span>
+    </>
+  )}
+</Button>
+```
+
+## Creating Custom Variants with tailwind-variants
+
+For reusable custom components, use [tailwind-variants](https://tailwind-variants.org/) to create type-safe variant systems:
+
+```tsx
+import { Button, type ButtonProps } from '@heroui/react';
+import { buttonVariants } from '@heroui/styles';
+import { tv, type VariantProps } from 'tailwind-variants';
+
+// Extend existing buttonVariants
+const customButtonVariants = tv({
+  extend: buttonVariants,
+  base: 'font-medium transition-all duration-200',
+  variants: {
+    intent: {
+      primary: 'bg-blue-600 hover:bg-blue-700 text-white',
+      secondary: 'bg-gray-200 hover:bg-gray-300 text-gray-900',
+      danger: 'bg-red-600 hover:bg-red-700 text-white',
+      success: 'bg-green-600 hover:bg-green-700 text-white',
+    },
+    size: {
+      sm: 'text-sm px-3 py-1.5',
+      md: 'text-base px-4 py-2',
+      lg: 'text-lg px-6 py-3',
+    },
+    shadow: {
+      true: 'shadow-lg hover:shadow-xl',
+    },
+  },
+  compoundVariants: [
+    {
+      intent: 'primary',
+      shadow: true,
+      class: 'shadow-blue-500/50',
+    },
+    {
+      intent: 'danger',
+      shadow: true,
+      class: 'shadow-red-500/50',
+    },
+  ],
+  defaultVariants: {
+    intent: 'primary',
+    size: 'md',
+    shadow: false,
+  },
+});
+
+type CustomButtonVariants = VariantProps<typeof customButtonVariants>;
+
+interface CustomButtonProps
+  extends Omit<ButtonProps, 'className'>,
+    CustomButtonVariants {
+  className?: string;
+}
+
+export function CustomButton({
+  intent,
+  size,
+  shadow,
+  className,
+  ...props
+}: CustomButtonProps) {
+  return (
+    <Button
+      className={customButtonVariants({ intent, size, shadow, className })}
+      {...props}
+    />
+  );
+}
+```
+
+**Usage:**
+
+```tsx
+<CustomButton intent="primary" size="lg" shadow>
+  Large Primary Button
+</CustomButton>
+
+<CustomButton intent="danger" size="sm">
+  Small Danger Button
+</CustomButton>
+```
+
+## Creating Standalone Variants
+
+You can also create completely new variant systems from scratch:
+
+```tsx
+import { Button, type ButtonRootProps } from '@heroui/react';
+import { tv, type VariantProps } from 'tailwind-variants';
+
+const iconButtonVariants = tv({
+  base: 'inline-flex items-center justify-center rounded-full transition-all',
+  variants: {
+    color: {
+      blue: 'bg-blue-500 text-white hover:bg-blue-600',
+      green: 'bg-green-500 text-white hover:bg-green-600',
+      red: 'bg-red-500 text-white hover:bg-red-600',
+    },
+    size: {
+      sm: 'w-8 h-8 text-sm',
+      md: 'w-10 h-10 text-base',
+      lg: 'w-12 h-12 text-lg',
+    },
+  },
+  defaultVariants: {
+    color: 'blue',
+    size: 'md',
+  },
+});
+
+type IconButtonVariants = VariantProps<typeof iconButtonVariants>;
+
+interface IconButtonProps
+  extends Omit<ButtonRootProps, 'className'>,
+    IconButtonVariants {
+  className?: string;
+}
+
+export function IconButton({
+  color,
+  size,
+  className,
+  ...props
+}: IconButtonProps) {
+  return (
+    <Button
+      isIconOnly
+      className={iconButtonVariants({ color, size, className })}
+      {...props}
+    />
+  );
+}
+```
+
+## CSS-in-JS Integration
+
+HeroUI components work seamlessly with CSS-in-JS libraries:
+
+### Styled Components
+
+```tsx
+import styled from 'styled-components';
+import { Button } from '@heroui/react';
+
+const GradientButton = styled(Button)`
+  background: linear-gradient(45deg, #FE6B8B 30%, #FF8E53 90%);
+  border-radius: 12px;
+  color: white;
+  padding: 12px 32px;
+  font-weight: 600;
+  box-shadow: 0 3px 5px 2px rgba(255, 105, 135, 0.3);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 6px 10px 4px rgba(255, 105, 135, 0.3);
+    transform: translateY(-2px);
+  }
+`;
+
+<GradientButton>Styled Button</GradientButton>
+```
+
+### Emotion
+
+```tsx
+import { css } from '@emotion/css';
+import { Button } from '@heroui/react';
+
+const gradientStyles = css`
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  color: white;
+  padding: 12px 32px;
+  font-weight: 600;
+  
+  &:hover {
+    box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+  }
+`;
+
+<Button className={gradientStyles}>
+  Emotion Button
+</Button>
+```
+
+## CSS Variables and Theming
+
+HeroUI uses CSS custom properties (variables) that you can override for global theming:
+
+```css
+:root {
+  /* Override color tokens */
+  --accent: 220 90% 56%;
+  --accent-hover: 220 90% 46%;
+  --focus: 220 90% 56%;
+  
+  /* Override button tokens */
+  --button-bg: transparent;
+  --button-bg-hover: hsl(var(--accent) / 0.1);
+  --button-fg: currentColor;
+}
+
+.dark {
+  --accent: 220 90% 66%;
+  --accent-hover: 220 90% 76%;
+}
+```
+
+**Component-specific variables:**
+
+```css
+.button--primary {
+  --button-bg: hsl(var(--accent));
+  --button-bg-hover: hsl(var(--accent-hover));
+  --button-fg: white;
+}
+```
+
+## Responsive Customization
+
+Use Tailwind's responsive utilities for adaptive designs:
+
+```tsx
+<Button className="text-sm md:text-base lg:text-lg px-3 md:px-4 lg:px-6 h-9 md:h-10 lg:h-12">
+  Responsive Button
+</Button>
+
+<Avatar className="size-10 md:size-12 lg:size-14">
+  <Avatar.Image src="/avatar.jpg" />
+  <Avatar.Fallback>JD</Avatar.Fallback>
+</Avatar>
+```
+
+## CSS Modules
+
+For scoped component styles, use CSS Modules:
+
+```css
+/* CustomButton.module.css */
+.customButton {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.customButton:hover {
+  transform: translateY(-2px);
+}
+```
+
+```tsx
+import styles from './CustomButton.module.css';
+import { Button } from '@heroui/react';
+
+<Button className={styles.customButton}>
+  Scoped Button
+</Button>
+```
+
+## Customizing Compound Components
+
+For components with multiple parts (like Accordion, Avatar), you can customize each part independently:
+
+```tsx
+<Accordion className="border-2 border-gray-200 rounded-xl">
+  <Accordion.Item className="border-b border-gray-200 last:border-0">
+    <Accordion.Trigger className="px-6 py-4 hover:bg-gray-50">
+      <span className="font-semibold text-lg">Custom Trigger</span>
+      <Accordion.Indicator className="text-blue-500" />
+    </Accordion.Trigger>
+    <Accordion.Panel className="px-6 py-4 bg-gray-50">
+      Custom panel content with independent styling
+    </Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+## Best Practices
+
+1. **Use BEM classes for global overrides** - Modify component styles across your app
+2. **Use className for one-off customizations** - Quick tweaks without creating new components
+3. **Use variant functions for reusable patterns** - Type-safe, maintainable custom components
+4. **Leverage CSS variables for theming** - Change colors and tokens globally
+5. **Use render props for dynamic state-based styling** - Access component state for conditional styles
+6. **Combine approaches** - Mix Tailwind utilities, BEM classes, and variant functions as needed
+
+## Framework-Agnostic Styling
+
+HeroUI's styling system is framework-agnostic. The `@heroui/styles` package provides variant functions that work with any framework:
+
+```tsx
+// Use with Vue, Svelte, or vanilla JS
+import { buttonVariants } from '@heroui/styles';
+
+const className = buttonVariants({ variant: 'primary', size: 'lg' });
+// Returns: "button button--primary button--lg"
+```
+
+See the [Composition guide](/concepts/composition) for more details on using HeroUI styles with other frameworks.
+
+## Next Steps
+
+- Explore [Theming](/concepts/theming) for global design system customization
+- Learn about [Composition patterns](/concepts/composition) for flexible component usage
+- Browse the [Component documentation](/components/button) for component-specific customization options
+- View the [styling source code](https://github.com/heroui-inc/heroui/tree/main/packages/styles/components) for all available classes and variants

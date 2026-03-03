@@ -1,0 +1,221 @@
+---
+title: "Color Picker"
+description: "A color picker component that allows users to select colors using a popover interface with various color selection tools."
+---
+
+## Installation
+
+```bash
+npm install @heroui/react
+```
+
+## Import
+
+```tsx
+import { ColorPicker } from "@heroui/react";
+```
+
+## Usage
+
+The ColorPicker component provides a complete color selection interface with a trigger button and popover containing color selection tools.
+
+### Default
+
+```tsx
+import { ColorPicker, ColorArea, ColorSlider, ColorSwatch, Label } from "@heroui/react";
+
+export default function Example() {
+  return (
+    <ColorPicker defaultValue="#0485F7">
+      <ColorPicker.Trigger>
+        <ColorSwatch size="lg" />
+        <Label>Pick a color</Label>
+      </ColorPicker.Trigger>
+      <ColorPicker.Popover>
+        <ColorArea
+          aria-label="Color area"
+          className="max-w-full"
+          colorSpace="hsb"
+          xChannel="saturation"
+          yChannel="brightness"
+        >
+          <ColorArea.Thumb />
+        </ColorArea>
+        <ColorSlider channel="hue" className="gap-1 px-1" colorSpace="hsb">
+          <Label>Hue</Label>
+          <ColorSlider.Output className="text-muted" />
+          <ColorSlider.Track>
+            <ColorSlider.Thumb />
+          </ColorSlider.Track>
+        </ColorSlider>
+      </ColorPicker.Popover>
+    </ColorPicker>
+  );
+}
+```
+
+### Controlled
+
+```tsx
+import { ColorPicker, ColorArea, ColorSlider, ColorSwatch, Label } from "@heroui/react";
+import { parseColor } from "react-aria-components";
+import { useState } from "react";
+
+export default function Example() {
+  const [color, setColor] = useState(parseColor("#325578"));
+
+  return (
+    <ColorPicker value={color} onChange={setColor}>
+      <ColorPicker.Trigger>
+        <ColorSwatch size="lg" />
+        <Label>Pick a color</Label>
+      </ColorPicker.Trigger>
+      <ColorPicker.Popover>
+        <ColorArea
+          aria-label="Color area"
+          className="max-w-full"
+          colorSpace="hsb"
+          xChannel="saturation"
+          yChannel="brightness"
+        >
+          <ColorArea.Thumb />
+        </ColorArea>
+        <ColorSlider channel="hue" colorSpace="hsb">
+          <ColorSlider.Track>
+            <ColorSlider.Thumb />
+          </ColorSlider.Track>
+        </ColorSlider>
+      </ColorPicker.Popover>
+    </ColorPicker>
+  );
+}
+```
+
+### With Color Swatches
+
+```tsx
+import {
+  ColorPicker,
+  ColorArea,
+  ColorSlider,
+  ColorSwatch,
+  ColorSwatchPicker,
+  Label,
+} from "@heroui/react";
+
+const colorPresets = [
+  "#ef4444",
+  "#f97316",
+  "#eab308",
+  "#22c55e",
+  "#06b6d4",
+  "#3b82f6",
+  "#8b5cf6",
+  "#ec4899",
+];
+
+export default function Example() {
+  return (
+    <ColorPicker defaultValue="#F43F5E">
+      <ColorPicker.Trigger>
+        <ColorSwatch size="lg" />
+        <Label>Brand Color</Label>
+      </ColorPicker.Trigger>
+      <ColorPicker.Popover>
+        <ColorSwatchPicker className="justify-center px-1" size="xs">
+          {colorPresets.map((preset) => (
+            <ColorSwatchPicker.Item key={preset} color={preset}>
+              <ColorSwatchPicker.Swatch />
+            </ColorSwatchPicker.Item>
+          ))}
+        </ColorSwatchPicker>
+        <ColorArea
+          aria-label="Color area"
+          className="max-w-full"
+          colorSpace="hsb"
+          xChannel="saturation"
+          yChannel="brightness"
+        >
+          <ColorArea.Thumb />
+        </ColorArea>
+        <ColorSlider
+          aria-label="Hue slider"
+          channel="hue"
+          colorSpace="hsb"
+        >
+          <ColorSlider.Track>
+            <ColorSlider.Thumb />
+          </ColorSlider.Track>
+        </ColorSlider>
+      </ColorPicker.Popover>
+    </ColorPicker>
+  );
+}
+```
+
+## Components
+
+The ColorPicker consists of multiple sub-components:
+
+- **ColorPicker** - Root component that manages state
+- **ColorPicker.Trigger** - Button to open the color picker popover
+- **ColorPicker.Popover** - Popover container for color selection tools
+
+## API Reference
+
+### ColorPicker Props
+
+<ParamField path="defaultValue" type="string | Color">
+  The default color value (uncontrolled).
+</ParamField>
+
+<ParamField path="value" type="string | Color">
+  The current color value (controlled).
+</ParamField>
+
+<ParamField path="onChange" type="(color: Color) => void">
+  Handler called when the color changes.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the color picker is disabled.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS class for the wrapper element.
+</ParamField>
+
+### ColorPicker.Trigger Props
+
+<ParamField path="children" type="ReactNode">
+  Content to display inside the trigger button (typically a ColorSwatch and Label).
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS class for the trigger element.
+</ParamField>
+
+### ColorPicker.Popover Props
+
+<ParamField path="placement" type="Placement" default="bottom left">
+  The placement of the popover relative to the trigger.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS class for the popover element.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Content to display inside the popover (ColorArea, ColorSlider, etc.).
+</ParamField>
+
+## Accessibility
+
+- Built on top of React Aria Components for full accessibility
+- Keyboard navigation support
+- Screen reader friendly
+- ARIA labels and roles properly implemented
+
+## Examples
+
+For more examples and use cases, check the [Storybook stories](https://github.com/heroui/heroui/blob/main/packages/react/src/components/color-picker/color-picker.stories.tsx).

@@ -1,0 +1,313 @@
+---
+title: CSS Variables
+description: Design tokens and CSS custom properties used throughout HeroUI components
+---
+
+## Overview
+
+HeroUI uses CSS custom properties (CSS variables) extensively to enable theming, customization, and consistent styling across components. All variables follow the `--property-name` convention.
+
+## Categories
+
+### Color Tokens
+
+#### Semantic Colors
+
+```css
+/* Accent colors */
+--color-accent
+--color-accent-hover
+--color-accent-foreground
+--color-accent-soft
+--color-accent-soft-foreground
+
+/* Default/neutral colors */
+--color-default
+--color-default-hover
+--color-default-foreground
+
+/* Danger/error colors */
+--color-danger
+--color-danger-hover
+--color-danger-foreground
+--color-danger-soft
+--color-danger-soft-hover
+--color-danger-soft-foreground
+```
+
+#### Base Colors
+
+```css
+--foreground       /* Primary text color */
+--background       /* Primary background color */
+--border           /* Border color */
+```
+
+### Interactive State Colors
+
+```css
+--focus            /* Focus ring color */
+```
+
+### Form Field Colors
+
+```css
+--color-field-border        /* Default field border */
+--color-field-border-hover  /* Field border on hover */
+--color-field-border-focus  /* Field border when focused */
+--color-field-focus         /* Field background when focused */
+```
+
+### Animation & Transitions
+
+#### Easing Functions
+
+```css
+--ease-smooth      /* General smooth transitions */
+--ease-out         /* Standard ease-out timing */
+--ease-out-quad    /* Quadratic ease-out */
+--ease-out-quart   /* Quartic ease-out */
+```
+
+#### Duration Values
+
+Transitions typically use inline millisecond values:
+- `100ms` - Fast color/background changes
+- `150ms` - Standard opacity/border transitions  
+- `200ms` - Height/size animations
+- `250ms` - Transform animations
+
+### Layout & Spacing
+
+```css
+--border-width-field   /* Field border thickness */
+```
+
+### Component-Specific Tokens
+
+#### Button Variables
+
+```css
+--button-bg          /* Background color */
+--button-bg-hover    /* Background on hover */
+--button-bg-pressed  /* Background when pressed */
+--button-fg          /* Text/foreground color */
+```
+
+#### Disclosure/Accordion Variables
+
+```css
+--disclosure-panel-height  /* Animated panel height */
+```
+
+### Interaction Cursors
+
+```css
+--cursor-interactive  /* Cursor for interactive elements */
+```
+
+### Opacity Values
+
+```css
+--disabled-opacity  /* Opacity for disabled elements (default: 0.5) */
+```
+
+## Usage Examples
+
+### Using Color Tokens in CSS
+
+```css
+.button--primary {
+  --button-bg: var(--color-accent);
+  --button-bg-hover: var(--color-accent-hover);
+  --button-fg: var(--color-accent-foreground);
+}
+
+.alert--danger {
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger-soft-foreground);
+  border-color: var(--color-danger);
+}
+```
+
+### Using Animation Tokens
+
+```css
+.button {
+  transition:
+    transform 250ms var(--ease-smooth),
+    background-color 100ms var(--ease-out),
+    box-shadow 100ms var(--ease-out);
+}
+
+.accordion__panel {
+  transition:
+    height 200ms var(--ease-out-quad),
+    opacity 200ms var(--ease-out);
+}
+```
+
+### Creating Component Tokens
+
+```css
+.card {
+  /* Define component-specific tokens */
+  --card-bg: var(--background);
+  --card-border: var(--border);
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  
+  /* Use the tokens */
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+```
+
+### Component State Tokens
+
+```css
+.input {
+  /* Default state */
+  border-width: var(--border-width-field);
+  border-color: var(--color-field-border);
+  
+  /* Hover state */
+  &:hover {
+    border-color: var(--color-field-border-hover);
+  }
+  
+  /* Focus state */
+  &:focus {
+    border-color: var(--color-field-border-focus);
+    background-color: var(--color-field-focus);
+  }
+}
+```
+
+## Customizing Tokens
+
+### Global Theme Customization
+
+```css title="app.css"
+@theme {
+  /* Override color tokens */
+  --color-accent: #3b82f6;
+  --color-accent-hover: #2563eb;
+  --color-accent-foreground: #ffffff;
+  
+  /* Override animation tokens */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Override opacity */
+  --disabled-opacity: 0.6;
+}
+```
+
+### Component-Level Customization
+
+```css
+.my-custom-button {
+  /* Override button tokens for this instance */
+  --button-bg: #10b981;
+  --button-bg-hover: #059669;
+  --button-fg: #ffffff;
+}
+```
+
+### Dynamic Token Values
+
+```tsx
+const Button = ({ customColor }) => (
+  <button
+    style={{
+      '--button-bg': customColor,
+    } as React.CSSProperties}
+    className="button button--custom"
+  >
+    Click me
+  </button>
+);
+```
+
+## Color Mixing
+
+HeroUI uses CSS `color-mix()` for dynamic color variations:
+
+```css
+.button--outline {
+  --button-bg-hover: color-mix(
+    in srgb,
+    var(--color-default) 60%,
+    transparent
+  );
+}
+
+.accordion__trigger:hover {
+  background-color: color-mix(
+    in oklab,
+    var(--color-foreground) 3%,
+    transparent 90%
+  );
+}
+```
+
+## Best Practices
+
+### Use Semantic Tokens
+
+```css
+/* Good: Semantic naming */
+--color-accent
+--color-danger
+--button-bg
+
+/* Avoid: Specific color values in names */
+--blue-500
+--red-600
+```
+
+### Layer Component Tokens
+
+```css
+/* Layer 1: Theme tokens */
+:root {
+  --color-accent: #3b82f6;
+}
+
+/* Layer 2: Component tokens */
+.button {
+  --button-bg: var(--color-accent);
+}
+
+/* Layer 3: Variant tokens */
+.button--primary {
+  --button-bg: var(--color-accent);
+}
+```
+
+### Provide Fallbacks
+
+```css
+.button {
+  /* Provide fallback values */
+  --button-bg: transparent;
+  --button-fg: currentColor;
+  
+  background-color: var(--button-bg);
+  color: var(--button-fg);
+}
+```
+
+## Browser Support
+
+CSS custom properties are supported in all modern browsers. For older browser support, consider:
+
+- Using PostCSS with `postcss-custom-properties`
+- Providing fallback values
+- Progressive enhancement
+
+## Related
+
+- [tailwind-variants](/api/tailwind-variants) - Variant system
+- [disabledClasses](/api/disabled-classes) - Uses `--disabled-opacity`
+- [focusRingClasses](/api/focus-ring-classes) - Uses `--focus` token

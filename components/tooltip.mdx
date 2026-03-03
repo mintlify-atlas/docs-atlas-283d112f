@@ -1,0 +1,313 @@
+---
+title: Tooltip
+description: Display contextual information on hover or focus with customizable positioning.
+---
+
+## Import
+
+```tsx
+import { Tooltip } from "@heroui/react/tooltip";
+```
+
+## Usage
+
+Tooltips provide additional information when users hover over or focus on an element.
+
+<ComponentPreview name="tooltip-demo" />
+
+```tsx
+import { Tooltip } from "@heroui/react/tooltip";
+import { Button } from "@heroui/react/button";
+
+export default function TooltipDemo() {
+  return (
+    <Tooltip>
+      <Button>Hover me</Button>
+      <Tooltip.Content>
+        <p>Tooltip content</p>
+      </Tooltip.Content>
+    </Tooltip>
+  );
+}
+```
+
+## With Arrow
+
+Add a visual arrow pointing to the trigger element.
+
+<ComponentPreview name="tooltip-arrow" />
+
+```tsx
+import { Tooltip } from "@heroui/react/tooltip";
+import { Button } from "@heroui/react/button";
+
+export default function TooltipWithArrow() {
+  return (
+    <Tooltip>
+      <Button>Hover me</Button>
+      <Tooltip.Content showArrow>
+        <Tooltip.Arrow />
+        <p>Tooltip with arrow</p>
+      </Tooltip.Content>
+    </Tooltip>
+  );
+}
+```
+
+## Placement
+
+Control where the tooltip appears relative to its trigger.
+
+<ComponentPreview name="tooltip-placement" />
+
+```tsx
+import { Tooltip } from "@heroui/react/tooltip";
+import { Button } from "@heroui/react/button";
+
+export default function TooltipPlacement() {
+  return (
+    <div className="flex gap-4">
+      <Tooltip>
+        <Button>Top</Button>
+        <Tooltip.Content placement="top" showArrow>
+          <Tooltip.Arrow />
+          <p>Top tooltip</p>
+        </Tooltip.Content>
+      </Tooltip>
+
+      <Tooltip>
+        <Button>Right</Button>
+        <Tooltip.Content placement="right" showArrow>
+          <Tooltip.Arrow />
+          <p>Right tooltip</p>
+        </Tooltip.Content>
+      </Tooltip>
+
+      <Tooltip>
+        <Button>Bottom</Button>
+        <Tooltip.Content placement="bottom" showArrow>
+          <Tooltip.Arrow />
+          <p>Bottom tooltip</p>
+        </Tooltip.Content>
+      </Tooltip>
+
+      <Tooltip>
+        <Button>Left</Button>
+        <Tooltip.Content placement="left" showArrow>
+          <Tooltip.Arrow />
+          <p>Left tooltip</p>
+        </Tooltip.Content>
+      </Tooltip>
+    </div>
+  );
+}
+```
+
+## Custom Trigger
+
+Use the Tooltip.Trigger component for non-interactive elements.
+
+<ComponentPreview name="tooltip-custom-trigger" />
+
+```tsx
+import { Tooltip } from "@heroui/react/tooltip";
+import { Icon } from "@iconify/react";
+
+export default function TooltipCustomTrigger() {
+  return (
+    <Tooltip>
+      <Tooltip.Trigger aria-label="Information">
+        <div className="rounded-full bg-accent-soft p-2">
+          <Icon icon="gravity-ui:circle-info" />
+        </div>
+      </Tooltip.Trigger>
+      <Tooltip.Content showArrow>
+        <Tooltip.Arrow />
+        <p>Additional information</p>
+      </Tooltip.Content>
+    </Tooltip>
+  );
+}
+```
+
+## Delay
+
+Control the delay before showing and hiding the tooltip.
+
+<ComponentPreview name="tooltip-delay" />
+
+```tsx
+import { Tooltip } from "@heroui/react/tooltip";
+import { Button } from "@heroui/react/button";
+
+export default function TooltipDelay() {
+  return (
+    <div className="flex gap-4">
+      <Tooltip delay={0}>
+        <Button>No delay</Button>
+        <Tooltip.Content>
+          <p>Appears immediately</p>
+        </Tooltip.Content>
+      </Tooltip>
+
+      <Tooltip delay={500}>
+        <Button>500ms delay</Button>
+        <Tooltip.Content>
+          <p>Appears after 500ms</p>
+        </Tooltip.Content>
+      </Tooltip>
+
+      <Tooltip delay={1000}>
+        <Button>1000ms delay</Button>
+        <Tooltip.Content>
+          <p>Appears after 1000ms</p>
+        </Tooltip.Content>
+      </Tooltip>
+    </div>
+  );
+}
+```
+
+## Offset
+
+Adjust the distance between the tooltip and trigger element.
+
+<ComponentPreview name="tooltip-offset" />
+
+```tsx
+import { Tooltip } from "@heroui/react/tooltip";
+import { Button } from "@heroui/react/button";
+
+export default function TooltipOffset() {
+  return (
+    <div className="flex gap-4">
+      <Tooltip>
+        <Button>Default</Button>
+        <Tooltip.Content>
+          <p>Default offset</p>
+        </Tooltip.Content>
+      </Tooltip>
+
+      <Tooltip>
+        <Button>Custom</Button>
+        <Tooltip.Content offset={20}>
+          <p>Larger offset</p>
+        </Tooltip.Content>
+      </Tooltip>
+    </div>
+  );
+}
+```
+
+## Disabled State
+
+Disable tooltip display when needed.
+
+<ComponentPreview name="tooltip-disabled" />
+
+```tsx
+import { Tooltip } from "@heroui/react/tooltip";
+import { Button } from "@heroui/react/button";
+
+export default function TooltipDisabled() {
+  const [isDisabled, setIsDisabled] = useState(false);
+
+  return (
+    <Tooltip isDisabled={isDisabled}>
+      <Button onPress={() => setIsDisabled(!isDisabled)}>
+        {isDisabled ? "Tooltip disabled" : "Tooltip enabled"}
+      </Button>
+      <Tooltip.Content>
+        <p>This tooltip can be disabled</p>
+      </Tooltip.Content>
+    </Tooltip>
+  );
+}
+```
+
+## API Reference
+
+### Tooltip (Root)
+
+The root tooltip component that wraps the trigger and content.
+
+<ParamField path="delay" type="number" default="700">
+  Delay in milliseconds before showing the tooltip on hover.
+</ParamField>
+
+<ParamField path="closeDelay" type="number" default="0">
+  Delay in milliseconds before hiding the tooltip.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the tooltip is disabled and won't show.
+</ParamField>
+
+<ParamField path="trigger" type="'focus' | 'hover'">
+  The interaction that triggers the tooltip.
+</ParamField>
+
+### Tooltip.Content
+
+The content displayed inside the tooltip.
+
+<ParamField path="placement" type="Placement" default="top">
+  Where to position the tooltip relative to the trigger. Supports: 'top', 'bottom', 'left', 'right', 'top start', 'top end', 'bottom start', 'bottom end', 'left top', 'left bottom', 'right top', 'right bottom', and more.
+</ParamField>
+
+<ParamField path="showArrow" type="boolean" default="false">
+  Whether to show an arrow pointing to the trigger. Automatically adjusts the offset.
+</ParamField>
+
+<ParamField path="offset" type="number">
+  The distance in pixels between the tooltip and trigger. Defaults to 3 without arrow, 7 with arrow.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the tooltip content.
+</ParamField>
+
+### Tooltip.Arrow
+
+An optional arrow element that points to the trigger.
+
+<ParamField path="children" type="ReactNode">
+  Custom SVG content for the arrow. If not provided, uses a default arrow.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the arrow.
+</ParamField>
+
+### Tooltip.Trigger
+
+A wrapper for non-interactive trigger elements (like icons or text).
+
+<ParamField path="children" type="ReactNode" required>
+  The element that triggers the tooltip.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the trigger.
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label for the trigger element.
+</ParamField>
+
+## Accessibility
+
+- Tooltips appear on both hover and keyboard focus
+- Properly associated with trigger using ARIA attributes
+- Content is announced to screen readers
+- Dismissed with the Escape key
+- Tooltips should contain only supplementary information, not critical content
+- For interactive content, consider using a Popover instead
+
+## Best Practices
+
+- Keep tooltip content concise (1-2 short sentences)
+- Don't use tooltips for critical information that users need to see
+- Ensure tooltip content is readable and not truncated
+- Use appropriate delay to avoid overwhelming users
+- Don't nest interactive elements inside tooltips

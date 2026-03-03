@@ -1,0 +1,209 @@
+---
+title: 'TextField'
+description: 'A text input field container component that groups label, input, description, and error messages.'
+---
+
+## Installation
+
+```bash
+import { TextField, Label, Input, Description, FieldError } from '@heroui/react';
+```
+
+## Usage
+
+### Basic
+
+```jsx
+import { TextField, Label, Input } from '@heroui/react';
+
+export default function App() {
+  return (
+    <TextField name="name">
+      <Label>Your name</Label>
+      <Input placeholder="John" />
+    </TextField>
+  );
+}
+```
+
+### With Description
+
+```jsx
+import { TextField, Label, Input, Description } from '@heroui/react';
+
+<TextField name="email">
+  <Label>Email</Label>
+  <Input placeholder="john@example.com" />
+  <Description>We'll never share this with anyone else</Description>
+</TextField>
+```
+
+### Required Field
+
+```jsx
+<TextField isRequired name="email" type="email">
+  <Label>Email</Label>
+  <Input placeholder="john@example.com" />
+</TextField>
+```
+
+### With Validation Error
+
+```jsx
+import { TextField, Label, Input, FieldError } from '@heroui/react';
+
+<TextField isInvalid isRequired name="password" type="password">
+  <Label>Password</Label>
+  <Input />
+  <FieldError>Password must be longer than 8 characters</FieldError>
+</TextField>
+```
+
+### Disabled
+
+```jsx
+<TextField isDisabled name="name">
+  <Label>Your name</Label>
+  <Input placeholder="John" />
+</TextField>
+```
+
+### Full Width
+
+```jsx
+<TextField fullWidth name="name">
+  <Label>Your name</Label>
+  <Input placeholder="John" />
+</TextField>
+```
+
+### With TextArea
+
+```jsx
+import { TextField, Label, TextArea } from '@heroui/react';
+
+<TextField name="description">
+  <Label>Description</Label>
+  <TextArea placeholder="Tell us more..." rows={4} />
+</TextField>
+```
+
+### Variants
+
+TextFields support primary and secondary variants:
+
+```jsx
+<TextField variant="primary" name="name">
+  <Label>Name</Label>
+  <Input />
+</TextField>
+
+<TextField variant="secondary" name="email">
+  <Label>Email</Label>
+  <Input />
+</TextField>
+```
+
+## Props
+
+<ParamField path="variant" type="string" default="primary">
+  The visual style variant of the text field.
+  
+  Options: `primary` | `secondary`
+</ParamField>
+
+<ParamField path="fullWidth" type="boolean" default="false">
+  Whether the text field should take the full width of its container.
+</ParamField>
+
+<ParamField path="name" type="string">
+  The name of the input field for form submission.
+</ParamField>
+
+<ParamField path="type" type="string" default="text">
+  The input type.
+  
+  Options: `text` | `email` | `password` | `number` | `tel` | `url` | etc.
+</ParamField>
+
+<ParamField path="isRequired" type="boolean" default="false">
+  Whether the field is required.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the field is disabled.
+</ParamField>
+
+<ParamField path="isInvalid" type="boolean" default="false">
+  Whether the field has a validation error.
+</ParamField>
+
+<ParamField path="onChange" type="function">
+  Handler called when the value changes.
+</ParamField>
+
+<ParamField path="value" type="string">
+  The controlled value of the text field.
+</ParamField>
+
+<ParamField path="defaultValue" type="string">
+  The default value (uncontrolled).
+</ParamField>
+
+## Accessibility
+
+- Built on React Aria's `TextField` component for accessibility
+- Automatic association between label, input, description, and error messages
+- Keyboard navigation support
+- Screen reader announcements for validation states
+- Required fields are announced to screen readers
+
+## Examples
+
+### Controlled TextField
+
+```jsx
+import { TextField, Label, Input, Description } from '@heroui/react';
+import { useState } from 'react';
+
+function ControlledExample() {
+  const [value, setValue] = useState('');
+
+  return (
+    <TextField name="username" onChange={setValue}>
+      <Label>Username</Label>
+      <Input placeholder="john_doe" value={value} />
+      <Description>Character count: {value.length}</Description>
+    </TextField>
+  );
+}
+```
+
+### With Validation
+
+```jsx
+import { TextField, Label, Input, FieldError, Description } from '@heroui/react';
+import { useState } from 'react';
+
+function ValidatedField() {
+  const [username, setUsername] = useState('');
+  const isInvalid = username.length > 0 && username.length < 3;
+
+  return (
+    <TextField 
+      isRequired 
+      isInvalid={isInvalid} 
+      name="username" 
+      onChange={setUsername}
+    >
+      <Label>Username</Label>
+      <Input placeholder="john_doe" value={username} />
+      {isInvalid ? (
+        <FieldError>Username must be at least 3 characters</FieldError>
+      ) : (
+        <Description>Choose a unique username</Description>
+      )}
+    </TextField>
+  );
+}
+```

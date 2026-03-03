@@ -1,0 +1,479 @@
+---
+title: Alert Dialog
+description: A modal dialog that interrupts the user with important content and expects a response. Perfect for confirmations, warnings, and critical decisions.
+---
+
+## Installation
+
+```bash
+npm install @heroui/react
+```
+
+## Import
+
+```tsx
+import { AlertDialog } from "@heroui/react";
+```
+
+## Usage
+
+The AlertDialog component follows a compound component pattern, giving you full control over its structure and styling. Alert dialogs require explicit user action by default.
+
+### Basic Alert Dialog
+
+```tsx
+<AlertDialog>
+  <Button variant="danger">Delete Project</Button>
+  <AlertDialog.Backdrop>
+    <AlertDialog.Container>
+      <AlertDialog.Dialog className="sm:max-w-[400px]">
+        <AlertDialog.CloseTrigger />
+        <AlertDialog.Header>
+          <AlertDialog.Icon status="danger" />
+          <AlertDialog.Heading>Delete project permanently?</AlertDialog.Heading>
+        </AlertDialog.Header>
+        <AlertDialog.Body>
+          <p>
+            This will permanently delete <strong>My Awesome Project</strong> and all of its
+            data. This action cannot be undone.
+          </p>
+        </AlertDialog.Body>
+        <AlertDialog.Footer>
+          <Button slot="close" variant="tertiary">
+            Cancel
+          </Button>
+          <Button slot="close" variant="danger">
+            Delete Project
+          </Button>
+        </AlertDialog.Footer>
+      </AlertDialog.Dialog>
+    </AlertDialog.Container>
+  </AlertDialog.Backdrop>
+</AlertDialog>
+```
+
+### Status Variants
+
+Alert dialogs support different status types with semantic colors and default icons.
+
+```tsx
+// Accent status
+<AlertDialog>
+  <Button className="bg-accent-soft text-accent-soft-foreground">Sign Out</Button>
+  <AlertDialog.Backdrop>
+    <AlertDialog.Container>
+      <AlertDialog.Dialog className="sm:max-w-[400px]">
+        <AlertDialog.Header>
+          <AlertDialog.Icon status="accent" />
+          <AlertDialog.Heading>Sign out of your account?</AlertDialog.Heading>
+        </AlertDialog.Header>
+        <AlertDialog.Body>
+          <p>You'll need to sign in again to access your account.</p>
+        </AlertDialog.Body>
+        <AlertDialog.Footer>
+          <Button slot="close" variant="tertiary">Stay Signed In</Button>
+          <Button slot="close">Sign Out</Button>
+        </AlertDialog.Footer>
+      </AlertDialog.Dialog>
+    </AlertDialog.Container>
+  </AlertDialog.Backdrop>
+</AlertDialog>
+
+// Success status
+<AlertDialog>
+  <Button className="bg-success-soft text-success-soft-foreground">Complete Task</Button>
+  <AlertDialog.Backdrop>
+    <AlertDialog.Container>
+      <AlertDialog.Dialog className="sm:max-w-[400px]">
+        <AlertDialog.Header>
+          <AlertDialog.Icon status="success" />
+          <AlertDialog.Heading>Complete this task?</AlertDialog.Heading>
+        </AlertDialog.Header>
+        <AlertDialog.Body>
+          <p>This will mark the task as complete and notify all team members.</p>
+        </AlertDialog.Body>
+        <AlertDialog.Footer>
+          <Button slot="close" variant="tertiary">Not Yet</Button>
+          <Button slot="close">Mark Complete</Button>
+        </AlertDialog.Footer>
+      </AlertDialog.Dialog>
+    </AlertDialog.Container>
+  </AlertDialog.Backdrop>
+</AlertDialog>
+
+// Warning status
+<AlertDialog>
+  <Button className="bg-warning-soft text-warning-soft-foreground">Discard Changes</Button>
+  <AlertDialog.Backdrop>
+    <AlertDialog.Container>
+      <AlertDialog.Dialog className="sm:max-w-[400px]">
+        <AlertDialog.Header>
+          <AlertDialog.Icon status="warning" />
+          <AlertDialog.Heading>Discard unsaved changes?</AlertDialog.Heading>
+        </AlertDialog.Header>
+        <AlertDialog.Body>
+          <p>You have unsaved changes that will be permanently lost.</p>
+        </AlertDialog.Body>
+        <AlertDialog.Footer>
+          <Button slot="close" variant="tertiary">Keep Editing</Button>
+          <Button slot="close">Discard</Button>
+        </AlertDialog.Footer>
+      </AlertDialog.Dialog>
+    </AlertDialog.Container>
+  </AlertDialog.Backdrop>
+</AlertDialog>
+
+// Danger status
+<AlertDialog>
+  <Button className="bg-danger-soft text-danger-soft-foreground">Delete Account</Button>
+  <AlertDialog.Backdrop>
+    <AlertDialog.Container>
+      <AlertDialog.Dialog className="sm:max-w-[400px]">
+        <AlertDialog.Header>
+          <AlertDialog.Icon status="danger" />
+          <AlertDialog.Heading>Delete your account?</AlertDialog.Heading>
+        </AlertDialog.Header>
+        <AlertDialog.Body>
+          <p>This will permanently delete your account and remove all your data.</p>
+        </AlertDialog.Body>
+        <AlertDialog.Footer>
+          <Button slot="close" variant="tertiary">Cancel</Button>
+          <Button slot="close" variant="danger">Delete Account</Button>
+        </AlertDialog.Footer>
+      </AlertDialog.Dialog>
+    </AlertDialog.Container>
+  </AlertDialog.Backdrop>
+</AlertDialog>
+```
+
+### Placements
+
+Control where the dialog appears on screen.
+
+```tsx
+<AlertDialog>
+  <Button variant="secondary">Center</Button>
+  <AlertDialog.Backdrop>
+    <AlertDialog.Container placement="center">
+      <AlertDialog.Dialog className="sm:max-w-[400px]">
+        {/* ... */}
+      </AlertDialog.Dialog>
+    </AlertDialog.Container>
+  </AlertDialog.Backdrop>
+</AlertDialog>
+```
+
+### Sizes
+
+The alert dialog supports multiple size variants.
+
+```tsx
+<AlertDialog>
+  <Button variant="secondary">Large Dialog</Button>
+  <AlertDialog.Backdrop>
+    <AlertDialog.Container size="lg">
+      <AlertDialog.Dialog>
+        {/* ... */}
+      </AlertDialog.Dialog>
+    </AlertDialog.Container>
+  </AlertDialog.Backdrop>
+</AlertDialog>
+```
+
+### Custom Icon
+
+Override the default status icon with your own.
+
+```tsx
+<AlertDialog>
+  <Button variant="secondary">Reset Password</Button>
+  <AlertDialog.Backdrop>
+    <AlertDialog.Container>
+      <AlertDialog.Dialog className="sm:max-w-[400px]">
+        <AlertDialog.Header>
+          <AlertDialog.Icon status="warning">
+            <Icon className="size-5" icon="gravity-ui:lock-open" />
+          </AlertDialog.Icon>
+          <AlertDialog.Heading>Reset your password?</AlertDialog.Heading>
+        </AlertDialog.Header>
+        <AlertDialog.Body>
+          <p>
+            We'll send a password reset link to your email address.
+          </p>
+        </AlertDialog.Body>
+        <AlertDialog.Footer>
+          <Button slot="close" variant="tertiary">Cancel</Button>
+          <Button slot="close">Send Reset Link</Button>
+        </AlertDialog.Footer>
+      </AlertDialog.Dialog>
+    </AlertDialog.Container>
+  </AlertDialog.Backdrop>
+</AlertDialog>
+```
+
+### Backdrop Variants
+
+Customize the backdrop appearance.
+
+```tsx
+<AlertDialog>
+  <Button variant="secondary">Blur Backdrop</Button>
+  <AlertDialog.Backdrop variant="blur">
+    <AlertDialog.Container>
+      <AlertDialog.Dialog className="sm:max-w-[400px]">
+        {/* ... */}
+      </AlertDialog.Dialog>
+    </AlertDialog.Container>
+  </AlertDialog.Backdrop>
+</AlertDialog>
+```
+
+### Controlled Dialog
+
+Control the dialog state externally.
+
+```tsx
+const [isOpen, setIsOpen] = useState(false);
+
+<>
+  <Button onPress={() => setIsOpen(true)}>Open Dialog</Button>
+  <AlertDialog.Backdrop isOpen={isOpen} onOpenChange={setIsOpen}>
+    <AlertDialog.Container>
+      <AlertDialog.Dialog className="sm:max-w-[400px]">
+        <AlertDialog.Header>
+          <AlertDialog.Icon status="accent" />
+          <AlertDialog.Heading>Controlled Dialog</AlertDialog.Heading>
+        </AlertDialog.Header>
+        <AlertDialog.Body>
+          <p>This dialog is controlled by external state.</p>
+        </AlertDialog.Body>
+        <AlertDialog.Footer>
+          <Button slot="close" variant="tertiary">Cancel</Button>
+          <Button slot="close">Confirm</Button>
+        </AlertDialog.Footer>
+      </AlertDialog.Dialog>
+    </AlertDialog.Container>
+  </AlertDialog.Backdrop>
+</>
+```
+
+### Custom Trigger
+
+```tsx
+<AlertDialog>
+  <AlertDialog.Trigger className="group flex items-center gap-3 rounded-2xl bg-surface p-4 shadow-xs">
+    <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-danger-soft text-danger-soft-foreground">
+      <Icon className="size-6" icon="gravity-ui:trash-bin" />
+    </div>
+    <div className="flex flex-1 flex-col gap-0.5">
+      <p className="text-sm font-semibold">Delete Item</p>
+      <p className="text-xs text-muted">Permanently remove this item</p>
+    </div>
+  </AlertDialog.Trigger>
+  <AlertDialog.Backdrop>
+    {/* ... */}
+  </AlertDialog.Backdrop>
+</AlertDialog>
+```
+
+## API Reference
+
+### AlertDialog (Root)
+
+The root component that provides context for all child components.
+
+<ParamField path="children" type="ReactNode" required>
+  The alert dialog content including trigger and backdrop.
+</ParamField>
+
+### AlertDialog.Trigger
+
+A custom trigger element for opening the alert dialog.
+
+<ParamField path="children" type="ReactNode" required>
+  The trigger content.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### AlertDialog.Backdrop
+
+The overlay backdrop behind the alert dialog.
+
+<ParamField path="variant" type="'opaque' | 'blur' | 'transparent'">
+  The visual style of the backdrop.
+</ParamField>
+
+<ParamField path="isDismissable" type="boolean" default="false">
+  Whether to close the dialog when the user clicks outside it. Alert dialogs typically require explicit action, so this defaults to `false`.
+</ParamField>
+
+<ParamField path="isKeyboardDismissDisabled" type="boolean" default="true">
+  Whether pressing the ESC key to close the dialog should be disabled. Alert dialogs typically require explicit action, so this defaults to `true`.
+</ParamField>
+
+<ParamField path="isOpen" type="boolean">
+  Whether the dialog is open (controlled).
+</ParamField>
+
+<ParamField path="onOpenChange" type="(isOpen: boolean) => void">
+  Callback fired when the open state changes (controlled).
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### AlertDialog.Container
+
+The dialog container that holds the dialog element.
+
+<ParamField path="placement" type="'auto' | 'top' | 'center' | 'bottom'" default="'auto'">
+  The placement of the dialog on the screen. `auto` positions at bottom on mobile and center on desktop.
+</ParamField>
+
+<ParamField path="size" type="'xs' | 'sm' | 'md' | 'lg' | 'cover'">
+  The size of the dialog. `cover` spans full screen with margins.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### AlertDialog.Dialog
+
+The accessible alert dialog element with `role="alertdialog"`.
+
+<ParamField path="children" type="ReactNode | ((props: DialogRenderProps) => ReactNode)" required>
+  The dialog content. Can be a render function to access render props like `close()`.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### AlertDialog.Header
+
+The header section of the alert dialog.
+
+<ParamField path="children" type="ReactNode" required>
+  The header content.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### AlertDialog.Heading
+
+The heading/title of the alert dialog.
+
+<ParamField path="children" type="ReactNode" required>
+  The heading text.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### AlertDialog.Icon
+
+A semantic icon displayed in the header with status-based styling.
+
+<ParamField path="status" type="'default' | 'accent' | 'success' | 'warning' | 'danger'" default="'danger'">
+  The semantic status of the icon, which affects background color and the default icon shown.
+  - `default`: Info icon with default background
+  - `accent`: Info icon with accent background
+  - `success`: Check icon with success background
+  - `warning`: Warning icon with warning background
+  - `danger`: Danger icon with danger background
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Optional custom icon element. If not provided, shows a default icon based on the status.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### AlertDialog.Body
+
+The main content area of the alert dialog.
+
+<ParamField path="children" type="ReactNode" required>
+  The body content.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### AlertDialog.Footer
+
+The footer section typically containing action buttons.
+
+<ParamField path="children" type="ReactNode" required>
+  The footer content (usually buttons).
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+### AlertDialog.CloseTrigger
+
+An optional close button positioned in the top-right corner.
+
+<ParamField path="className" type="string">
+  Additional CSS classes for styling.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Optional custom close icon.
+</ParamField>
+
+## Close Methods
+
+### Using slot="close"
+
+The simplest way to close a dialog - add `slot="close"` to any Button:
+
+```tsx
+<Button slot="close">Cancel</Button>
+<Button slot="close" variant="danger">Delete</Button>
+```
+
+### Using Dialog render props
+
+Access the `close` method from Dialog's render props:
+
+```tsx
+<AlertDialog.Dialog>
+  {(renderProps) => (
+    <>
+      <AlertDialog.Body>Content here</AlertDialog.Body>
+      <AlertDialog.Footer>
+        <Button variant="tertiary" onPress={() => renderProps.close()}>Cancel</Button>
+        <Button onPress={() => renderProps.close()}>Confirm</Button>
+      </AlertDialog.Footer>
+    </>
+  )}
+</AlertDialog.Dialog>
+```
+
+## Accessibility
+
+- Built on React Aria Components for ARIA compliance
+- Uses `role="alertdialog"` for proper semantics
+- Automatically traps focus within the dialog
+- Requires explicit action by default (not dismissable)
+- ESC key disabled by default to ensure intentional action
+- Proper ARIA roles and labels
+- Screen reader announcements
+
+## Examples
+
+See the [AlertDialog Storybook](https://storybook.heroui.com/?path=/docs/components-overlays-alertdialog) for more examples.

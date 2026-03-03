@@ -1,0 +1,263 @@
+---
+title: "Menu"
+description: "Display a list of actions or options in a dropdown menu"
+icon: "bars"
+---
+
+## Overview
+
+The Menu component displays a list of actions or options. It's typically used within a Popover or Dropdown for context menus, navigation menus, or action lists. Built on React Aria Components for full accessibility.
+
+## Import
+
+```tsx
+import { Menu } from "@heroui/react";
+```
+
+## Usage
+
+<Note>
+The Menu component is typically used inside a Dropdown or Popover. See the [Dropdown](/components/dropdown) component for complete examples.
+</Note>
+
+### Basic Menu
+
+```tsx
+import { Popover, Button } from "@heroui/react";
+
+<Popover>
+  <Button>Open Menu</Button>
+  <Popover.Content>
+    <Menu>
+      <Menu.Item id="new">New File</Menu.Item>
+      <Menu.Item id="open">Open File</Menu.Item>
+      <Menu.Item id="save">Save</Menu.Item>
+      <Menu.Item id="save-as">Save As...</Menu.Item>
+    </Menu>
+  </Popover.Content>
+</Popover>
+```
+
+### With Sections
+
+```tsx
+<Menu>
+  <Menu.Section>
+    <Menu.Item id="new">New File</Menu.Item>
+    <Menu.Item id="open">Open File</Menu.Item>
+  </Menu.Section>
+  <Menu.Section>
+    <Menu.Item id="save">Save</Menu.Item>
+    <Menu.Item id="save-as">Save As...</Menu.Item>
+  </Menu.Section>
+</Menu>
+```
+
+### With Selection
+
+```tsx
+import { useState } from "react";
+
+function MenuExample() {
+  const [selected, setSelected] = useState(new Set(["view"]));
+
+  return (
+    <Menu
+      selectionMode="single"
+      selectedKeys={selected}
+      onSelectionChange={setSelected}
+    >
+      <Menu.Item id="edit">Edit Mode</Menu.Item>
+      <Menu.Item id="view">View Mode</Menu.Item>
+      <Menu.Item id="preview">Preview Mode</Menu.Item>
+    </Menu>
+  );
+}
+```
+
+### Multiple Selection
+
+```tsx
+import { useState } from "react";
+
+function MenuExample() {
+  const [selected, setSelected] = useState(new Set(["bold", "italic"]));
+
+  return (
+    <Menu
+      selectionMode="multiple"
+      selectedKeys={selected}
+      onSelectionChange={setSelected}
+    >
+      <Menu.Item id="bold">
+        Bold
+        <Menu.ItemIndicator />
+      </Menu.Item>
+      <Menu.Item id="italic">
+        Italic
+        <Menu.ItemIndicator />
+      </Menu.Item>
+      <Menu.Item id="underline">
+        Underline
+        <Menu.ItemIndicator />
+      </Menu.Item>
+    </Menu>
+  );
+}
+```
+
+### Disabled Items
+
+```tsx
+<Menu>
+  <Menu.Item id="new">New File</Menu.Item>
+  <Menu.Item id="open">Open File</Menu.Item>
+  <Menu.Item id="save" isDisabled>Save</Menu.Item>
+  <Menu.Item id="close">Close</Menu.Item>
+</Menu>
+```
+
+### With Actions
+
+```tsx
+<Menu onAction={(key) => console.log(`Action: ${key}`)}>
+  <Menu.Item id="copy">Copy</Menu.Item>
+  <Menu.Item id="cut">Cut</Menu.Item>
+  <Menu.Item id="paste">Paste</Menu.Item>
+</Menu>
+```
+
+## API Reference
+
+### Menu (Root)
+
+The root menu container.
+
+<ParamField path="selectionMode" type="'none' | 'single' | 'multiple'" default="'none'">
+  The type of selection allowed in the menu.
+</ParamField>
+
+<ParamField path="selectedKeys" type="Set<Key>">
+  The currently selected keys (controlled).
+</ParamField>
+
+<ParamField path="defaultSelectedKeys" type="Set<Key>">
+  The initial selected keys (uncontrolled).
+</ParamField>
+
+<ParamField path="onSelectionChange" type="(keys: Set<Key>) => void">
+  Handler called when the selection changes.
+</ParamField>
+
+<ParamField path="onAction" type="(key: Key) => void">
+  Handler called when a menu item is activated.
+</ParamField>
+
+<ParamField path="disabledKeys" type="Set<Key>">
+  The keys of disabled items.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The menu items and sections.
+</ParamField>
+
+### Menu.Item
+
+Individual menu item.
+
+<ParamField path="id" type="Key" required>
+  Unique identifier for the menu item.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the menu item is disabled.
+</ParamField>
+
+<ParamField path="textValue" type="string">
+  Text value for the item, used for typeahead.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The content of the menu item.
+</ParamField>
+
+### Menu.ItemIndicator
+
+Selection indicator for menu items (checkmark icon).
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Custom indicator icon. Defaults to a checkmark.
+</ParamField>
+
+### Menu.Section
+
+Groups menu items together.
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The menu items in this section.
+</ParamField>
+
+## Accessibility
+
+- Full keyboard navigation (Arrow keys, Home, End, typeahead)
+- Proper ARIA attributes (`role="menu"`, `aria-checked`, etc.)
+- Focus management with roving tabindex
+- Disabled items are not focusable
+- Screen readers announce item state and position
+- Selection state properly announced
+
+## Keyboard Interactions
+
+<ResponseField name="Arrow Down" type="key">
+  Move focus to next item
+</ResponseField>
+
+<ResponseField name="Arrow Up" type="key">
+  Move focus to previous item
+</ResponseField>
+
+<ResponseField name="Home" type="key">
+  Move focus to first item
+</ResponseField>
+
+<ResponseField name="End" type="key">
+  Move focus to last item
+</ResponseField>
+
+<ResponseField name="Enter/Space" type="key">
+  Activate focused item
+</ResponseField>
+
+<ResponseField name="Escape" type="key">
+  Close the menu
+</ResponseField>
+
+<ResponseField name="Type character" type="key">
+  Jump to item starting with that character
+</ResponseField>
+
+## Best Practices
+
+- Keep menu items concise and action-oriented
+- Group related items using sections
+- Show selection state clearly with indicators
+- Disable unavailable actions rather than hiding them
+- Use consistent ordering (e.g., destructive actions last)
+- Consider keyboard shortcuts for frequently used actions
+- Limit menu depth to 2-3 levels maximum

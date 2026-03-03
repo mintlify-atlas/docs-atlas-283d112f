@@ -1,0 +1,301 @@
+---
+title: "Form"
+description: "A wrapper component for creating accessible forms with validation support."
+icon: "square-check"
+---
+
+Form provides form submission handling and validation context for form fields.
+
+## Import
+
+```tsx
+import { Form } from "@heroui/react";
+```
+
+## Usage
+
+### Basic Form
+
+```tsx
+const onSubmit = (e) => {
+  e.preventDefault();
+  const formData = new FormData(e.currentTarget);
+  // Handle form data
+};
+
+<Form onSubmit={onSubmit}>
+  <TextField isRequired name="email" type="email">
+    <Label>Email</Label>
+    <Input placeholder="Enter your email" />
+    <FieldError />
+  </TextField>
+  <Button type="submit">Submit</Button>
+</Form>
+```
+
+### With ComboBox
+
+```tsx
+const onSubmit = (e) => {
+  e.preventDefault();
+  const formData = new FormData(e.currentTarget);
+  // Handle submission
+};
+
+<Form onSubmit={onSubmit}>
+  <ComboBox isRequired name="animal">
+    <Label>Favorite Animal</Label>
+    <ComboBox.InputGroup>
+      <Input placeholder="Search animals..." />
+      <ComboBox.Trigger />
+    </ComboBox.InputGroup>
+    <ComboBox.Popover>
+      <ListBox>
+        <ListBox.Item id="cat">Cat</ListBox.Item>
+        <ListBox.Item id="dog">Dog</ListBox.Item>
+      </ListBox>
+    </ComboBox.Popover>
+    <FieldError />
+  </ComboBox>
+  <Button type="submit">Submit</Button>
+</Form>
+```
+
+### With Autocomplete
+
+```tsx
+const onSubmit = (e) => {
+  e.preventDefault();
+  // Handle submission
+};
+
+<Form onSubmit={onSubmit}>
+  <Autocomplete isRequired name="state" selectionMode="single">
+    <Label>State</Label>
+    <Autocomplete.Trigger>
+      <Autocomplete.Value />
+      <Autocomplete.Indicator />
+    </Autocomplete.Trigger>
+    <Autocomplete.Popover>
+      {/* Autocomplete options */}
+    </Autocomplete.Popover>
+    <FieldError />
+  </Autocomplete>
+  <Button type="submit">Submit</Button>
+</Form>
+```
+
+### With SearchField
+
+```tsx
+const [value, setValue] = useState("");
+const [isSubmitting, setIsSubmitting] = useState(false);
+const isInvalid = value.length > 0 && value.length < 3;
+
+const handleSubmit = (e) => {
+  e.preventDefault();
+  if (value.length < 3) return;
+  
+  setIsSubmitting(true);
+  // Simulate API call
+  setTimeout(() => {
+    console.log("Search submitted:", { query: value });
+    setValue("");
+    setIsSubmitting(false);
+  }, 1500);
+};
+
+<Form onSubmit={handleSubmit}>
+  <SearchField
+    isRequired
+    isInvalid={isInvalid}
+    name="search"
+    value={value}
+    onChange={setValue}
+  >
+    <Label>Search products</Label>
+    <SearchField.Group>
+      <SearchField.SearchIcon />
+      <SearchField.Input placeholder="Search products..." />
+      <SearchField.ClearButton />
+    </SearchField.Group>
+    {isInvalid ? (
+      <FieldError>Search query must be at least 3 characters</FieldError>
+    ) : (
+      <Description>Enter at least 3 characters to search</Description>
+    )}
+  </SearchField>
+  <Button
+    isDisabled={value.length < 3}
+    isPending={isSubmitting}
+    type="submit"
+  >
+    {isSubmitting ? "Searching..." : "Search"}
+  </Button>
+</Form>
+```
+
+### With NumberField
+
+```tsx
+const [value, setValue] = useState<number | undefined>(undefined);
+const isInvalid = value !== undefined && (value < 1 || value > 5);
+
+const handleSubmit = (e) => {
+  e.preventDefault();
+  if (value === undefined || value < 1 || value > 5) return;
+  console.log("Order submitted:", { quantity: value });
+};
+
+<Form onSubmit={handleSubmit}>
+  <NumberField
+    isRequired
+    isInvalid={isInvalid}
+    maxValue={5}
+    minValue={1}
+    name="quantity"
+    value={value}
+    onChange={setValue}
+  >
+    <Label>Order quantity</Label>
+    <NumberField.Group>
+      <NumberField.DecrementButton />
+      <NumberField.Input />
+      <NumberField.IncrementButton />
+    </NumberField.Group>
+    {isInvalid ? (
+      <FieldError>Only 5 items available</FieldError>
+    ) : (
+      <Description>Maximum 5 items per order</Description>
+    )}
+  </NumberField>
+  <Button
+    isDisabled={value === undefined || value < 1 || value > 5}
+    type="submit"
+  >
+    Place Order
+  </Button>
+</Form>
+```
+
+### With InputOTP
+
+```tsx
+const [value, setValue] = useState("");
+const [error, setError] = useState("");
+
+const handleSubmit = (e) => {
+  e.preventDefault();
+  setError("");
+  
+  if (value.length !== 6) {
+    setError("Please enter all 6 digits");
+    return;
+  }
+  
+  if (value === "123456") {
+    console.log("Code verified!");
+    setValue("");
+  } else {
+    setError("Invalid code. Please try again.");
+  }
+};
+
+<Form onSubmit={handleSubmit}>
+  <Label>Two-factor authentication</Label>
+  <Description>Enter the 6-digit code from your authenticator app</Description>
+  <InputOTP
+    isInvalid={!!error}
+    maxLength={6}
+    value={value}
+    onChange={(val) => {
+      setValue(val);
+      setError("");
+    }}
+  >
+    <InputOTP.Group>
+      <InputOTP.Slot index={0} />
+      <InputOTP.Slot index={1} />
+      <InputOTP.Slot index={2} />
+    </InputOTP.Group>
+    <InputOTP.Separator />
+    <InputOTP.Group>
+      <InputOTP.Slot index={3} />
+      <InputOTP.Slot index={4} />
+      <InputOTP.Slot index={5} />
+    </InputOTP.Group>
+  </InputOTP>
+  {error && <span className="field-error">{error}</span>}
+  <Button isDisabled={value.length !== 6} type="submit">
+    Verify
+  </Button>
+</Form>
+```
+
+### With Fieldset
+
+```tsx
+const onSubmit = (e) => {
+  e.preventDefault();
+  const formData = new FormData(e.currentTarget);
+  const data = Object.fromEntries(formData.entries());
+  console.log(data);
+};
+
+<Form onSubmit={onSubmit}>
+  <Fieldset>
+    <Fieldset.Legend>Profile Settings</Fieldset.Legend>
+    <Description>Update your profile information.</Description>
+    <Fieldset.Group>
+      <TextField isRequired name="name">
+        <Label>Name</Label>
+        <Input placeholder="John Doe" />
+        <FieldError />
+      </TextField>
+      <TextField isRequired name="email" type="email">
+        <Label>Email</Label>
+        <Input placeholder="john@example.com" />
+        <FieldError />
+      </TextField>
+    </Fieldset.Group>
+    <Fieldset.Actions>
+      <Button type="submit">Save changes</Button>
+      <Button type="reset" variant="tertiary">Cancel</Button>
+    </Fieldset.Actions>
+  </Fieldset>
+</Form>
+```
+
+## API Reference
+
+### Form Props
+
+<ParamField path="onSubmit" type="(e: FormEvent) => void">
+  Handler called when the form is submitted.
+</ParamField>
+
+<ParamField path="onReset" type="(e: FormEvent) => void">
+  Handler called when the form is reset.
+</ParamField>
+
+<ParamField path="validationErrors" type="Record<string, string | string[]>">
+  Server-side validation errors to display.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Form content (fields, buttons, etc.).
+</ParamField>
+
+Inherits all standard HTML form attributes.
+
+## Accessibility
+
+- Uses native `<form>` element
+- Supports keyboard submission (Enter key)
+- Provides validation context for child fields
+- Announces validation errors to screen readers
+- Supports all standard ARIA attributes

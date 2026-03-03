@@ -1,0 +1,499 @@
+---
+title: Calendar
+description: A component for selecting dates from a calendar interface with support for date ranges, internationalization, and custom date validation.
+---
+
+## Import
+
+```tsx
+import { Calendar } from "@heroui/react";
+```
+
+## Usage
+
+```tsx
+<Calendar aria-label="Event date">
+  <Calendar.Header>
+    <Calendar.Heading />
+    <Calendar.NavButton slot="previous" />
+    <Calendar.NavButton slot="next" />
+  </Calendar.Header>
+  <Calendar.Grid>
+    <Calendar.GridHeader>
+      {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+    </Calendar.GridHeader>
+    <Calendar.GridBody>
+      {(date) => <Calendar.Cell date={date} />}
+    </Calendar.GridBody>
+  </Calendar.Grid>
+</Calendar>
+```
+
+## Examples
+
+### Default Value
+
+```tsx
+import { parseDate } from "@internationalized/date";
+
+<Calendar aria-label="Event date" defaultValue={parseDate("2025-02-14")}>
+  <Calendar.Header>
+    <Calendar.Heading />
+    <Calendar.NavButton slot="previous" />
+    <Calendar.NavButton slot="next" />
+  </Calendar.Header>
+  <Calendar.Grid>
+    <Calendar.GridHeader>
+      {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+    </Calendar.GridHeader>
+    <Calendar.GridBody>
+      {(date) => <Calendar.Cell date={date} />}
+    </Calendar.GridBody>
+  </Calendar.Grid>
+</Calendar>
+```
+
+### Controlled
+
+```tsx
+import { useState } from "react";
+import { DateValue } from "react-aria-components";
+import { today, getLocalTimeZone } from "@internationalized/date";
+
+const [value, setValue] = useState<DateValue | null>(null);
+const [focusedDate, setFocusedDate] = useState<DateValue>(today(getLocalTimeZone()));
+
+<Calendar
+  aria-label="Event date"
+  value={value}
+  onChange={setValue}
+  focusedValue={focusedDate}
+  onFocusChange={setFocusedDate}
+>
+  <Calendar.Header>
+    <Calendar.Heading />
+    <Calendar.NavButton slot="previous" />
+    <Calendar.NavButton slot="next" />
+  </Calendar.Header>
+  <Calendar.Grid>
+    <Calendar.GridHeader>
+      {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+    </Calendar.GridHeader>
+    <Calendar.GridBody>
+      {(date) => <Calendar.Cell date={date} />}
+    </Calendar.GridBody>
+  </Calendar.Grid>
+</Calendar>
+```
+
+### Min and Max Dates
+
+```tsx
+import { today, getLocalTimeZone } from "@internationalized/date";
+
+const now = today(getLocalTimeZone());
+const minDate = now;
+const maxDate = now.add({ months: 3 });
+
+<Calendar aria-label="Appointment date" minValue={minDate} maxValue={maxDate}>
+  <Calendar.Header>
+    <Calendar.Heading />
+    <Calendar.NavButton slot="previous" />
+    <Calendar.NavButton slot="next" />
+  </Calendar.Header>
+  <Calendar.Grid>
+    <Calendar.GridHeader>
+      {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+    </Calendar.GridHeader>
+    <Calendar.GridBody>
+      {(date) => <Calendar.Cell date={date} />}
+    </Calendar.GridBody>
+  </Calendar.Grid>
+</Calendar>
+```
+
+### Unavailable Dates
+
+```tsx
+import { isWeekend } from "@internationalized/date";
+import { useLocale } from "react-aria-components";
+
+const { locale } = useLocale();
+const isDateUnavailable = (date) => isWeekend(date, locale);
+
+<Calendar aria-label="Appointment date" isDateUnavailable={isDateUnavailable}>
+  <Calendar.Header>
+    <Calendar.Heading />
+    <Calendar.NavButton slot="previous" />
+    <Calendar.NavButton slot="next" />
+  </Calendar.Header>
+  <Calendar.Grid>
+    <Calendar.GridHeader>
+      {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+    </Calendar.GridHeader>
+    <Calendar.GridBody>
+      {(date) => <Calendar.Cell date={date} />}
+    </Calendar.GridBody>
+  </Calendar.Grid>
+</Calendar>
+```
+
+### With Indicators
+
+```tsx
+import { isToday, getLocalTimeZone } from "@internationalized/date";
+
+<Calendar aria-label="Event date">
+  <Calendar.Header>
+    <Calendar.Heading />
+    <Calendar.NavButton slot="previous" />
+    <Calendar.NavButton slot="next" />
+  </Calendar.Header>
+  <Calendar.Grid>
+    <Calendar.GridHeader>
+      {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+    </Calendar.GridHeader>
+    <Calendar.GridBody>
+      {(date) => (
+        <Calendar.Cell date={date}>
+          {({ formattedDate }) => (
+            <>
+              {formattedDate}
+              {isToday(date, getLocalTimeZone()) && <Calendar.CellIndicator />}
+            </>
+          )}
+        </Calendar.Cell>
+      )}
+    </Calendar.GridBody>
+  </Calendar.Grid>
+</Calendar>
+```
+
+### With Year Picker
+
+```tsx
+<Calendar aria-label="Event date">
+  <Calendar.Header>
+    <Calendar.YearPickerTrigger>
+      <Calendar.YearPickerTriggerHeading />
+      <Calendar.YearPickerTriggerIndicator />
+    </Calendar.YearPickerTrigger>
+    <Calendar.NavButton slot="previous" />
+    <Calendar.NavButton slot="next" />
+  </Calendar.Header>
+  <Calendar.Grid>
+    <Calendar.GridHeader>
+      {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+    </Calendar.GridHeader>
+    <Calendar.GridBody>
+      {(date) => <Calendar.Cell date={date} />}
+    </Calendar.GridBody>
+  </Calendar.Grid>
+  <Calendar.YearPickerGrid>
+    <Calendar.YearPickerGridBody>
+      {({ year }) => <Calendar.YearPickerCell year={year} />}
+    </Calendar.YearPickerGridBody>
+  </Calendar.YearPickerGrid>
+</Calendar>
+```
+
+### Multiple Months
+
+```tsx
+<Calendar aria-label="Trip dates" visibleDuration={{ months: 2 }}>
+  <Calendar.Heading className="sr-only" />
+  <div className="flex gap-8">
+    <div className="w-64">
+      <Calendar.Header>
+        <Calendar.NavButton slot="previous" />
+        <span className="text-sm font-medium">Month 1</span>
+        <div className="size-6" />
+      </Calendar.Header>
+      <Calendar.Grid>
+        <Calendar.GridHeader>
+          {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+        </Calendar.GridHeader>
+        <Calendar.GridBody>
+          {(date) => <Calendar.Cell date={date} />}
+        </Calendar.GridBody>
+      </Calendar.Grid>
+    </div>
+    <div className="w-64">
+      <Calendar.Header>
+        <div className="size-6" />
+        <span className="text-sm font-medium">Month 2</span>
+        <Calendar.NavButton slot="next" />
+      </Calendar.Header>
+      <Calendar.Grid offset={{ months: 1 }}>
+        <Calendar.GridHeader>
+          {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+        </Calendar.GridHeader>
+        <Calendar.GridBody>
+          {(date) => <Calendar.Cell date={date} />}
+        </Calendar.GridBody>
+      </Calendar.Grid>
+    </div>
+  </div>
+</Calendar>
+```
+
+### Disabled
+
+```tsx
+<Calendar isDisabled aria-label="Event date" defaultValue={today(getLocalTimeZone())}>
+  <Calendar.Header>
+    <Calendar.Heading />
+    <Calendar.NavButton slot="previous" />
+    <Calendar.NavButton slot="next" />
+  </Calendar.Header>
+  <Calendar.Grid>
+    <Calendar.GridHeader>
+      {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+    </Calendar.GridHeader>
+    <Calendar.GridBody>
+      {(date) => <Calendar.Cell date={date} />}
+    </Calendar.GridBody>
+  </Calendar.Grid>
+</Calendar>
+```
+
+### Read Only
+
+```tsx
+<Calendar isReadOnly aria-label="Event date" defaultValue={today(getLocalTimeZone())}>
+  <Calendar.Header>
+    <Calendar.Heading />
+    <Calendar.NavButton slot="previous" />
+    <Calendar.NavButton slot="next" />
+  </Calendar.Header>
+  <Calendar.Grid>
+    <Calendar.GridHeader>
+      {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+    </Calendar.GridHeader>
+    <Calendar.GridBody>
+      {(date) => <Calendar.Cell date={date} />}
+    </Calendar.GridBody>
+  </Calendar.Grid>
+</Calendar>
+```
+
+## API Reference
+
+### Calendar (Root)
+
+<ParamField path="value" type="DateValue | null">
+  The current value (controlled).
+</ParamField>
+
+<ParamField path="defaultValue" type="DateValue">
+  The default value (uncontrolled).
+</ParamField>
+
+<ParamField path="onChange" type="(value: DateValue | null) => void">
+  Handler called when the value changes.
+</ParamField>
+
+<ParamField path="focusedValue" type="DateValue">
+  The currently focused date (controlled).
+</ParamField>
+
+<ParamField path="onFocusChange" type="(date: DateValue) => void">
+  Handler called when the focused date changes.
+</ParamField>
+
+<ParamField path="minValue" type="DateValue">
+  The minimum allowed date that a user may select.
+</ParamField>
+
+<ParamField path="maxValue" type="DateValue">
+  The maximum allowed date that a user may select.
+</ParamField>
+
+<ParamField path="isDateUnavailable" type="(date: DateValue) => boolean">
+  Callback to determine if a date is unavailable for selection.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean">
+  Whether the calendar is disabled.
+</ParamField>
+
+<ParamField path="isReadOnly" type="boolean">
+  Whether the calendar is read-only.
+</ParamField>
+
+<ParamField path="isInvalid" type="boolean">
+  Whether the calendar should display its invalid state.
+</ParamField>
+
+<ParamField path="visibleDuration" type="{ months?: number }">
+  The number of months to display at once.
+</ParamField>
+
+<ParamField path="isYearPickerOpen" type="boolean">
+  Whether the year picker is open (controlled).
+</ParamField>
+
+<ParamField path="defaultYearPickerOpen" type="boolean">
+  Whether the year picker is open by default (uncontrolled).
+</ParamField>
+
+<ParamField path="onYearPickerOpenChange" type="(isOpen: boolean) => void">
+  Handler called when the year picker open state changes.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the calendar.
+</ParamField>
+
+### Calendar.Header
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the header.
+</ParamField>
+
+### Calendar.Heading
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the heading.
+</ParamField>
+
+### Calendar.NavButton
+
+<ParamField path="slot" type="'previous' | 'next'" required>
+  Which navigation button this is.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the button.
+</ParamField>
+
+### Calendar.Grid
+
+<ParamField path="offset" type="{ months?: number }">
+  Offset to apply when displaying multiple months.
+</ParamField>
+
+<ParamField path="weekdayStyle" type="'narrow' | 'short' | 'long'" default="'short'">
+  Style for weekday names.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the grid.
+</ParamField>
+
+### Calendar.GridHeader
+
+<ParamField path="children" type="(day: string) => React.ReactNode" required>
+  Render function for header cells.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the grid header.
+</ParamField>
+
+### Calendar.GridBody
+
+<ParamField path="children" type="(date: CalendarDate) => React.ReactNode" required>
+  Render function for date cells.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the grid body.
+</ParamField>
+
+### Calendar.HeaderCell
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the header cell.
+</ParamField>
+
+### Calendar.Cell
+
+<ParamField path="date" type="CalendarDate" required>
+  The date this cell represents.
+</ParamField>
+
+<ParamField path="children" type="React.ReactNode | (values: { formattedDate: string }) => React.ReactNode">
+  Content to display in the cell.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the cell.
+</ParamField>
+
+### Calendar.CellIndicator
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the indicator.
+</ParamField>
+
+### Calendar.YearPickerTrigger
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the year picker trigger.
+</ParamField>
+
+### Calendar.YearPickerTriggerHeading
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the year picker heading.
+</ParamField>
+
+### Calendar.YearPickerTriggerIndicator
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the year picker indicator.
+</ParamField>
+
+### Calendar.YearPickerGrid
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the year picker grid.
+</ParamField>
+
+### Calendar.YearPickerGridBody
+
+<ParamField path="children" type="(values: { year: number, isCurrentYear: boolean, isSelected: boolean }) => React.ReactNode" required>
+  Render function for year cells.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the year picker grid body.
+</ParamField>
+
+### Calendar.YearPickerCell
+
+<ParamField path="year" type="number" required>
+  The year this cell represents.
+</ParamField>
+
+<ParamField path="children" type="React.ReactNode">
+  Custom content to display in the year cell.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the year cell.
+</ParamField>
+
+## Accessibility
+
+- Uses React Aria Components for ARIA-compliant calendar interactions
+- Supports keyboard navigation (arrow keys, page up/down, home/end)
+- Announces selected dates and navigation to screen readers
+- Focus management for year picker interactions
+- Proper ARIA labels and roles for all calendar components
+
+## Data Attributes
+
+The calendar exposes data attributes for styling:
+
+- `[data-slot="calendar"]` - The root calendar element
+- `[data-slot="calendar-header"]` - The header element
+- `[data-slot="calendar-heading"]` - The heading element
+- `[data-slot="calendar-nav-button"]` - Navigation buttons
+- `[data-slot="calendar-grid"]` - The calendar grid
+- `[data-slot="calendar-cell"]` - Individual date cells
+- `[data-selected]` - Applied to selected dates
+- `[data-focused]` - Applied to focused dates
+- `[data-disabled]` - Applied to disabled dates
+- `[data-unavailable]` - Applied to unavailable dates

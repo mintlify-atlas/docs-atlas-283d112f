@@ -1,0 +1,370 @@
+---
+title: 'Disclosure Group'
+description: 'A container for managing multiple Disclosure components with shared state'
+icon: 'layer-group'
+---
+
+## Overview
+
+The DisclosureGroup component is a wrapper that manages multiple Disclosure components together. It provides shared state management and optional navigation between disclosures.
+
+## Installation
+
+```bash
+import { DisclosureGroup, Disclosure } from '@heroui/react';
+```
+
+## Usage
+
+### Basic Example
+
+```jsx
+import { DisclosureGroup, Disclosure } from '@heroui/react';
+import { Button } from '@heroui/react';
+
+function Example() {
+  const [expandedKeys, setExpandedKeys] = React.useState(new Set(['preview']));
+
+  return (
+    <DisclosureGroup 
+      expandedKeys={expandedKeys} 
+      onExpandedChange={setExpandedKeys}
+    >
+      <Disclosure id="preview">
+        <Disclosure.Heading>
+          <Button slot="trigger" variant="secondary">
+            Preview
+            <Disclosure.Indicator />
+          </Button>
+        </Disclosure.Heading>
+        <Disclosure.Content>
+          <Disclosure.Body>Preview content</Disclosure.Body>
+        </Disclosure.Content>
+      </Disclosure>
+      
+      <Disclosure id="download">
+        <Disclosure.Heading>
+          <Button slot="trigger" variant="secondary">
+            Download
+            <Disclosure.Indicator />
+          </Button>
+        </Disclosure.Heading>
+        <Disclosure.Content>
+          <Disclosure.Body>Download content</Disclosure.Body>
+        </Disclosure.Content>
+      </Disclosure>
+    </DisclosureGroup>
+  );
+}
+```
+
+### Allow Multiple Expanded
+
+```jsx
+<DisclosureGroup 
+  allowsMultipleExpanded
+  expandedKeys={expandedKeys}
+  onExpandedChange={setExpandedKeys}
+>
+  <Disclosure id="item1">
+    <Disclosure.Trigger>
+      Section 1
+      <Disclosure.Indicator />
+    </Disclosure.Trigger>
+    <Disclosure.Content>
+      <Disclosure.Body>Content 1</Disclosure.Body>
+    </Disclosure.Content>
+  </Disclosure>
+  
+  <Disclosure id="item2">
+    <Disclosure.Trigger>
+      Section 2
+      <Disclosure.Indicator />
+    </Disclosure.Trigger>
+    <Disclosure.Content>
+      <Disclosure.Body>Content 2</Disclosure.Body>
+    </Disclosure.Content>
+  </Disclosure>
+</DisclosureGroup>
+```
+
+### With Navigation Hook
+
+```jsx
+import { useDisclosureGroupNavigation } from '@heroui/react';
+
+function NavigationExample() {
+  const [expandedKeys, setExpandedKeys] = React.useState(new Set(['preview']));
+  const itemIds = ['preview', 'download'];
+
+  const { isNextDisabled, isPrevDisabled, onNext, onPrevious } = 
+    useDisclosureGroupNavigation({
+      expandedKeys,
+      itemIds,
+      onExpandedChange: setExpandedKeys,
+    });
+
+  return (
+    <div>
+      <div className="flex gap-2 mb-4">
+        <Button 
+          isDisabled={isPrevDisabled}
+          onPress={onPrevious}
+        >
+          Previous
+        </Button>
+        <Button 
+          isDisabled={isNextDisabled}
+          onPress={onNext}
+        >
+          Next
+        </Button>
+      </div>
+      
+      <DisclosureGroup 
+        expandedKeys={expandedKeys}
+        onExpandedChange={setExpandedKeys}
+      >
+        <Disclosure id="preview">
+          <Disclosure.Trigger>
+            Preview
+            <Disclosure.Indicator />
+          </Disclosure.Trigger>
+          <Disclosure.Content>
+            <Disclosure.Body>Preview content</Disclosure.Body>
+          </Disclosure.Content>
+        </Disclosure>
+        
+        <Disclosure id="download">
+          <Disclosure.Trigger>
+            Download
+            <Disclosure.Indicator />
+          </Disclosure.Trigger>
+          <Disclosure.Content>
+            <Disclosure.Body>Download content</Disclosure.Body>
+          </Disclosure.Content>
+        </Disclosure>
+      </DisclosureGroup>
+    </div>
+  );
+}
+```
+
+### Disabled State
+
+```jsx
+<DisclosureGroup isDisabled>
+  <Disclosure id="item1">
+    <Disclosure.Trigger>
+      Disabled item
+      <Disclosure.Indicator />
+    </Disclosure.Trigger>
+    <Disclosure.Content>
+      <Disclosure.Body>Content</Disclosure.Body>
+    </Disclosure.Content>
+  </Disclosure>
+</DisclosureGroup>
+```
+
+## Component Structure
+
+The DisclosureGroup is a simple wrapper component:
+
+- **DisclosureGroup** (Root) - Container that manages disclosure state
+- Contains multiple **Disclosure** components as children
+
+## API Reference
+
+### DisclosureGroup (Root)
+
+<ParamField path="expandedKeys" type="Iterable<Key>">
+  The currently expanded disclosure keys (controlled)
+</ParamField>
+
+<ParamField path="defaultExpandedKeys" type="Iterable<Key>">
+  The default expanded keys (uncontrolled)
+</ParamField>
+
+<ParamField path="onExpandedChange" type="(keys: Set<Key>) => void">
+  Handler called when expanded disclosures change
+</ParamField>
+
+<ParamField path="allowsMultipleExpanded" type="boolean" default="false">
+  Allow multiple disclosures to be expanded at once
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Disable all disclosures in the group
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes
+</ParamField>
+
+<ParamField path="children" type="ReactNode | ((values: DisclosureGroupRenderProps) => ReactNode)">
+  Disclosure components (supports render props)
+</ParamField>
+
+### useDisclosureGroupNavigation Hook
+
+A hook for managing navigation between disclosures.
+
+<ParamField path="expandedKeys" type="Set<Key>">
+  Current expanded keys
+</ParamField>
+
+<ParamField path="itemIds" type="Key[]">
+  Array of all disclosure IDs in order
+</ParamField>
+
+<ParamField path="onExpandedChange" type="(keys: Set<Key>) => void">
+  Handler to update expanded keys
+</ParamField>
+
+**Returns:**
+
+<ParamField path="onNext" type="() => void">
+  Function to expand the next disclosure
+</ParamField>
+
+<ParamField path="onPrevious" type="() => void">
+  Function to expand the previous disclosure
+</ParamField>
+
+<ParamField path="isNextDisabled" type="boolean">
+  Whether next navigation is disabled
+</ParamField>
+
+<ParamField path="isPrevDisabled" type="boolean">
+  Whether previous navigation is disabled
+</ParamField>
+
+## Accessibility
+
+- Each disclosure must have a unique `id` prop
+- Inherits all accessibility features from Disclosure component
+- Keyboard navigation between disclosures via Tab key
+- Arrow key navigation when using the navigation hook
+
+## Examples
+
+### Mobile App Preview
+
+```jsx
+function MobilePreview() {
+  const [expandedKeys, setExpandedKeys] = React.useState(new Set(['preview']));
+
+  return (
+    <div className="rounded-3xl bg-surface p-4 shadow-surface">
+      <DisclosureGroup 
+        expandedKeys={expandedKeys}
+        onExpandedChange={setExpandedKeys}
+      >
+        <Disclosure id="preview">
+          <Disclosure.Heading>
+            <Button
+              slot="trigger"
+              variant={expandedKeys.has('preview') ? 'secondary' : 'tertiary'}
+            >
+              <Icon icon="gravity-ui:qr-code" />
+              Preview App
+              <Disclosure.Indicator />
+            </Button>
+          </Disclosure.Heading>
+          <Disclosure.Content>
+            <Disclosure.Body className="flex flex-col items-center gap-2 p-4">
+              <p className="text-sm text-muted">
+                Scan this QR code with your camera app.
+              </p>
+              <img src="/qr-code.png" alt="QR Code" />
+            </Disclosure.Body>
+          </Disclosure.Content>
+        </Disclosure>
+        
+        <Separator className="my-2" />
+        
+        <Disclosure id="download">
+          <Disclosure.Heading>
+            <Button
+              slot="trigger"
+              variant={expandedKeys.has('download') ? 'secondary' : 'tertiary'}
+            >
+              <Icon icon="tabler:brand-apple-filled" />
+              Download App
+              <Disclosure.Indicator />
+            </Button>
+          </Disclosure.Heading>
+          <Disclosure.Content>
+            <Disclosure.Body className="flex flex-col items-center gap-2 p-4">
+              <Button variant="primary">
+                <Icon icon="tabler:brand-apple-filled" />
+                Download on App Store
+              </Button>
+            </Disclosure.Body>
+          </Disclosure.Content>
+        </Disclosure>
+      </DisclosureGroup>
+    </div>
+  );
+}
+```
+
+### Product Showcase with Navigation
+
+```jsx
+function ProductShowcase() {
+  const [expandedKeys, setExpandedKeys] = React.useState(new Set(['colors']));
+  const items = [
+    { id: 'colors', label: 'Colors', content: '...' },
+    { id: 'materials', label: 'Materials', content: '...' },
+    { id: 'features', label: 'Features', content: '...' },
+  ];
+  const itemIds = items.map(item => item.id);
+
+  const { isNextDisabled, isPrevDisabled, onNext, onPrevious } = 
+    useDisclosureGroupNavigation({
+      expandedKeys,
+      itemIds,
+      onExpandedChange: setExpandedKeys,
+    });
+
+  return (
+    <div className="flex items-center gap-8">
+      <div className="flex flex-col gap-2">
+        <Button isIconOnly isDisabled={isPrevDisabled} onPress={onPrevious}>
+          ↑
+        </Button>
+        <Button isIconOnly isDisabled={isNextDisabled} onPress={onNext}>
+          ↓
+        </Button>
+      </div>
+      
+      <DisclosureGroup
+        className="flex flex-col gap-3"
+        expandedKeys={expandedKeys}
+        onExpandedChange={setExpandedKeys}
+      >
+        {items.map((item) => (
+          <Disclosure key={item.id} id={item.id}>
+            <Disclosure.Heading>
+              <Button slot="trigger">
+                {item.label}
+              </Button>
+            </Disclosure.Heading>
+            <Disclosure.Content>
+              <Disclosure.Body>{item.content}</Disclosure.Body>
+            </Disclosure.Content>
+          </Disclosure>
+        ))}
+      </DisclosureGroup>
+    </div>
+  );
+}
+```
+
+## Differences from Accordion
+
+- **DisclosureGroup**: Generic container for Disclosure components, requires manual item composition
+- **Accordion**: Specialized component with built-in styling and structure (separators, variants, etc.)
+
+Use **Accordion** for FAQ sections and traditional accordion UIs. Use **DisclosureGroup** when you need more control over individual disclosure styling and layout.

@@ -1,0 +1,227 @@
+---
+title: 'Card'
+description: 'Display content in a flexible container with multiple variants and compound components'
+icon: 'rectangle-wide'
+---
+
+The Card component provides a flexible container for displaying content with various visual styles. It follows a compound component pattern, allowing you to compose headers, content, and footers.
+
+## Import
+
+```tsx
+import { Card } from '@heroui/react';
+```
+
+## Usage
+
+### Basic Card
+
+```tsx
+<Card className="w-[400px]">
+  <Card.Header>
+    <Card.Title>Become an Acme Creator!</Card.Title>
+    <Card.Description>
+      Visit the Acme Creator Hub to sign up today and start earning credits from your fans and followers.
+    </Card.Description>
+  </Card.Header>
+  <Card.Footer>
+    <Link href="https://heroui.com">Creator Hub</Link>
+  </Card.Footer>
+</Card>
+```
+
+### Card Variants
+
+The Card component supports four visual variants to control prominence and styling:
+
+```tsx
+<Card variant="transparent" className="w-[320px]">
+  <Card.Header>
+    <Card.Title>Transparent</Card.Title>
+    <Card.Description>Minimal prominence with transparent background</Card.Description>
+  </Card.Header>
+  <Card.Content>
+    <p>Use for less important content or nested cards</p>
+  </Card.Content>
+</Card>
+
+<Card variant="default" className="w-[320px]">
+  <Card.Header>
+    <Card.Title>Default</Card.Title>
+    <Card.Description>Standard card appearance (bg-surface)</Card.Description>
+  </Card.Header>
+</Card>
+
+<Card variant="secondary" className="w-[320px]">
+  <Card.Header>
+    <Card.Title>Secondary</Card.Title>
+    <Card.Description>Medium prominence (bg-surface-secondary)</Card.Description>
+  </Card.Header>
+</Card>
+
+<Card variant="tertiary" className="w-[320px]">
+  <Card.Header>
+    <Card.Title>Tertiary</Card.Title>
+    <Card.Description>Higher prominence (bg-surface-tertiary)</Card.Description>
+  </Card.Header>
+</Card>
+```
+
+### Horizontal Layout
+
+```tsx
+<Card className="w-full items-stretch md:flex-row">
+  <img
+    alt="Product image"
+    className="aspect-square w-full rounded-3xl object-cover md:max-w-[136px]"
+    src="/path/to/image.png"
+  />
+  <div className="flex flex-1 flex-col gap-3">
+    <Card.Header className="gap-1">
+      <Card.Title>Product Title</Card.Title>
+      <Card.Description>
+        Product description goes here.
+      </Card.Description>
+    </Card.Header>
+    <Card.Footer className="mt-auto flex w-full flex-row items-center justify-between">
+      <div className="flex flex-col">
+        <span className="text-sm font-medium">$36,799</span>
+        <span className="text-xs text-muted">11 available</span>
+      </div>
+      <Button>Buy Now</Button>
+    </Card.Footer>
+  </div>
+</Card>
+```
+
+### Card with Form
+
+```tsx
+<Card className="w-full max-w-md">
+  <Card.Header>
+    <Card.Title>Login</Card.Title>
+    <Card.Description>Enter your credentials to access your account</Card.Description>
+  </Card.Header>
+  <Form onSubmit={handleSubmit}>
+    <Card.Content>
+      <div className="flex flex-col gap-4">
+        <TextField name="email" type="email">
+          <Label>Email</Label>
+          <Input placeholder="email@example.com" />
+        </TextField>
+        <TextField name="password" type="password">
+          <Label>Password</Label>
+          <Input placeholder="••••••••" />
+        </TextField>
+      </div>
+    </Card.Content>
+    <Card.Footer className="mt-4 flex flex-col gap-2">
+      <Button className="w-full" type="submit">Sign In</Button>
+      <Link className="text-center text-sm" href="#">Forgot password?</Link>
+    </Card.Footer>
+  </Form>
+</Card>
+```
+
+## Component Parts
+
+The Card component is composed of multiple parts that can be used independently:
+
+- `Card` - The root container component
+- `Card.Header` - The header section for titles and descriptions
+- `Card.Title` - The main heading (renders as `<h3>`)
+- `Card.Description` - Supporting text below the title (renders as `<p>`)
+- `Card.Content` - The main content area
+- `Card.Footer` - The footer section for actions or metadata
+
+## API Reference
+
+### Card (Root)
+
+<ParamField path="variant" type="string" default="default">
+  The visual style of the card.
+  
+  Options: `"transparent"` | `"default"` | `"secondary"` | `"tertiary"`
+  
+  - **transparent**: Minimal prominence with transparent background
+  - **default**: Standard card with bg-surface
+  - **secondary**: Medium prominence with bg-surface-secondary
+  - **tertiary**: Higher prominence with bg-surface-tertiary
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the card container.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The content to render inside the card.
+</ParamField>
+
+### Card.Header
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the header.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The content to render inside the header (typically Card.Title and Card.Description).
+</ParamField>
+
+### Card.Title
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the title.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The title text.
+</ParamField>
+
+### Card.Description
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the description.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The description text.
+</ParamField>
+
+### Card.Content
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the content area.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The main content.
+</ParamField>
+
+### Card.Footer
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the footer.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The footer content (typically buttons or links).
+</ParamField>
+
+## Accessibility
+
+The Card component is built with semantic HTML:
+
+- Uses `<div>` for the root container with appropriate ARIA attributes
+- Uses `<h3>` for Card.Title to maintain heading hierarchy
+- Uses `<p>` for Card.Description for proper semantic structure
+- All interactive elements within the card should have appropriate labels
+
+## Best Practices
+
+- Use the `transparent` variant for nested cards or less prominent content
+- Use the `default` variant for standard card appearances
+- Use the `secondary` variant to draw moderate attention
+- Use the `tertiary` variant for featured or primary content
+- Always provide meaningful titles and descriptions for better accessibility
+- Keep card content concise and focused on a single topic
+- Use Card.Footer for actions related to the card content

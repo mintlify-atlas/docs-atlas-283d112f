@@ -1,0 +1,182 @@
+---
+title: Badge
+description: Badge displays a small status indicator or notification count.
+---
+
+## Installation
+
+```bash
+npm install @heroui/react
+```
+
+## Import
+
+```tsx
+import { Badge } from "@heroui/react";
+```
+
+## Usage
+
+### Basic
+
+```tsx
+<Badge.Anchor>
+  <Avatar>
+    <Avatar.Image src="/avatar.jpg" />
+  </Avatar>
+  <Badge>5</Badge>
+</Badge.Anchor>
+```
+
+### Dot Badge
+
+Create a status indicator by using an empty badge.
+
+```tsx
+<Badge.Anchor>
+  <Avatar>
+    <Avatar.Image src="/avatar.jpg" />
+  </Avatar>
+  <Badge color="success" />
+</Badge.Anchor>
+```
+
+### Colors
+
+Badge supports multiple color variants.
+
+```tsx
+<Badge color="accent">5</Badge>
+<Badge color="default">5</Badge>
+<Badge color="success">5</Badge>
+<Badge color="warning">5</Badge>
+<Badge color="danger">5</Badge>
+```
+
+### Sizes
+
+Badge comes in three sizes: `sm`, `md`, and `lg`.
+
+```tsx
+<Badge size="sm">99+</Badge>
+<Badge size="md">99+</Badge>
+<Badge size="lg">99+</Badge>
+```
+
+### Variants
+
+Use different variants to change the badge style.
+
+```tsx
+<Badge variant="primary">5</Badge>
+<Badge variant="secondary">5</Badge>
+<Badge variant="soft">5</Badge>
+```
+
+### Placements
+
+Control where the badge appears on the anchor element.
+
+```tsx
+<Badge.Anchor>
+  <Avatar>
+    <Avatar.Image src="/avatar.jpg" />
+  </Avatar>
+  <Badge placement="top-right">5</Badge>
+</Badge.Anchor>
+
+<Badge.Anchor>
+  <Avatar>
+    <Avatar.Image src="/avatar.jpg" />
+  </Avatar>
+  <Badge placement="top-left">5</Badge>
+</Badge.Anchor>
+
+<Badge.Anchor>
+  <Avatar>
+    <Avatar.Image src="/avatar.jpg" />
+  </Avatar>
+  <Badge placement="bottom-right">5</Badge>
+</Badge.Anchor>
+
+<Badge.Anchor>
+  <Avatar>
+    <Avatar.Image src="/avatar.jpg" />
+  </Avatar>
+  <Badge placement="bottom-left">5</Badge>
+</Badge.Anchor>
+```
+
+### With Icon
+
+```tsx
+import { Icon } from "@iconify/react";
+
+<Badge.Anchor>
+  <Avatar>
+    <Avatar.Image src="/avatar.jpg" />
+  </Avatar>
+  <Badge color="accent">
+    <Icon icon="gravity-ui:bell" />
+  </Badge>
+</Badge.Anchor>
+```
+
+### With Custom Content
+
+```tsx
+<Badge.Anchor>
+  <Avatar>
+    <Avatar.Image src="/avatar.jpg" />
+  </Avatar>
+  <Badge>
+    <Badge.Label>New</Badge.Label>
+  </Badge>
+</Badge.Anchor>
+```
+
+## API Reference
+
+### Badge
+
+The badge component that displays notification content.
+
+<ParamField path="color" type="'default' | 'accent' | 'success' | 'warning' | 'danger'" default="'default'">
+  The color variant of the badge.
+</ParamField>
+
+<ParamField path="size" type="'sm' | 'md' | 'lg'" default="'sm'">
+  The size of the badge.
+</ParamField>
+
+<ParamField path="variant" type="'primary' | 'secondary' | 'soft'" default="'primary'">
+  The style variant of the badge.
+</ParamField>
+
+<ParamField path="placement" type="'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'" default="'top-right'">
+  The placement of the badge relative to its anchor.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the badge.
+</ParamField>
+
+### Badge.Anchor
+
+The container element that the badge is positioned relative to.
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the anchor.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The content to anchor the badge to.
+</ParamField>
+
+### Badge.Label
+
+The label content within the badge.
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the label.
+</ParamField>

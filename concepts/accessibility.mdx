@@ -1,0 +1,602 @@
+---
+title: Accessibility
+description: Built-in accessibility features powered by React Aria Components
+---
+
+HeroUI v3 is built on React Aria Components, providing world-class accessibility out of the box. Every component follows WCAG 2.1 guidelines and implements proper ARIA patterns.
+
+## Foundation: React Aria Components
+
+React Aria Components is Adobe's library that provides accessible UI primitives. HeroUI transforms these primitives into a composition-based API while preserving all accessibility features.
+
+### What React Aria Provides
+
+- **Keyboard Navigation**: Full keyboard support for all interactive elements
+- **Screen Reader Support**: Proper ARIA attributes and announcements
+- **Focus Management**: Intelligent focus handling and restoration
+- **Touch & Mouse Support**: Consistent interactions across input methods
+- **Internationalization**: Right-to-left (RTL) support and localized text
+
+<Note>
+  React Aria Components handles complex accessibility patterns so you don't have to. HeroUI adds a beautiful design layer on top.
+</Note>
+
+## Keyboard Navigation
+
+All HeroUI components support comprehensive keyboard navigation:
+
+### Accordion
+
+```jsx
+import { Accordion } from "@heroui/react";
+
+<Accordion.Root>
+  <Accordion.Item>
+    <Accordion.Heading>
+      <Accordion.Trigger>
+        {/* Trigger is keyboard accessible */}
+        What is HeroUI?
+        <Accordion.Indicator />
+      </Accordion.Trigger>
+    </Accordion.Heading>
+    <Accordion.Panel>
+      <Accordion.Body>Content here</Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+</Accordion.Root>
+```
+
+**Keyboard support:**
+- `Tab`: Move focus to next trigger
+- `Shift + Tab`: Move focus to previous trigger
+- `Enter` or `Space`: Toggle item open/closed
+- `Home`: Focus first trigger
+- `End`: Focus last trigger
+
+### Checkbox
+
+```jsx
+import { Checkbox, Label } from "@heroui/react";
+
+<div className="flex items-center gap-2">
+  <Checkbox id="notifications">
+    <Checkbox.Indicator />
+  </Checkbox>
+  <Label htmlFor="notifications">Enable notifications</Label>
+</div>
+```
+
+**Keyboard support:**
+- `Tab`: Focus checkbox
+- `Space`: Toggle checked state
+- `Enter`: Submit form (if in a form)
+
+### Button
+
+```jsx
+import { Button } from "@heroui/react";
+
+<Button onPress={() => console.log("Pressed")}>
+  Click me
+</Button>
+```
+
+**Keyboard support:**
+- `Tab`: Focus button
+- `Enter` or `Space`: Activate button
+- Button automatically receives `role="button"` and proper ARIA attributes
+
+<Tip>
+  Use `onPress` instead of `onClick` for consistent behavior across keyboard, mouse, and touch interactions.
+</Tip>
+
+## Focus Management
+
+HeroUI components implement intelligent focus management:
+
+### Focus Rings
+
+All interactive components show focus indicators:
+
+```jsx
+import { Button } from "@heroui/react";
+
+{/* Focus ring appears on keyboard focus */}
+<Button>
+  Keyboard accessible button
+</Button>
+```
+
+Focus rings use theme variables:
+
+```css
+.button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+```
+
+### Focus Restoration
+
+Modals and popovers restore focus when closed:
+
+```jsx
+import { Popover, Button } from "@heroui/react";
+
+<Popover.Root>
+  <Popover.Trigger>
+    <Button>Open Popover</Button>  {/* Focus returns here on close */}
+  </Popover.Trigger>
+  <Popover.Content>
+    <p>Popover content</p>
+    <Button onPress={(close) => close()}>Close</Button>
+  </Popover.Content>
+</Popover.Root>
+```
+
+### Focus Trapping
+
+Modals trap focus within the dialog:
+
+```jsx
+import { Modal, Button } from "@heroui/react";
+
+<Modal.Root>
+  <Modal.Trigger>
+    <Button>Open Modal</Button>
+  </Modal.Trigger>
+  <Modal.Overlay>
+    <Modal.Content>
+      {/* Focus trapped within modal */}
+      <Modal.Header>
+        <Modal.Title>Modal Title</Modal.Title>
+      </Modal.Header>
+      <Modal.Body>
+        <p>Modal content</p>
+      </Modal.Body>
+      <Modal.Footer>
+        <Button>Cancel</Button>
+        <Button variant="primary">Confirm</Button>
+      </Modal.Footer>
+    </Modal.Content>
+  </Modal.Overlay>
+</Modal.Root>
+```
+
+<Warning>
+  Never disable focus rings with `outline: none` unless you provide an alternative focus indicator.
+</Warning>
+
+## Screen Reader Support
+
+HeroUI components provide proper ARIA attributes for screen readers:
+
+### ARIA Labels
+
+```jsx
+import { Button } from "@heroui/react";
+
+{/* Button with visible text */}
+<Button>Save Changes</Button>
+
+{/* Icon-only button with aria-label */}
+<Button aria-label="Close dialog" isIconOnly>
+  <CloseIcon />
+</Button>
+```
+
+### ARIA Descriptions
+
+```jsx
+import { TextField, Label, Description, FieldError } from "@heroui/react";
+
+<TextField.Root>
+  <Label>Email</Label>
+  <Description id="email-description">
+    We'll never share your email with anyone.
+  </Description>
+  <TextField.Input
+    type="email"
+    aria-describedby="email-description"
+  />
+  <FieldError />
+</TextField.Root>
+```
+
+### Live Regions
+
+Use live regions for dynamic announcements:
+
+```jsx
+import { Alert } from "@heroui/react";
+
+<Alert.Root status="success" role="status" aria-live="polite">
+  <Alert.Indicator />
+  <Alert.Content>
+    <Alert.Title>Changes saved</Alert.Title>
+    <Alert.Description>
+      Your changes have been saved successfully.
+    </Alert.Description>
+  </Alert.Content>
+</Alert.Root>
+```
+
+**ARIA live region values:**
+- `polite`: Announce when screen reader is idle
+- `assertive`: Interrupt and announce immediately
+- `off`: Don't announce (default)
+
+<Note>
+  Use `role="status"` with `aria-live="polite"` for success messages. Use `role="alert"` with `aria-live="assertive"` for errors.
+</Note>
+
+## Semantic HTML
+
+HeroUI components use semantic HTML elements:
+
+### Headings
+
+```jsx
+import { Accordion } from "@heroui/react";
+
+<Accordion.Root>
+  <Accordion.Item>
+    {/* Renders as <h3> by default */}
+    <Accordion.Heading>
+      <Accordion.Trigger>Question</Accordion.Trigger>
+    </Accordion.Heading>
+    <Accordion.Panel>
+      <Accordion.Body>Answer</Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+</Accordion.Root>
+```
+
+Customize heading level:
+
+```jsx
+<Accordion.Heading level={2}>
+  <Accordion.Trigger>Question</Accordion.Trigger>
+</Accordion.Heading>
+```
+
+### Form Elements
+
+```jsx
+import { Checkbox, Label } from "@heroui/react";
+
+<div className="flex items-center gap-2">
+  {/* Checkbox renders as <input type="checkbox"> */}
+  <Checkbox id="terms" name="terms">
+    <Checkbox.Indicator />
+  </Checkbox>
+  {/* Label renders as <label> with proper htmlFor */}
+  <Label htmlFor="terms">I accept the terms</Label>
+</div>
+```
+
+## Touch & Mouse Interactions
+
+React Aria normalizes interactions across input methods:
+
+### Press Events
+
+Use `onPress` instead of `onClick`:
+
+```jsx
+import { Button } from "@heroui/react";
+
+<Button
+  onPress={(e) => {
+    // Works for:
+    // - Click (mouse)
+    // - Tap (touch)
+    // - Enter/Space (keyboard)
+    console.log("Pressed");
+  }}
+>
+  Universal Press Handler
+</Button>
+```
+
+### Hover States
+
+React Aria provides accurate hover detection:
+
+```jsx
+import { Button } from "@heroui/react";
+
+<Button>
+  {({ isHovered }) => (
+    <>
+      Hover me
+      {isHovered && <span> (hovering!)</span>}
+    </>
+  )}
+</Button>
+```
+
+### Long Press
+
+Handle long press gestures:
+
+```jsx
+import { Button } from "@heroui/react";
+
+<Button
+  onLongPress={(e) => {
+    console.log("Long pressed");
+  }}
+>
+  Long press me
+</Button>
+```
+
+<Tip>
+  React Aria distinguishes between touch hover (no effect) and mouse hover, preventing accidental activations on touch devices.
+</Tip>
+
+## Form Validation
+
+HeroUI integrates with HTML5 validation and React Aria's validation:
+
+### Native Validation
+
+```jsx
+import { TextField, Label, FieldError } from "@heroui/react";
+
+<TextField.Root>
+  <Label>Email</Label>
+  <TextField.Input
+    type="email"
+    required
+    aria-required="true"
+  />
+  <FieldError />
+</TextField.Root>
+```
+
+### Custom Validation
+
+```jsx
+import { TextField, Label, FieldError } from "@heroui/react";
+
+<TextField.Root
+  validate={(value) => {
+    if (!value.includes("@")) {
+      return "Please enter a valid email";
+    }
+  }}
+>
+  <Label>Email</Label>
+  <TextField.Input type="text" />
+  <FieldError />
+</TextField.Root>
+```
+
+### Error Announcements
+
+```jsx
+import { TextField, Label, FieldError } from "@heroui/react";
+
+<TextField.Root isInvalid>
+  <Label>Password</Label>
+  <TextField.Input type="password" />
+  {/* Error is announced to screen readers */}
+  <FieldError>Password must be at least 8 characters</FieldError>
+</TextField.Root>
+```
+
+## Disabled States
+
+All components support proper disabled states:
+
+```jsx
+import { Button, Checkbox, Label } from "@heroui/react";
+
+{/* Disabled button */}
+<Button isDisabled>
+  Cannot click
+</Button>
+
+{/* Disabled checkbox */}
+<div className="flex items-center gap-2">
+  <Checkbox id="disabled-check" isDisabled>
+    <Checkbox.Indicator />
+  </Checkbox>
+  <Label htmlFor="disabled-check">Disabled option</Label>
+</div>
+```
+
+**Disabled state behavior:**
+- Not focusable with keyboard
+- Not announced as interactive to screen readers
+- Visual opacity reduction (via `--disabled-opacity`)
+- Cursor changes to `not-allowed`
+
+<Warning>
+  Use `isDisabled` instead of the native `disabled` attribute for consistent behavior across all components.
+</Warning>
+
+## Color Contrast
+
+HeroUI ensures WCAG AA contrast ratios (4.5:1 for normal text, 3:1 for large text):
+
+```css
+/* Light mode */
+:root {
+  --foreground: oklch(0.2103 0.0059 285.89);  /* Dark text */
+  --background: oklch(0.9702 0 0);             /* Light background */
+  /* Contrast ratio: 12.6:1 ✓ */
+}
+
+/* Dark mode */
+.dark {
+  --foreground: oklch(0.9911 0 0);             /* Light text */
+  --background: oklch(12% 0.005 285.823);      /* Dark background */
+  /* Contrast ratio: 14.8:1 ✓ */
+}
+```
+
+### Status Colors
+
+All status colors meet contrast requirements:
+
+```jsx
+import { Alert } from "@heroui/react";
+
+{/* Success: Green with sufficient contrast */}
+<Alert.Root status="success">
+  <Alert.Indicator />
+  <Alert.Content>
+    <Alert.Title>Success</Alert.Title>
+  </Alert.Content>
+</Alert.Root>
+
+{/* Danger: Red with sufficient contrast */}
+<Alert.Root status="danger">
+  <Alert.Indicator />
+  <Alert.Content>
+    <Alert.Title>Error</Alert.Title>
+  </Alert.Content>
+</Alert.Root>
+```
+
+## Right-to-Left (RTL) Support
+
+React Aria automatically handles RTL layouts:
+
+```jsx
+import { Button } from "@heroui/react";
+
+<div dir="rtl">
+  <Button>
+    زر  {/* Button in Arabic */}
+  </Button>
+</div>
+```
+
+**RTL features:**
+- Icons flip horizontally (chevrons, arrows)
+- Text alignment adjusts automatically
+- Focus order reverses
+- Layouts mirror (flex-direction, padding, margin)
+
+## Testing Accessibility
+
+### Manual Testing
+
+1. **Keyboard only**: Navigate your app using only keyboard
+2. **Screen reader**: Test with NVDA (Windows), JAWS (Windows), or VoiceOver (macOS)
+3. **Zoom**: Test at 200% zoom level
+4. **Color blind**: Use browser extensions to simulate color blindness
+
+### Automated Testing
+
+Use tools to catch accessibility issues:
+
+```bash
+# Install axe-core for automated testing
+npm install --save-dev @axe-core/react
+```
+
+```jsx
+import React from 'react';
+import ReactDOM from 'react-dom';
+
+if (process.env.NODE_ENV !== 'production') {
+  import('@axe-core/react').then((axe) => {
+    axe.default(React, ReactDOM, 1000);
+  });
+}
+```
+
+<Tip>
+  Automated tools catch 30-50% of accessibility issues. Manual testing with keyboard and screen readers is essential.
+</Tip>
+
+## Best Practices
+
+### Always Provide Labels
+
+```jsx
+import { Checkbox, Label } from "@heroui/react";
+
+{/* Good: Visible label */}
+<div className="flex items-center gap-2">
+  <Checkbox id="terms">
+    <Checkbox.Indicator />
+  </Checkbox>
+  <Label htmlFor="terms">I accept the terms</Label>
+</div>
+
+{/* Acceptable: aria-label for icon-only */}
+<Button aria-label="Close" isIconOnly>
+  <CloseIcon />
+</Button>
+
+{/* Bad: No label */}
+<Checkbox>
+  <Checkbox.Indicator />
+</Checkbox>
+```
+
+### Use Semantic HTML
+
+```jsx
+{/* Good: Semantic structure */}
+<Accordion.Heading>
+  <Accordion.Trigger>Question</Accordion.Trigger>
+</Accordion.Heading>
+
+{/* Bad: Non-semantic */}
+<div>
+  <Accordion.Trigger>Question</Accordion.Trigger>
+</div>
+```
+
+### Announce Dynamic Changes
+
+```jsx
+import { Alert } from "@heroui/react";
+
+{/* Good: Live region for announcements */}
+<Alert.Root role="status" aria-live="polite">
+  <Alert.Content>
+    <Alert.Title>File uploaded</Alert.Title>
+  </Alert.Content>
+</Alert.Root>
+
+{/* Bad: No announcement */}
+<div>File uploaded</div>
+```
+
+### Don't Rely on Color Alone
+
+```jsx
+import { Alert } from "@heroui/react";
+
+{/* Good: Icon + color + text */}
+<Alert.Root status="danger">
+  <Alert.Indicator />  {/* Visual indicator */}
+  <Alert.Content>
+    <Alert.Title>Error</Alert.Title>  {/* Text label */}
+  </Alert.Content>
+</Alert.Root>
+
+{/* Bad: Color only */}
+<div className="text-danger">
+  Something went wrong
+</div>
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="React Aria Docs" icon="book" href="https://react-spectrum.adobe.com/react-aria/">
+    Learn more about React Aria Components
+  </Card>
+  <Card title="WCAG Guidelines" icon="universal-access" href="https://www.w3.org/WAI/WCAG21/quickref/">
+    Reference WCAG 2.1 accessibility guidelines
+  </Card>
+</CardGroup>

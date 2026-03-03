@@ -1,0 +1,170 @@
+---
+title: disabledClasses
+description: Pre-configured CSS class strings for consistent disabled state styling
+---
+
+## Overview
+
+HeroUI provides two utility constants for standardized disabled state styling:
+
+- `disabledClasses` - For native HTML disabled attribute
+- `ariaDisabledClasses` - For ARIA disabled state
+
+## Import
+
+```tsx
+import { disabledClasses, ariaDisabledClasses } from "@heroui/react";
+```
+
+## Values
+
+### disabledClasses
+
+```typescript
+const disabledClasses: string =
+  "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-[var(--disabled-opacity)]";
+```
+
+For elements that support the native `disabled` attribute (buttons, inputs, etc.).
+
+### ariaDisabledClasses
+
+```typescript
+const ariaDisabledClasses: string =
+  "aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--disabled-opacity)]";
+```
+
+For elements that use `aria-disabled` attribute (links, custom components, etc.).
+
+## CSS Classes Included
+
+Both utilities apply the same styling:
+
+- `pointer-events-none` - Prevents all mouse interactions
+- `cursor-not-allowed` - Shows "not-allowed" cursor on hover
+- `opacity-[var(--disabled-opacity)]` - Reduces opacity using CSS variable
+
+## Usage
+
+### Basic Usage with Native Disabled
+
+```tsx
+import { disabledClasses } from "@heroui/react";
+
+const CustomButton = ({ disabled, children }) => (
+  <button
+    disabled={disabled}
+    className={`px-4 py-2 rounded bg-blue-500 ${disabledClasses}`}
+  >
+    {children}
+  </button>
+);
+```
+
+### With ARIA Disabled
+
+```tsx
+import { ariaDisabledClasses } from "@heroui/react";
+
+const CustomLink = ({ isDisabled, children }) => (
+  <a
+    aria-disabled={isDisabled}
+    className={`text-blue-600 underline ${ariaDisabledClasses}`}
+  >
+    {children}
+  </a>
+);
+```
+
+### With Tailwind Variants
+
+```tsx
+import { tv } from "tailwind-variants";
+import { disabledClasses, focusRingClasses } from "@heroui/react";
+
+const buttonVariants = tv({
+  base: [
+    "inline-flex items-center justify-center",
+    "rounded-lg px-4 py-2",
+    "transition-colors",
+    focusRingClasses,
+    disabledClasses,
+  ],
+  variants: {
+    variant: {
+      primary: "bg-blue-500 text-white hover:bg-blue-600",
+      secondary: "bg-gray-200 text-gray-900 hover:bg-gray-300",
+    },
+  },
+});
+```
+
+### Both Disabled States
+
+```tsx
+import { tv } from "tailwind-variants";
+import { disabledClasses, ariaDisabledClasses } from "@heroui/react";
+
+// For components that might use either disabled or aria-disabled
+const inputVariants = tv({
+  base: [
+    "w-full px-3 py-2 rounded border",
+    disabledClasses,
+    ariaDisabledClasses,
+  ],
+});
+```
+
+### Re-exported from Styles
+
+Both utilities are also available from the styles package:
+
+```tsx
+import { disabledClasses, ariaDisabledClasses } from "@heroui/styles";
+```
+
+## Design Tokens
+
+The `--disabled-opacity` CSS variable controls the opacity level:
+
+```css
+:root {
+  --disabled-opacity: 0.5; /* Default value */
+}
+```
+
+You can customize this in your theme:
+
+```css
+@theme {
+  --disabled-opacity: 0.6; /* Custom opacity */
+}
+```
+
+## Choosing Between disabledClasses and ariaDisabledClasses
+
+Use `disabledClasses` when:
+- Working with native form elements (`<button>`, `<input>`, `<textarea>`, etc.)
+- The element supports the `disabled` attribute
+
+Use `ariaDisabledClasses` when:
+- Working with non-form elements (`<a>`, `<div>`, etc.)
+- Building custom components that need disabled styling
+- Using `aria-disabled` for accessibility
+
+## Accessibility Considerations
+
+### Native Disabled
+- Removes element from tab order
+- Prevents form submission
+- Communicates state to screen readers
+
+### ARIA Disabled
+- Element remains in tab order (use `tabIndex={-1}` if needed)
+- Requires manual prevention of interactions
+- Communicates state to screen readers
+
+## Related
+
+- [focusRingClasses](/api/focus-ring-classes) - For focus state styling
+- [CSS Variables](/api/css-variables) - Design token reference

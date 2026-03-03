@@ -1,0 +1,334 @@
+---
+title: Toast
+description: Display temporary notifications and messages to users with customizable variants and actions.
+---
+
+## Import
+
+```tsx
+import { Toast, toast } from "@heroui/react/toast";
+```
+
+## Usage
+
+Toasts provide brief, auto-dismissing notifications to users. Use the imperative `toast()` API for most cases.
+
+<ComponentPreview name="toast-demo" />
+
+```tsx
+import { Toast, toast } from "@heroui/react/toast";
+import { Button } from "@heroui/react/button";
+
+export default function ToastDemo() {
+  return (
+    <>
+      <Toast.Provider placement="bottom" />
+      <Button onPress={() => toast("Event has been created")}>Show Toast</Button>
+    </>
+  );
+}
+```
+
+## Toast Variants
+
+Toasts support different variants to convey meaning.
+
+<ComponentPreview name="toast-variants" />
+
+```tsx
+import { Toast, toast } from "@heroui/react/toast";
+import { Button } from "@heroui/react/button";
+
+export default function ToastVariants() {
+  return (
+    <>
+      <Toast.Provider placement="bottom" />
+      <div className="flex flex-wrap gap-4">
+        <Button onPress={() => toast("Default notification")}>Default</Button>
+        <Button onPress={() => toast.info("New update available")}>Info</Button>
+        <Button onPress={() => toast.success("Operation completed")}>Success</Button>
+        <Button onPress={() => toast.warning("Please check your settings")}>Warning</Button>
+        <Button onPress={() => toast.danger("Something went wrong")}>Error</Button>
+      </div>
+    </>
+  );
+}
+```
+
+## With Description
+
+Add descriptive text to provide more context.
+
+<ComponentPreview name="toast-description" />
+
+```tsx
+import { toast } from "@heroui/react/toast";
+
+toast("Payment successful", {
+  description: "Your payment has been processed. A confirmation email has been sent.",
+});
+```
+
+## With Action Button
+
+Include action buttons for user interaction.
+
+<ComponentPreview name="toast-action" />
+
+```tsx
+import { toast } from "@heroui/react/toast";
+
+toast.info("You have 2 credits left", {
+  description: "Get a paid plan for more credits",
+  actionProps: {
+    children: "Upgrade",
+    onPress: () => console.log("Upgrade clicked"),
+  },
+});
+```
+
+## Promise Toasts
+
+Automatically show loading, success, and error states for async operations.
+
+<ComponentPreview name="toast-promise" />
+
+```tsx
+import { toast } from "@heroui/react/toast";
+
+const uploadFile = async () => {
+  // Your async operation
+  return { filename: "document.pdf" };
+};
+
+toast.promise(uploadFile(), {
+  loading: "Uploading file...",
+  success: (data) => `File ${data.filename} uploaded`,
+  error: "Failed to upload file",
+});
+```
+
+## Loading States
+
+Manually control loading states for fine-grained control.
+
+<ComponentPreview name="toast-loading" />
+
+```tsx
+import { toast } from "@heroui/react/toast";
+
+const loadingId = toast("Uploading file...", {
+  isLoading: true,
+  timeout: 0, // Don't auto-close
+});
+
+setTimeout(() => {
+  toast.close(loadingId);
+  toast.success("File uploaded");
+}, 3000);
+```
+
+## Custom Indicators
+
+Replace default icons with custom indicators.
+
+<ComponentPreview name="toast-custom-indicator" />
+
+```tsx
+import { toast } from "@heroui/react/toast";
+import { Icon } from "@iconify/react";
+
+toast("Custom icon indicator", {
+  indicator: <Icon icon="gravity-ui:star" />,
+});
+```
+
+## Placement
+
+Control where toasts appear on the screen.
+
+<ComponentPreview name="toast-placement" />
+
+```tsx
+import { Toast } from "@heroui/react/toast";
+
+<Toast.Provider placement="top" />
+<Toast.Provider placement="bottom" />
+<Toast.Provider placement="top end" />
+<Toast.Provider placement="bottom start" />
+```
+
+## Custom Timeouts
+
+Control how long toasts stay visible.
+
+<ComponentPreview name="toast-timeout" />
+
+```tsx
+import { toast } from "@heroui/react/toast";
+
+// Custom timeout (3 seconds)
+toast("Quick message", { timeout: 3000 });
+
+// Persistent toast (must be manually closed)
+toast("Important notification", { timeout: 0 });
+```
+
+## Multiple Queues
+
+Create separate toast queues for different purposes.
+
+<ComponentPreview name="toast-queues" />
+
+```tsx
+import { Toast, ToastQueue } from "@heroui/react/toast";
+
+const notificationQueue = new ToastQueue({ maxVisibleToasts: 2 });
+const errorQueue = new ToastQueue({ maxVisibleToasts: 3 });
+
+export default function MultipleQueues() {
+  return (
+    <>
+      <Toast.Provider placement="bottom" queue={notificationQueue} />
+      <Toast.Provider placement="top" queue={errorQueue} />
+    </>
+  );
+}
+```
+
+## Custom Rendering
+
+Fully customize toast appearance using render props.
+
+<ComponentPreview name="toast-custom" />
+
+```tsx
+import { Toast, ToastQueue } from "@heroui/react/toast";
+
+const customQueue = new ToastQueue();
+
+export default function CustomToast() {
+  return (
+    <Toast.Provider placement="bottom" queue={customQueue}>
+      {({ toast: toastItem }) => {
+        const content = toastItem.content;
+        return (
+          <Toast toast={toastItem} variant={content.variant}>
+            <Toast.Content>
+              <Toast.Title>{content.title}</Toast.Title>
+              {content.description && (
+                <Toast.Description>{content.description}</Toast.Description>
+              )}
+            </Toast.Content>
+            <Toast.CloseButton />
+          </Toast>
+        );
+      }}
+    </Toast.Provider>
+  );
+}
+```
+
+## API Reference
+
+### toast()
+
+Imperative API for showing toasts.
+
+```tsx
+toast(message, options)
+toast.success(message, options)
+toast.danger(message, options)
+toast.info(message, options)
+toast.warning(message, options)
+toast.promise(promise, options)
+```
+
+<ParamField path="message" type="ReactNode" required>
+  The primary message to display in the toast.
+</ParamField>
+
+<ParamField path="options.description" type="ReactNode">
+  Additional descriptive text for the toast.
+</ParamField>
+
+<ParamField path="options.variant" type="'default' | 'accent' | 'success' | 'warning' | 'danger'">
+  The visual variant of the toast.
+</ParamField>
+
+<ParamField path="options.indicator" type="ReactNode">
+  Custom indicator/icon to display. Pass `null` to hide the indicator.
+</ParamField>
+
+<ParamField path="options.isLoading" type="boolean">
+  Show a loading spinner instead of the default icon.
+</ParamField>
+
+<ParamField path="options.timeout" type="number" default="5000">
+  Duration in milliseconds before auto-dismissing. Set to `0` for persistent toasts.
+</ParamField>
+
+<ParamField path="options.actionProps" type="ButtonProps">
+  Props for the action button, including `children` and `onPress`.
+</ParamField>
+
+<ParamField path="options.onClose" type="() => void">
+  Callback fired when the toast is closed.
+</ParamField>
+
+### Toast.Provider
+
+Provider component that manages toast rendering and positioning.
+
+<ParamField path="placement" type="'top' | 'top start' | 'top end' | 'bottom' | 'bottom start' | 'bottom end'" default="bottom">
+  Where toasts appear on the screen.
+</ParamField>
+
+<ParamField path="queue" type="ToastQueue">
+  Custom toast queue instance. If not provided, uses the default global queue.
+</ParamField>
+
+<ParamField path="width" type="number | string" default="460">
+  The width of toast notifications.
+</ParamField>
+
+<ParamField path="gap" type="number" default="8">
+  The gap between stacked toasts in pixels.
+</ParamField>
+
+<ParamField path="scaleFactor" type="number" default="0.05">
+  The scale reduction factor for stacked toasts.
+</ParamField>
+
+<ParamField path="maxVisibleToasts" type="number" default="3">
+  Maximum number of toasts to display at once.
+</ParamField>
+
+### ToastQueue
+
+Class for creating custom toast queues.
+
+```tsx
+const queue = new ToastQueue({ maxVisibleToasts: 3 });
+```
+
+<ParamField path="maxVisibleToasts" type="number">
+  Maximum number of toasts to show at once in this queue.
+</ParamField>
+
+### Toast Methods
+
+```tsx
+toast.close(key: string) // Close a specific toast
+toast.clear() // Clear all toasts
+toast.pauseAll() // Pause all toast timers
+toast.resumeAll() // Resume all toast timers
+```
+
+## Accessibility
+
+- Toasts use `role="status"` for announcements to screen readers
+- Non-critical toasts auto-dismiss to avoid overwhelming users
+- Close buttons are keyboard accessible
+- Toasts can be dismissed with the Escape key
+- Consider using persistent toasts (`timeout: 0`) for critical messages

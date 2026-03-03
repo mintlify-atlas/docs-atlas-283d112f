@@ -1,0 +1,462 @@
+---
+title: 'Tag Group'
+description: 'Organize and manage collections of selectable tags'
+---
+
+## Overview
+
+Tag Group is a compound component that manages collections of selectable tags. It provides selection management, keyboard navigation, and accessibility features for tag-based interfaces like filters, categories, and multi-select controls.
+
+## Import
+
+```tsx
+import { TagGroup, Tag } from '@heroui/react';
+```
+
+## Usage
+
+### Basic Example
+
+```tsx
+<TagGroup aria-label="Categories" selectionMode="single">
+  <TagGroup.List>
+    <Tag>News</Tag>
+    <Tag>Travel</Tag>
+    <Tag>Gaming</Tag>
+    <Tag>Shopping</Tag>
+  </TagGroup.List>
+</TagGroup>
+```
+
+### With Label and Description
+
+```tsx
+import { Label, Description } from '@heroui/react';
+
+<TagGroup selectionMode="multiple">
+  <Label>Interests</Label>
+  <TagGroup.List>
+    <Tag>Technology</Tag>
+    <Tag>Design</Tag>
+    <Tag>Music</Tag>
+  </TagGroup.List>
+  <Description>Select your areas of interest</Description>
+</TagGroup>
+```
+
+### Selection Modes
+
+#### Single Selection
+
+```tsx
+function SingleSelection() {
+  const [selected, setSelected] = useState<Iterable<Key>>(new Set(['news']));
+
+  return (
+    <TagGroup 
+      selectedKeys={selected} 
+      selectionMode="single"
+      onSelectionChange={setSelected}
+    >
+      <Label>Choose a category</Label>
+      <TagGroup.List>
+        <Tag id="news">News</Tag>
+        <Tag id="travel">Travel</Tag>
+        <Tag id="gaming">Gaming</Tag>
+      </TagGroup.List>
+    </TagGroup>
+  );
+}
+```
+
+#### Multiple Selection
+
+```tsx
+function MultipleSelection() {
+  const [selected, setSelected] = useState<Iterable<Key>>(
+    new Set(['news', 'travel'])
+  );
+
+  return (
+    <TagGroup 
+      selectedKeys={selected} 
+      selectionMode="multiple"
+      onSelectionChange={setSelected}
+    >
+      <Label>Choose categories</Label>
+      <TagGroup.List>
+        <Tag id="news">News</Tag>
+        <Tag id="travel">Travel</Tag>
+        <Tag id="gaming">Gaming</Tag>
+        <Tag id="shopping">Shopping</Tag>
+      </TagGroup.List>
+      <Description>
+        Selected: {Array.from(selected).join(', ')}
+      </Description>
+    </TagGroup>
+  );
+}
+```
+
+### Sizes
+
+Control the size of all tags in the group:
+
+```tsx
+<TagGroup size="sm" selectionMode="single">
+  <Label>Small Tags</Label>
+  <TagGroup.List>
+    <Tag>News</Tag>
+    <Tag>Travel</Tag>
+  </TagGroup.List>
+</TagGroup>
+
+<TagGroup size="md" selectionMode="single">
+  <Label>Medium Tags</Label>
+  <TagGroup.List>
+    <Tag>News</Tag>
+    <Tag>Travel</Tag>
+  </TagGroup.List>
+</TagGroup>
+
+<TagGroup size="lg" selectionMode="single">
+  <Label>Large Tags</Label>
+  <TagGroup.List>
+    <Tag>News</Tag>
+    <Tag>Travel</Tag>
+  </TagGroup.List>
+</TagGroup>
+```
+
+### Variants
+
+```tsx
+<TagGroup variant="default" selectionMode="single">
+  <Label>Default Variant</Label>
+  <TagGroup.List>
+    <Tag>News</Tag>
+    <Tag>Travel</Tag>
+  </TagGroup.List>
+</TagGroup>
+
+<TagGroup variant="surface" selectionMode="single">
+  <Label>Surface Variant</Label>
+  <TagGroup.List>
+    <Tag>News</Tag>
+    <Tag>Travel</Tag>
+  </TagGroup.List>
+</TagGroup>
+```
+
+### Disabled Tags
+
+Disable specific tags using `disabledKeys`:
+
+```tsx
+<TagGroup 
+  disabledKeys={['travel']} 
+  selectionMode="single"
+>
+  <Label>Categories</Label>
+  <TagGroup.List>
+    <Tag id="news">News</Tag>
+    <Tag id="travel">Travel (disabled)</Tag>
+    <Tag id="gaming">Gaming</Tag>
+  </TagGroup.List>
+</TagGroup>
+```
+
+Or disable individual tags:
+
+```tsx
+<TagGroup selectionMode="single">
+  <TagGroup.List>
+    <Tag>Active</Tag>
+    <Tag isDisabled>Disabled</Tag>
+    <Tag>Active</Tag>
+  </TagGroup.List>
+</TagGroup>
+```
+
+### Removable Tags
+
+```tsx
+import { useState } from 'react';
+import type { Key } from '@heroui/react';
+
+function RemovableTags() {
+  const [tags, setTags] = useState([
+    { id: 'news', name: 'News' },
+    { id: 'travel', name: 'Travel' },
+    { id: 'gaming', name: 'Gaming' },
+  ]);
+
+  const onRemove = (keys: Set<Key>) => {
+    setTags(tags.filter(tag => !keys.has(tag.id)));
+  };
+
+  return (
+    <TagGroup selectionMode="single" onRemove={onRemove}>
+      <Label>Categories</Label>
+      <TagGroup.List 
+        items={tags}
+        renderEmptyState={() => <EmptyState>No tags</EmptyState>}
+      >
+        {(tag) => <Tag id={tag.id}>{tag.name}</Tag>}
+      </TagGroup.List>
+      <Description>Click the X to remove tags</Description>
+    </TagGroup>
+  );
+}
+```
+
+### Dynamic Collections
+
+Use the `items` prop for dynamic tag lists:
+
+```tsx
+import { useListData } from '@heroui/react';
+
+function DynamicTags() {
+  const list = useListData({
+    initialItems: [
+      { id: 'react', name: 'React' },
+      { id: 'vue', name: 'Vue' },
+      { id: 'angular', name: 'Angular' },
+    ],
+    initialSelectedKeys: new Set(['react']),
+    getKey: (item) => item.id,
+  });
+
+  return (
+    <TagGroup 
+      selectedKeys={list.selectedKeys}
+      selectionMode="multiple"
+      onRemove={(keys) => list.remove(...keys)}
+      onSelectionChange={(keys) => list.setSelectedKeys(keys)}
+    >
+      <Label>Frameworks</Label>
+      <TagGroup.List items={list.items}>
+        {(item) => <Tag id={item.id}>{item.name}</Tag>}
+      </TagGroup.List>
+    </TagGroup>
+  );
+}
+```
+
+### With Error Message
+
+```tsx
+import { ErrorMessage } from '@heroui/react';
+
+function TagsWithValidation() {
+  const [selected, setSelected] = useState<Iterable<Key>>(new Set());
+  const isInvalid = Array.from(selected).length === 0;
+
+  return (
+    <TagGroup 
+      selectedKeys={selected}
+      selectionMode="multiple"
+      onSelectionChange={setSelected}
+    >
+      <Label>Amenities</Label>
+      <TagGroup.List>
+        <Tag id="laundry">Laundry</Tag>
+        <Tag id="fitness">Fitness center</Tag>
+        <Tag id="parking">Parking</Tag>
+      </TagGroup.List>
+      {isInvalid ? (
+        <ErrorMessage>Please select at least one amenity</ErrorMessage>
+      ) : (
+        <Description>Selected: {Array.from(selected).join(', ')}</Description>
+      )}
+    </TagGroup>
+  );
+}
+```
+
+### Empty State
+
+```tsx
+import { EmptyState } from '@heroui/react';
+
+<TagGroup selectionMode="single" onRemove={onRemove}>
+  <Label>Categories</Label>
+  <TagGroup.List 
+    items={tags}
+    renderEmptyState={() => (
+      <EmptyState className="p-1">No categories found</EmptyState>
+    )}
+  >
+    {(tag) => <Tag id={tag.id}>{tag.name}</Tag>}
+  </TagGroup.List>
+</TagGroup>
+```
+
+## API Reference
+
+### TagGroup Props
+
+<ParamField path="selectionMode" type="'none' | 'single' | 'multiple'" required>
+  Selection behavior for tags. `none` disables selection, `single` allows one tag, `multiple` allows multiple tags.
+</ParamField>
+
+<ParamField path="selectedKeys" type="Iterable<Key>">
+  Currently selected tag keys (controlled).
+</ParamField>
+
+<ParamField path="defaultSelectedKeys" type="Iterable<Key>">
+  Default selected tag keys (uncontrolled).
+</ParamField>
+
+<ParamField path="onSelectionChange" type="(keys: Selection) => void">
+  Handler called when selection changes.
+</ParamField>
+
+<ParamField path="disabledKeys" type="Iterable<Key>">
+  Keys of tags that are disabled.
+</ParamField>
+
+<ParamField path="onRemove" type="(keys: Set<Key>) => void">
+  Handler called when tags are removed. Enables remove buttons on tags.
+</ParamField>
+
+<ParamField path="size" type="'sm' | 'md' | 'lg'" default="'md'">
+  Size of all tags in the group.
+</ParamField>
+
+<ParamField path="variant" type="'default' | 'surface'" default="'default'">
+  Visual style variant for all tags.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the tag group container.
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessibility label for the tag group. Required if no visible label is provided.
+</ParamField>
+
+<ParamField path="children" type="React.ReactNode">
+  Tag group content including Label, TagGroup.List, and Description.
+</ParamField>
+
+### TagGroup.List Props
+
+<ParamField path="items" type="Iterable<T>">
+  Dynamic collection of items. When provided, children should be a render function.
+</ParamField>
+
+<ParamField path="renderEmptyState" type="() => React.ReactNode">
+  Render function for empty state when no items exist.
+</ParamField>
+
+<ParamField path="children" type="React.ReactNode | ((item: T) => React.ReactElement)">
+  Static tag elements or render function for dynamic items.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the tag list.
+</ParamField>
+
+## Accessibility
+
+- Full keyboard navigation support:
+  - Arrow keys to navigate between tags
+  - Space/Enter to select tags
+  - Delete/Backspace to remove tags (when removable)
+- ARIA attributes for screen readers
+- Focus management and focus visible states
+- Selection announcements for assistive technologies
+- Support for `aria-label` and visible labels
+- Disabled state properly communicated
+
+## Best Practices
+
+<Tip>
+  Always provide either a visible `Label` or an `aria-label` prop for accessibility. Screen reader users need to understand the purpose of the tag group.
+</Tip>
+
+<Note>
+  Use `selectedKeys` and `onSelectionChange` for controlled selection, or rely on internal state management for uncontrolled components with `defaultSelectedKeys`.
+</Note>
+
+<Warning>
+  When using dynamic collections with the `items` prop, ensure each item has a unique and stable `id`. This is critical for proper keyboard navigation and selection behavior.
+</Warning>
+
+## Examples
+
+### Filter Tags
+
+```tsx
+function FilterExample() {
+  const [filters, setFilters] = useState<Iterable<Key>>(new Set());
+
+  return (
+    <TagGroup
+      selectedKeys={filters}
+      selectionMode="multiple"
+      onSelectionChange={setFilters}
+    >
+      <Label>Filter by category</Label>
+      <TagGroup.List>
+        <Tag id="electronics">
+          <Icon icon="gravity-ui:display" />
+          Electronics
+        </Tag>
+        <Tag id="clothing">
+          <Icon icon="gravity-ui:shirt" />
+          Clothing
+        </Tag>
+        <Tag id="books">
+          <Icon icon="gravity-ui:book" />
+          Books
+        </Tag>
+      </TagGroup.List>
+    </TagGroup>
+  );
+}
+```
+
+### User Selection
+
+```tsx
+function UserSelection() {
+  const users = [
+    { id: 'fred', name: 'Fred', avatar: '/avatars/fred.jpg' },
+    { id: 'jane', name: 'Jane', avatar: '/avatars/jane.jpg' },
+  ];
+
+  return (
+    <TagGroup selectionMode="multiple">
+      <Label>Team Members</Label>
+      <TagGroup.List items={users}>
+        {(user) => (
+          <Tag id={user.id}>
+            <Avatar className="size-4">
+              <Avatar.Image src={user.avatar} />
+              <Avatar.Fallback>{user.name[0]}</Avatar.Fallback>
+            </Avatar>
+            {user.name}
+          </Tag>
+        )}
+      </TagGroup.List>
+    </TagGroup>
+  );
+}
+```
+
+## Styling
+
+Tag Group uses CSS classes that can be customized:
+
+```css
+.tag-group {
+  /* Tag group container styles */
+}
+
+.tag-group__list {
+  /* Tag list container styles */
+}
+```

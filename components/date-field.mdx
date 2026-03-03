@@ -1,0 +1,468 @@
+---
+title: DateField
+description: A component for entering and editing date values with keyboard navigation and input validation.
+---
+
+## Import
+
+```tsx
+import { DateField } from "@heroui/react";
+```
+
+## Usage
+
+```tsx
+<DateField name="date" className="w-[256px]">
+  <Label>Date</Label>
+  <DateField.Group>
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+  </DateField.Group>
+</DateField>
+```
+
+## Examples
+
+### With Description
+
+```tsx
+<DateField name="date" className="w-[256px]">
+  <Label>Birth date</Label>
+  <DateField.Group>
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+  </DateField.Group>
+  <Description>Enter your date of birth</Description>
+</DateField>
+```
+
+### Full Width
+
+```tsx
+<div className="w-[400px]">
+  <DateField fullWidth name="date">
+    <Label>Date</Label>
+    <DateField.Group fullWidth>
+      <DateField.Input>
+        {(segment) => <DateField.Segment segment={segment} />}
+      </DateField.Input>
+    </DateField.Group>
+  </DateField>
+</div>
+```
+
+### Required
+
+```tsx
+<DateField isRequired name="date" className="w-[256px]">
+  <Label>Date</Label>
+  <DateField.Group>
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+  </DateField.Group>
+  <Description>Required field</Description>
+</DateField>
+```
+
+### Invalid
+
+```tsx
+<DateField isInvalid isRequired name="date" className="w-[256px]">
+  <Label>Date</Label>
+  <DateField.Group>
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+  </DateField.Group>
+  <FieldError>Please enter a valid date</FieldError>
+</DateField>
+```
+
+### Disabled
+
+```tsx
+import { today, getLocalTimeZone } from "@internationalized/date";
+
+<DateField isDisabled name="date" value={today(getLocalTimeZone())} className="w-[256px]">
+  <Label>Date</Label>
+  <DateField.Group>
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+  </DateField.Group>
+  <Description>This date field is disabled</Description>
+</DateField>
+```
+
+### Controlled
+
+```tsx
+import { useState } from "react";
+import { DateValue } from "react-aria-components";
+import { today, getLocalTimeZone } from "@internationalized/date";
+
+const [value, setValue] = useState<DateValue | null>(null);
+
+<DateField name="date" value={value} onChange={setValue} className="w-[256px]">
+  <Label>Date</Label>
+  <DateField.Group>
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+  </DateField.Group>
+  <Description>Current value: {value ? value.toString() : "(empty)"}</Description>
+</DateField>
+```
+
+### With Validation
+
+```tsx
+import { useState } from "react";
+import { today, getLocalTimeZone } from "@internationalized/date";
+
+const [value, setValue] = useState<DateValue | null>(null);
+const todayDate = today(getLocalTimeZone());
+const isInvalid = value !== null && value.compare(todayDate) < 0;
+
+<DateField
+  isRequired
+  name="date"
+  value={value}
+  onChange={setValue}
+  isInvalid={isInvalid}
+  minValue={todayDate}
+  className="w-[256px]"
+>
+  <Label>Date</Label>
+  <DateField.Group>
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+  </DateField.Group>
+  {isInvalid ? (
+    <FieldError>Date must be today or in the future</FieldError>
+  ) : (
+    <Description>Enter a date from today onwards</Description>
+  )}
+</DateField>
+```
+
+### With Prefix Icon
+
+```tsx
+import { Icon } from "@iconify/react";
+
+<DateField name="date" className="w-[256px]">
+  <Label>Date</Label>
+  <DateField.Group>
+    <DateField.Prefix>
+      <Icon className="size-4 text-muted" icon="gravity-ui:calendar" />
+    </DateField.Prefix>
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+  </DateField.Group>
+</DateField>
+```
+
+### With Suffix Icon
+
+```tsx
+import { Icon } from "@iconify/react";
+
+<DateField name="date" className="w-[256px]">
+  <Label>Date</Label>
+  <DateField.Group>
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateField.Suffix>
+      <Icon className="size-4 text-muted" icon="gravity-ui:calendar" />
+    </DateField.Suffix>
+  </DateField.Group>
+</DateField>
+```
+
+### With Prefix and Suffix
+
+```tsx
+import { Icon } from "@iconify/react";
+
+<DateField name="date" className="w-[256px]">
+  <Label>Date</Label>
+  <DateField.Group>
+    <DateField.Prefix>
+      <Icon className="size-4 text-muted" icon="gravity-ui:calendar" />
+    </DateField.Prefix>
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+    <DateField.Suffix>
+      <Icon className="size-4 text-muted" icon="gravity-ui:chevron-down" />
+    </DateField.Suffix>
+  </DateField.Group>
+  <Description>Enter a date</Description>
+</DateField>
+```
+
+### Granularity
+
+```tsx
+import { parseDate, parseZonedDateTime } from "@internationalized/date";
+
+// Day granularity (default)
+<DateField
+  name="date"
+  defaultValue={parseDate("2025-02-03")}
+  granularity="day"
+  className="w-[256px]"
+>
+  <Label>Date</Label>
+  <DateField.Group>
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+  </DateField.Group>
+</DateField>
+
+// Hour granularity (includes time)
+<DateField
+  name="datetime"
+  defaultValue={parseZonedDateTime("2025-02-03T08:45:00[America/Los_Angeles]")}
+  granularity="hour"
+  className="w-[256px]"
+>
+  <Label>Date and Time</Label>
+  <DateField.Group>
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+  </DateField.Group>
+</DateField>
+```
+
+### Variants
+
+```tsx
+// Primary variant
+<DateField name="primary-date" className="w-[256px]">
+  <Label>Primary variant</Label>
+  <DateField.Group variant="primary">
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+  </DateField.Group>
+</DateField>
+
+// Secondary variant
+<DateField name="secondary-date" className="w-[256px]">
+  <Label>Secondary variant</Label>
+  <DateField.Group variant="secondary">
+    <DateField.Input>
+      {(segment) => <DateField.Segment segment={segment} />}
+    </DateField.Input>
+  </DateField.Group>
+</DateField>
+```
+
+### Form Example
+
+```tsx
+import { useState } from "react";
+import { today, getLocalTimeZone } from "@internationalized/date";
+
+const [value, setValue] = useState<DateValue | null>(null);
+const [isSubmitting, setIsSubmitting] = useState(false);
+const todayDate = today(getLocalTimeZone());
+const isInvalid = value !== null && value.compare(todayDate) < 0;
+
+const handleSubmit = (e: React.FormEvent) => {
+  e.preventDefault();
+  if (!value || isInvalid) return;
+  setIsSubmitting(true);
+  // Submit logic
+};
+
+<Form className="flex w-[280px] flex-col gap-4" onSubmit={handleSubmit}>
+  <DateField
+    isRequired
+    name="date"
+    value={value}
+    onChange={setValue}
+    isInvalid={isInvalid}
+    minValue={todayDate}
+    className="w-full"
+  >
+    <Label>Appointment date</Label>
+    <DateField.Group>
+      <DateField.Prefix>
+        <Icon className="size-4 text-muted" icon="gravity-ui:calendar" />
+      </DateField.Prefix>
+      <DateField.Input>
+        {(segment) => <DateField.Segment segment={segment} />}
+      </DateField.Input>
+    </DateField.Group>
+    {isInvalid ? (
+      <FieldError>Date must be today or in the future</FieldError>
+    ) : (
+      <Description>Enter a date from today onwards</Description>
+    )}
+  </DateField>
+  <Button
+    className="w-full"
+    type="submit"
+    isDisabled={!value || isInvalid}
+    isPending={isSubmitting}
+    variant="primary"
+  >
+    {isSubmitting ? "Submitting..." : "Submit"}
+  </Button>
+</Form>
+```
+
+## API Reference
+
+### DateField (Root)
+
+<ParamField path="name" type="string">
+  The name of the date field, used when submitting an HTML form.
+</ParamField>
+
+<ParamField path="value" type="DateValue | null">
+  The current value (controlled).
+</ParamField>
+
+<ParamField path="defaultValue" type="DateValue">
+  The default value (uncontrolled).
+</ParamField>
+
+<ParamField path="onChange" type="(value: DateValue | null) => void">
+  Handler called when the value changes.
+</ParamField>
+
+<ParamField path="minValue" type="DateValue">
+  The minimum allowed date that a user may enter.
+</ParamField>
+
+<ParamField path="maxValue" type="DateValue">
+  The maximum allowed date that a user may enter.
+</ParamField>
+
+<ParamField path="granularity" type="'day' | 'hour' | 'minute' | 'second'" default="'day'">
+  Determines the smallest unit that is displayed in the date field.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean">
+  Whether the date field is disabled.
+</ParamField>
+
+<ParamField path="isReadOnly" type="boolean">
+  Whether the date field is read-only.
+</ParamField>
+
+<ParamField path="isRequired" type="boolean">
+  Whether the date field is required.
+</ParamField>
+
+<ParamField path="isInvalid" type="boolean">
+  Whether the date field should display its invalid state.
+</ParamField>
+
+<ParamField path="fullWidth" type="boolean">
+  Whether the date field should take up the full width of its container.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the date field.
+</ParamField>
+
+### DateField.Group
+
+<ParamField path="variant" type="'primary' | 'secondary'">
+  The visual variant of the input group.
+</ParamField>
+
+<ParamField path="fullWidth" type="boolean">
+  Whether the input group should take up the full width of its container.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the group.
+</ParamField>
+
+### DateField.Input
+
+<ParamField path="children" type="(segment: DateSegment) => React.ReactNode" required>
+  Render function for each date segment.
+</ParamField>
+
+<ParamField path="slot" type="string">
+  Slot name for positioning within DateRangePicker ("start" or "end").
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the input.
+</ParamField>
+
+### DateField.Segment
+
+<ParamField path="segment" type="DateSegment" required>
+  The date segment to render.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the segment.
+</ParamField>
+
+### DateField.Prefix
+
+<ParamField path="children" type="React.ReactNode" required>
+  Content to display before the input.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the prefix.
+</ParamField>
+
+### DateField.Suffix
+
+<ParamField path="children" type="React.ReactNode" required>
+  Content to display after the input.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the suffix.
+</ParamField>
+
+## Composition
+
+DateField is designed to be composed with:
+
+- **Label** - For labeling the date field
+- **Description** - For helper text
+- **FieldError** - For validation error messages
+- **DatePicker** - Can be used inside DatePicker for date selection
+- **DateRangePicker** - Can be used inside DateRangePicker for date range selection
+
+## Accessibility
+
+- Uses React Aria Components for ARIA-compliant date field interactions
+- Keyboard navigation between date segments (Tab, arrow keys)
+- Screen reader announcements for segment types and values
+- Increment/decrement values with arrow keys or Page Up/Down
+- Proper ARIA labels and roles
+- Focus management between segments
+
+## Data Attributes
+
+The date field exposes data attributes for styling:
+
+- `[data-slot="date-field"]` - The root element
+- `[data-required]` - Applied when `isRequired` is true
+- `[data-disabled]` - Applied when disabled
+- `[data-invalid]` - Applied when invalid
+- `[data-placeholder]` - Applied to placeholder segments
+- `[data-focused]` - Applied to the focused segment

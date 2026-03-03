@@ -1,0 +1,179 @@
+---
+title: 'Input'
+description: 'A text input component for single-line text entry.'
+---
+
+## Installation
+
+```bash
+import { Input } from '@heroui/react';
+```
+
+## Usage
+
+### Basic
+
+Input is typically used within a TextField component:
+
+```jsx
+import { TextField, Label, Input } from '@heroui/react';
+
+export default function App() {
+  return (
+    <TextField name="email">
+      <Label>Email</Label>
+      <Input placeholder="john@example.com" />
+    </TextField>
+  );
+}
+```
+
+### Standalone Input
+
+You can also use Input standalone:
+
+```jsx
+import { Input } from '@heroui/react';
+
+<Input 
+  placeholder="Enter text..." 
+  aria-label="Text input"
+/>
+```
+
+### Input Types
+
+```jsx
+<TextField name="email" type="email">
+  <Label>Email</Label>
+  <Input placeholder="john@example.com" />
+</TextField>
+
+<TextField name="password" type="password">
+  <Label>Password</Label>
+  <Input placeholder="••••••••" />
+</TextField>
+
+<TextField name="age" type="number">
+  <Label>Age</Label>
+  <Input placeholder="18" />
+</TextField>
+```
+
+### Variants
+
+Input inherits the variant from its parent TextField context:
+
+```jsx
+<TextField variant="primary" name="name">
+  <Label>Name</Label>
+  <Input placeholder="John Doe" />
+</TextField>
+
+<TextField variant="secondary" name="email">
+  <Label>Email</Label>
+  <Input placeholder="john@example.com" />
+</TextField>
+```
+
+### Full Width
+
+```jsx
+<TextField fullWidth name="message">
+  <Label>Message</Label>
+  <Input placeholder="Type your message..." />
+</TextField>
+```
+
+## Props
+
+<ParamField path="variant" type="string">
+  The visual style variant. Inherited from TextField context if not specified.
+  
+  Options: `primary` | `secondary`
+</ParamField>
+
+<ParamField path="fullWidth" type="boolean" default="false">
+  Whether the input should take the full width of its container.
+</ParamField>
+
+<ParamField path="placeholder" type="string">
+  Placeholder text displayed when the input is empty.
+</ParamField>
+
+<ParamField path="value" type="string">
+  The controlled value of the input.
+</ParamField>
+
+<ParamField path="defaultValue" type="string">
+  The default value (uncontrolled).
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Whether the input is disabled.
+</ParamField>
+
+<ParamField path="readOnly" type="boolean" default="false">
+  Whether the input is read-only.
+</ParamField>
+
+<ParamField path="required" type="boolean" default="false">
+  Whether the input is required.
+</ParamField>
+
+<ParamField path="autoFocus" type="boolean" default="false">
+  Whether the input should receive focus on mount.
+</ParamField>
+
+<ParamField path="onChange" type="function">
+  Handler called when the input value changes.
+</ParamField>
+
+<ParamField path="onFocus" type="function">
+  Handler called when the input receives focus.
+</ParamField>
+
+<ParamField path="onBlur" type="function">
+  Handler called when the input loses focus.
+</ParamField>
+
+## Accessibility
+
+- Built on React Aria's `Input` component
+- When used standalone, always provide an `aria-label` or associated label
+- Supports all standard HTML input attributes
+- Keyboard navigation and focus management
+- Screen reader support
+
+## Examples
+
+### Controlled Input
+
+```jsx
+import { TextField, Label, Input } from '@heroui/react';
+import { useState } from 'react';
+
+function ControlledInput() {
+  const [value, setValue] = useState('');
+
+  return (
+    <TextField name="name" onChange={setValue}>
+      <Label>Name</Label>
+      <Input value={value} placeholder="John Doe" />
+      <p className="text-sm text-muted">Value: {value}</p>
+    </TextField>
+  );
+}
+```
+
+### With Custom Styling
+
+```jsx
+<TextField name="custom">
+  <Label>Custom Input</Label>
+  <Input 
+    className="bg-blue-50 border-blue-300" 
+    placeholder="Custom styled input" 
+  />
+</TextField>
+```

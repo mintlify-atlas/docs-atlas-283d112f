@@ -1,0 +1,583 @@
+---
+title: Migration Guide
+description: Comprehensive guide for migrating from HeroUI v2 to v3 with breaking changes and new features
+icon: arrow-right
+---
+
+HeroUI v3 is a major release with significant improvements in architecture, styling, and developer experience. This guide will help you migrate from v2 to v3 smoothly.
+
+## Overview of Changes
+
+HeroUI v3 introduces several foundational changes:
+
+- **Tailwind CSS v4** - Updated to Tailwind CSS v4 with new CSS-first architecture
+- **React 19+** - Built for React 19 with improved Server Components support
+- **Compound Components** - New composition pattern for maximum flexibility
+- **CSS-based Styling** - Migrated to CSS with BEM classes for better performance
+- **React Aria Components** - Built on React Aria Components primitives
+- **TypeScript 5.8+** - Enhanced type safety and better DX
+- **Beta Status** - v3 is currently in beta (v3.0.0-beta.8)
+
+## Prerequisites
+
+Before migrating, ensure your project meets these requirements:
+
+```json
+{
+  "dependencies": {
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0",
+    "tailwindcss": ">=4.0.0"
+  }
+}
+```
+
+## Installation
+
+### Step 1: Update Dependencies
+
+Remove v2 and install v3:
+
+```bash
+# Using npm
+npm uninstall @heroui/react
+npm install @heroui/react@beta @heroui/styles@beta react@19 react-dom@19 tailwindcss@4
+
+# Using pnpm
+pnpm remove @heroui/react
+pnpm add @heroui/react@beta @heroui/styles@beta react@19 react-dom@19 tailwindcss@4
+
+# Using yarn
+yarn remove @heroui/react
+yarn add @heroui/react@beta @heroui/styles@beta react@19 react-dom@19 tailwindcss@4
+```
+
+### Step 2: Update CSS Imports
+
+v3 uses a new CSS import structure:
+
+```css
+/* app/globals.css or src/index.css */
+
+/* v2 */
+@import '@heroui/react/styles.css';
+
+/* v3 */
+@import "tailwindcss";
+@import "@heroui/styles";
+```
+
+**Important:** Always import `tailwindcss` before `@heroui/styles`.
+
+### Step 3: Remove Tailwind Config (Optional)
+
+Tailwind CSS v4 uses CSS-based configuration. If you're using the default theme, you can remove `tailwind.config.js`:
+
+```bash
+rm tailwind.config.js
+```
+
+For custom themes, migrate your configuration to CSS:
+
+```css
+/* app/globals.css */
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #3b82f6;
+  --color-secondary: #8b5cf6;
+  /* Add custom theme tokens */
+}
+
+@import "@heroui/styles";
+```
+
+## Breaking Changes
+
+### 1. Component API Changes
+
+#### Compound Components Pattern
+
+v3 introduces a compound component pattern for better composition:
+
+```tsx
+// v2 - Single component with props
+import { Avatar } from '@heroui/react';
+
+<Avatar src="/avatar.jpg" fallback="JD" size="lg" />
+```
+
+```tsx
+// v3 - Compound components
+import { Avatar } from '@heroui/react';
+
+<Avatar size="lg">
+  <Avatar.Image src="/avatar.jpg" alt="User" />
+  <Avatar.Fallback>JD</Avatar.Fallback>
+</Avatar>
+```
+
+#### Accordion Changes
+
+```tsx
+// v2
+import { Accordion, AccordionItem } from '@heroui/react';
+
+<Accordion>
+  <AccordionItem title="Section 1" content="Content 1" />
+  <AccordionItem title="Section 2" content="Content 2" />
+</Accordion>
+```
+
+```tsx
+// v3
+import { Accordion } from '@heroui/react';
+
+<Accordion>
+  <Accordion.Item value="1">
+    <Accordion.Trigger>
+      Section 1
+      <Accordion.Indicator />
+    </Accordion.Trigger>
+    <Accordion.Panel>Content 1</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item value="2">
+    <Accordion.Trigger>
+      Section 2
+      <Accordion.Indicator />
+    </Accordion.Trigger>
+    <Accordion.Panel>Content 2</Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+### 2. Event Handler Changes
+
+v3 uses React Aria's event system:
+
+```tsx
+// v2
+<Button onClick={(e) => handleClick(e)}>Click</Button>
+
+// v3
+<Button onPress={(e) => handlePress(e)}>Click</Button>
+```
+
+**Event mapping:**
+- `onClick` → `onPress`
+- `onMouseEnter` → `onHoverStart`
+- `onMouseLeave` → `onHoverEnd`
+- `onFocus` → `onFocus` (unchanged)
+- `onBlur` → `onBlur` (unchanged)
+
+### 3. Styling Changes
+
+#### Class Names
+
+v3 uses BEM methodology for class names:
+
+```css
+/* v2 */
+.hero-button { }
+.hero-button-primary { }
+
+/* v3 */
+.button { }
+.button--primary { }
+.button__icon { }
+```
+
+#### CSS Variables
+
+```css
+/* v2 */
+:root {
+  --hero-primary: #3b82f6;
+  --hero-secondary: #8b5cf6;
+}
+
+/* v3 */
+:root {
+  --accent: 220 90% 56%;
+  --accent-hover: 220 90% 46%;
+  --button-bg: hsl(var(--accent));
+}
+```
+
+### 4. Import Changes
+
+#### Variant Functions
+
+```tsx
+// v2
+import { buttonStyles } from '@heroui/react';
+
+// v3 - Available from both packages
+import { buttonVariants } from '@heroui/react';
+// or
+import { buttonVariants } from '@heroui/styles';
+```
+
+#### TypeScript Types
+
+```tsx
+// v2
+import type { ButtonProps } from '@heroui/react';
+
+// v3 - More specific types
+import type {
+  ButtonProps,
+  ButtonRootProps,
+  ButtonVariants,
+} from '@heroui/react';
+```
+
+### 5. Removed Components
+
+Some v2 components have been removed or renamed:
+
+- `Card` → Use `Surface` or custom composition
+- `Container` → Use native HTML `<div>` with utilities
+- `Grid` → Use Tailwind grid utilities
+- `Spacer` → Use Tailwind spacing utilities
+
+### 6. Prop Renames
+
+| v2 Prop | v3 Prop | Components |
+|---------|---------|------------|
+| `color` | `variant` or `color` | Button (variant), Avatar (color) |
+| `disabled` | `isDisabled` | All interactive components |
+| `loading` | `isPending` | Button |
+| `fullWidth` | `fullWidth` | Unchanged |
+
+## Component Migration Examples
+
+### Button
+
+```tsx
+// v2
+import { Button } from '@heroui/react';
+
+<Button
+  color="primary"
+  size="lg"
+  disabled={isLoading}
+  onClick={handleClick}
+>
+  Click me
+</Button>
+```
+
+```tsx
+// v3
+import { Button } from '@heroui/react';
+
+<Button
+  variant="primary"
+  size="lg"
+  isDisabled={isLoading}
+  onPress={handlePress}
+>
+  Click me
+</Button>
+```
+
+### Avatar
+
+```tsx
+// v2
+import { Avatar } from '@heroui/react';
+
+<Avatar
+  src="/avatar.jpg"
+  alt="User"
+  fallback="JD"
+  size="lg"
+  color="primary"
+/>
+```
+
+```tsx
+// v3
+import { Avatar } from '@heroui/react';
+
+<Avatar size="lg" color="accent">
+  <Avatar.Image src="/avatar.jpg" alt="User" />
+  <Avatar.Fallback>JD</Avatar.Fallback>
+</Avatar>
+```
+
+### Menu/Dropdown
+
+```tsx
+// v2
+import { Menu, MenuItem } from '@heroui/react';
+
+<Menu>
+  <MenuItem key="new">New File</MenuItem>
+  <MenuItem key="copy">Copy</MenuItem>
+  <MenuItem key="delete" color="danger">Delete</MenuItem>
+</Menu>
+```
+
+```tsx
+// v3
+import { Menu } from '@heroui/react';
+
+<Menu>
+  <Menu.Item id="new">New File</Menu.Item>
+  <Menu.Item id="copy">Copy</Menu.Item>
+  <Menu.Item id="delete">Delete</Menu.Item>
+</Menu>
+```
+
+### TextField/Input
+
+```tsx
+// v2
+import { Input } from '@heroui/react';
+
+<Input
+  label="Email"
+  placeholder="Enter email"
+  type="email"
+  errorMessage="Invalid email"
+  isInvalid={hasError}
+/>
+```
+
+```tsx
+// v3
+import { TextField } from '@heroui/react';
+
+<TextField type="email" isInvalid={hasError}>
+  <TextField.Label>Email</TextField.Label>
+  <TextField.Input placeholder="Enter email" />
+  {hasError && <TextField.ErrorMessage>Invalid email</TextField.ErrorMessage>}
+</TextField>
+```
+
+## New Features in v3
+
+### 1. Framework-Agnostic Variants
+
+Variant functions from `@heroui/styles` can be used with any framework:
+
+```tsx
+import { buttonVariants } from '@heroui/styles';
+
+// Use with Vue, Svelte, or vanilla JS
+const className = buttonVariants({ variant: 'primary', size: 'lg' });
+```
+
+### 2. Polymorphic Styling
+
+Apply HeroUI styles to any element:
+
+```tsx
+import { buttonVariants } from '@heroui/styles';
+import Link from 'next/link';
+
+<Link
+  className={buttonVariants({ variant: 'primary' })}
+  href="/about"
+>
+  About
+</Link>
+```
+
+### 3. Enhanced TypeScript Support
+
+```tsx
+import { Button, type ButtonVariants } from '@heroui/react';
+import type { VariantProps } from 'tailwind-variants';
+
+// Better type inference and safety
+type MyButtonVariants = VariantProps<typeof buttonVariants>;
+```
+
+### 4. Server Components Support
+
+All HeroUI components work with React Server Components:
+
+```tsx
+// app/page.tsx (Server Component)
+import { Button, Avatar } from '@heroui/react';
+
+async function getUser() {
+  const res = await fetch('https://api.example.com/user');
+  return res.json();
+}
+
+export default async function Page() {
+  const user = await getUser();
+
+  return (
+    <div>
+      <Avatar>
+        <Avatar.Image src={user.avatar} alt={user.name} />
+        <Avatar.Fallback>{user.initials}</Avatar.Fallback>
+      </Avatar>
+      <Button>Edit Profile</Button>
+    </div>
+  );
+}
+```
+
+### 5. Improved Customization
+
+Better control over styling with BEM classes:
+
+```css
+@layer components {
+  .button--primary {
+    @apply bg-gradient-to-r from-purple-600 to-pink-600;
+  }
+
+  .button--custom {
+    @apply bg-orange-500 hover:bg-orange-600;
+  }
+}
+```
+
+## Migration Strategy
+
+### Gradual Migration
+
+You can run v2 and v3 side-by-side during migration:
+
+```tsx
+// Install both versions
+npm install @heroui/react@2 @heroui/react-v3@npm:@heroui/react@beta
+```
+
+```tsx
+// Use both in the same file
+import { Button as ButtonV2 } from '@heroui/react';
+import { Button as ButtonV3 } from '@heroui/react-v3';
+
+<ButtonV2 onClick={handleClick}>v2 Button</ButtonV2>
+<ButtonV3 onPress={handlePress}>v3 Button</ButtonV3>
+```
+
+### Automated Migration (Future)
+
+We're working on a codemod to automate common migration tasks:
+
+```bash
+# Coming soon
+npx @heroui/codemod migrate-to-v3
+```
+
+## Testing Your Migration
+
+1. **Update dependencies** and ensure the app builds
+2. **Test all interactive components** - Buttons, forms, menus
+3. **Verify styling** - Check all component variants and states
+4. **Test accessibility** - Screen readers, keyboard navigation
+5. **Performance check** - Bundle size, runtime performance
+6. **Browser testing** - Test on all target browsers
+
+## Common Issues and Solutions
+
+### Issue: "Cannot find module '@heroui/react'"
+
+**Solution:** Ensure you've installed both packages:
+
+```bash
+npm install @heroui/react@beta @heroui/styles@beta
+```
+
+### Issue: "Styles not loading"
+
+**Solution:** Check CSS import order:
+
+```css
+/* Correct order */
+@import "tailwindcss";
+@import "@heroui/styles";
+```
+
+### Issue: "onClick not working on Button"
+
+**Solution:** Use `onPress` instead:
+
+```tsx
+// v2
+<Button onClick={handleClick}>Click</Button>
+
+// v3
+<Button onPress={handlePress}>Click</Button>
+```
+
+### Issue: "Avatar fallback not showing"
+
+**Solution:** Use compound component pattern:
+
+```tsx
+// v2
+<Avatar src="/avatar.jpg" fallback="JD" />
+
+// v3
+<Avatar>
+  <Avatar.Image src="/avatar.jpg" alt="User" />
+  <Avatar.Fallback>JD</Avatar.Fallback>
+</Avatar>
+```
+
+### Issue: "TypeScript errors with event handlers"
+
+**Solution:** Import event types from HeroUI:
+
+```tsx
+import type { PressEvent } from '@heroui/react';
+
+function handlePress(e: PressEvent) {
+  console.log('Pressed', e);
+}
+```
+
+## Support and Resources
+
+- [HeroUI v3 Documentation](https://v3.heroui.com/docs)
+- [GitHub Discussions](https://github.com/heroui-inc/heroui/discussions)
+- [Discord Community](https://discord.gg/9b6yyZKmH4)
+- [Changelog](https://github.com/heroui-inc/heroui/blob/main/packages/react/CHANGELOG.md)
+- [Storybook](https://storybook-v3.heroui.com/)
+
+## Beta Notice
+
+HeroUI v3 is currently in beta (v3.0.0-beta.8). While it's approaching stable release:
+
+- **Use in production at your own risk**
+- **Breaking changes may still occur** before stable release
+- **Report bugs** on [GitHub Issues](https://github.com/heroui-inc/heroui/issues)
+- **Join the community** for migration support
+
+A prerelease warning will appear in the console:
+
+```
+================================================================================
+IMPORTANT!
+You are using a beta version [@heroui/react@v3.0.0-beta.8]
+This version may contain bugs and breaking changes.
+Use in production at your own risk!
+================================================================================
+```
+
+## Next Steps
+
+- Read the [TypeScript guide](/guides/typescript) for type-safe development
+- Learn about [Customization options](/guides/customization)
+- Explore [Server Components compatibility](/guides/server-components)
+- Browse updated [Component documentation](/components/button)
+- Check out [example projects](https://github.com/heroui-inc/heroui/tree/main/examples)
+
+## Feedback
+
+Your feedback helps us improve HeroUI v3. Please:
+
+- Report issues on [GitHub](https://github.com/heroui-inc/heroui/issues)
+- Share migration experiences in [Discussions](https://github.com/heroui-inc/heroui/discussions)
+- Join our [Discord community](https://discord.gg/9b6yyZKmH4)
+- Vote on features on the [Roadmap](https://herouiv3.featurebase.app/roadmap)

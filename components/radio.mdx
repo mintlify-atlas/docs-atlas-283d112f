@@ -1,0 +1,252 @@
+---
+title: 'Radio'
+description: 'A radio button component for single selections within a group.'
+---
+
+## Installation
+
+```bash
+import { Radio, RadioGroup, Label } from '@heroui/react';
+```
+
+## Usage
+
+### Basic
+
+Radio buttons are always used within a RadioGroup:
+
+```jsx
+import { RadioGroup, Radio, Label } from '@heroui/react';
+
+export default function App() {
+  return (
+    <RadioGroup name="plan">
+      <Label>Choose a plan</Label>
+      <div className="flex flex-col gap-2">
+        <Radio id="free" value="free">
+          <Radio.Control>
+            <Radio.Indicator />
+          </Radio.Control>
+          <Radio.Content>
+            <Label htmlFor="free">Free</Label>
+          </Radio.Content>
+        </Radio>
+        <Radio id="pro" value="pro">
+          <Radio.Control>
+            <Radio.Indicator />
+          </Radio.Control>
+          <Radio.Content>
+            <Label htmlFor="pro">Pro</Label>
+          </Radio.Content>
+        </Radio>
+      </div>
+    </RadioGroup>
+  );
+}
+```
+
+### With Description
+
+```jsx
+import { RadioGroup, Radio, Label, Description } from '@heroui/react';
+
+<RadioGroup name="plan">
+  <Label>Choose a plan</Label>
+  <div className="flex flex-col gap-3">
+    <Radio id="free" value="free">
+      <Radio.Control>
+        <Radio.Indicator />
+      </Radio.Control>
+      <Radio.Content>
+        <Label htmlFor="free">Free</Label>
+        <Description>Perfect for personal projects</Description>
+      </Radio.Content>
+    </Radio>
+    <Radio id="pro" value="pro">
+      <Radio.Control>
+        <Radio.Indicator />
+      </Radio.Control>
+      <Radio.Content>
+        <Label htmlFor="pro">Pro</Label>
+        <Description>For professional use</Description>
+      </Radio.Content>
+    </Radio>
+  </div>
+</RadioGroup>
+```
+
+### Custom Indicator
+
+```jsx
+<RadioGroup name="option">
+  <Label>Select option</Label>
+  <div className="flex gap-4">
+    <Radio id="option1" value="option1">
+      <Radio.Control>
+        <Radio.Indicator>
+          {({ isSelected }) => isSelected && (
+            <div className="w-2 h-2 rounded-full bg-current" />
+          )}
+        </Radio.Indicator>
+      </Radio.Control>
+      <Radio.Content>
+        <Label htmlFor="option1">Option 1</Label>
+      </Radio.Content>
+    </Radio>
+  </div>
+</RadioGroup>
+```
+
+### Disabled
+
+```jsx
+<RadioGroup name="disabled">
+  <Label>Options</Label>
+  <div className="flex flex-col gap-2">
+    <Radio id="enabled" value="enabled">
+      <Radio.Control>
+        <Radio.Indicator />
+      </Radio.Control>
+      <Radio.Content>
+        <Label htmlFor="enabled">Enabled option</Label>
+      </Radio.Content>
+    </Radio>
+    <Radio isDisabled id="disabled" value="disabled">
+      <Radio.Control>
+        <Radio.Indicator />
+      </Radio.Control>
+      <Radio.Content>
+        <Label htmlFor="disabled">Disabled option</Label>
+      </Radio.Content>
+    </Radio>
+  </div>
+</RadioGroup>
+```
+
+## Radio Parts
+
+### Radio (Root)
+
+The root radio button component.
+
+<ParamField path="value" type="string" required>
+  The value of the radio button.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean">
+  Whether the radio button is disabled.
+</ParamField>
+
+<ParamField path="name" type="string">
+  The name attribute (inherited from RadioGroup).
+</ParamField>
+
+### Radio.Control
+
+The visual radio control that contains the indicator.
+
+<ParamField path="className" type="string">
+  Custom CSS classes for the control.
+</ParamField>
+
+### Radio.Indicator
+
+The radio indicator (typically a dot).
+
+<ParamField path="children" type="ReactNode | function">
+  Custom indicator content. Can be a render function receiving radio state.
+</ParamField>
+
+### Radio.Content
+
+Container for label and description.
+
+<ParamField path="children" type="ReactNode">
+  The content (typically Label and Description components).
+</ParamField>
+
+## Accessibility
+
+- Built on React Aria's `Radio` component
+- Keyboard navigation with arrow keys to move between options
+- Space key to select the focused radio
+- Focus management with visible focus rings
+- Screen reader support with proper ARIA attributes
+- Only one radio can be selected at a time within a group
+- Always provide a label via the `Label` component or `aria-label`
+
+## Examples
+
+### Controlled Radio Group
+
+```jsx
+import { RadioGroup, Radio, Label } from '@heroui/react';
+import { useState } from 'react';
+
+function ControlledExample() {
+  const [selected, setSelected] = useState('free');
+
+  return (
+    <div className="flex flex-col gap-4">
+      <RadioGroup value={selected} onChange={setSelected} name="plan">
+        <Label>Choose a plan</Label>
+        <div className="flex flex-col gap-2">
+          <Radio id="free" value="free">
+            <Radio.Control>
+              <Radio.Indicator />
+            </Radio.Control>
+            <Radio.Content>
+              <Label htmlFor="free">Free</Label>
+            </Radio.Content>
+          </Radio>
+          <Radio id="pro" value="pro">
+            <Radio.Control>
+              <Radio.Indicator />
+            </Radio.Control>
+            <Radio.Content>
+              <Label htmlFor="pro">Pro</Label>
+            </Radio.Content>
+          </Radio>
+          <Radio id="enterprise" value="enterprise">
+            <Radio.Control>
+              <Radio.Indicator />
+            </Radio.Control>
+            <Radio.Content>
+              <Label htmlFor="enterprise">Enterprise</Label>
+            </Radio.Content>
+          </Radio>
+        </div>
+      </RadioGroup>
+      <p className="text-sm text-muted">
+        Selected plan: {selected}
+      </p>
+    </div>
+  );
+}
+```
+
+### Custom Styled Radios
+
+```jsx
+<RadioGroup name="color">
+  <Label>Choose a color</Label>
+  <div className="flex gap-4">
+    <Radio id="blue" value="blue">
+      <Radio.Control className="border-blue-500 data-[selected=true]:bg-blue-500">
+        <Radio.Indicator />
+      </Radio.Control>
+      <Radio.Content>
+        <Label htmlFor="blue">Blue</Label>
+      </Radio.Content>
+    </Radio>
+    <Radio id="red" value="red">
+      <Radio.Control className="border-red-500 data-[selected=true]:bg-red-500">
+        <Radio.Indicator />
+      </Radio.Control>
+      <Radio.Content>
+        <Label htmlFor="red">Red</Label>
+      </Radio.Content>
+    </Radio>
+  </div>
+</RadioGroup>
+```

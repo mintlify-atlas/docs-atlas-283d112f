@@ -1,0 +1,117 @@
+---
+title: Spinner
+description: Loading indicator with customizable colors and sizes.
+---
+
+## Import
+
+```tsx
+import { Spinner } from "@heroui/react/spinner";
+```
+
+## Usage
+
+A simple animated spinner to indicate loading states.
+
+<ComponentPreview name="spinner-demo" />
+
+```tsx
+import { Spinner } from "@heroui/react/spinner";
+
+export default function SpinnerDemo() {
+  return <Spinner />;
+}
+```
+
+## Sizes
+
+Spinners come in four sizes: small, medium, large, and extra large.
+
+<ComponentPreview name="spinner-sizes" />
+
+```tsx
+import { Spinner } from "@heroui/react/spinner";
+
+export default function SpinnerSizes() {
+  return (
+    <div className="flex items-center gap-8">
+      <Spinner size="sm" />
+      <Spinner size="md" />
+      <Spinner size="lg" />
+      <Spinner size="xl" />
+    </div>
+  );
+}
+```
+
+## Colors
+
+Customize the spinner color to match your design.
+
+<ComponentPreview name="spinner-colors" />
+
+```tsx
+import { Spinner } from "@heroui/react/spinner";
+
+export default function SpinnerColors() {
+  return (
+    <div className="flex items-center gap-8">
+      <Spinner color="accent" />
+      <Spinner color="current" />
+      <Spinner color="success" />
+      <Spinner color="warning" />
+      <Spinner color="danger" />
+    </div>
+  );
+}
+```
+
+## Loading States
+
+Use spinners to indicate loading states in buttons, cards, or full pages.
+
+<ComponentPreview name="spinner-loading" />
+
+```tsx
+import { Spinner } from "@heroui/react/spinner";
+import { Button } from "@heroui/react/button";
+
+export default function SpinnerLoading() {
+  const [isLoading, setIsLoading] = useState(false);
+
+  return (
+    <Button
+      disabled={isLoading}
+      onPress={() => {
+        setIsLoading(true);
+        setTimeout(() => setIsLoading(false), 2000);
+      }}
+    >
+      {isLoading && <Spinner size="sm" color="current" />}
+      {isLoading ? "Loading..." : "Click me"}
+    </Button>
+  );
+}
+```
+
+## API Reference
+
+### Spinner
+
+<ParamField path="size" type="'sm' | 'md' | 'lg' | 'xl'" default="md">
+  The size of the spinner.
+</ParamField>
+
+<ParamField path="color" type="'accent' | 'current' | 'danger' | 'success' | 'warning'" default="accent">
+  The color variant of the spinner. Use 'current' to inherit the text color from the parent.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the spinner.
+</ParamField>
+
+## Accessibility
+
+- The spinner includes `aria-hidden="true"` as it's a visual indicator
+- Always provide accompanying text or alternative indicators for screen readers
+- Consider using `aria-busy` or `aria-live` regions when showing loading states

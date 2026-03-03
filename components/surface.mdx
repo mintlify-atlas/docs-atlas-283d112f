@@ -1,0 +1,120 @@
+---
+title: 'Surface'
+description: 'A foundational container component for creating visual hierarchy with different background variants'
+icon: 'layer-group'
+---
+
+The Surface component provides a semantic container with different background variants to establish visual hierarchy in your application. It's used internally by components like Card to manage contrast and theming.
+
+## Import
+
+```tsx
+import { Surface } from '@heroui/react';
+```
+
+## Usage
+
+### Basic Surface
+
+```tsx
+<Surface className="rounded-3xl p-6">
+  <h3 className="text-base font-semibold">Surface Content</h3>
+  <p className="text-sm text-muted">
+    This is a surface with default styling.
+  </p>
+</Surface>
+```
+
+### Surface Variants
+
+The Surface component supports four visual variants for different levels of prominence:
+
+```tsx
+<Surface variant="transparent" className="rounded-3xl border p-6">
+  <h3>Transparent Surface</h3>
+  <p className="text-muted">No background color, useful for minimal styling</p>
+</Surface>
+
+<Surface variant="default" className="rounded-3xl p-6">
+  <h3>Default Surface</h3>
+  <p className="text-muted">Uses bg-surface styling</p>
+</Surface>
+
+<Surface variant="secondary" className="rounded-3xl p-6">
+  <h3>Secondary Surface</h3>
+  <p className="text-muted">Uses bg-surface-secondary for medium prominence</p>
+</Surface>
+
+<Surface variant="tertiary" className="rounded-3xl p-6">
+  <h3>Tertiary Surface</h3>
+  <p className="text-muted">Uses bg-surface-tertiary for higher prominence</p>
+</Surface>
+```
+
+### Surface with Form Elements
+
+```tsx
+<Surface variant="default" className="rounded-3xl p-6">
+  <h3 className="text-base font-semibold">Contact Form</h3>
+  <TextField name="email" type="email">
+    <Label>Email</Label>
+    <Input placeholder="john@example.com" />
+  </TextField>
+  <p className="text-sm text-muted">
+    Surface provides proper contrast for nested components
+  </p>
+</Surface>
+```
+
+## API Reference
+
+### Surface
+
+<ParamField path="variant" type="string" default="default">
+  The visual style of the surface.
+  
+  Options: `"transparent"` | `"default"` | `"secondary"` | `"tertiary"`
+  
+  - **transparent**: No background, minimal prominence
+  - **default**: Standard surface with bg-surface
+  - **secondary**: Medium prominence with bg-surface-secondary
+  - **tertiary**: Higher prominence with bg-surface-tertiary
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the surface container.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The content to render inside the surface.
+</ParamField>
+
+## Context Provider
+
+The Surface component provides context to child components, allowing them to adapt their styling based on the surface variant. This is particularly useful for maintaining proper contrast ratios.
+
+Components like Card use Surface internally to ensure nested components (like inputs and buttons) have appropriate "on-surface" colors.
+
+## Best Practices
+
+- Use `transparent` variant when you need a container without background styling
+- Use `default` variant for standard content areas
+- Use `secondary` variant to create visual separation from the default surface
+- Use `tertiary` variant for the most prominent content areas
+- Layer surfaces thoughtfully - avoid too many nested surface variants
+- Consider the contrast between surface variants and text colors
+
+## Accessibility
+
+The Surface component:
+
+- Uses semantic `<div>` elements with appropriate data attributes
+- Provides proper color contrast through the design system
+- Works with the theme system to ensure consistent styling
+- Includes `data-slot="surface"` for testing and styling purposes
+
+## Related Components
+
+- **Card** - Uses Surface internally to provide proper theming
+- **Modal** - Often uses Surface for the content area
+- **Popover** - Uses Surface for the popover container

@@ -1,0 +1,219 @@
+---
+title: Alert
+description: Display important messages and notifications with customizable status indicators.
+---
+
+## Import
+
+```tsx
+import * as Alert from "@heroui/react/alert";
+```
+
+## Usage
+
+The Alert component uses a compound pattern, allowing flexible composition of alert messages with indicators, titles, descriptions, and actions.
+
+<ComponentPreview name="alert-demo" />
+
+```tsx
+import * as Alert from "@heroui/react/alert";
+
+export default function AlertDemo() {
+  return (
+    <Alert.Root>
+      <Alert.Indicator />
+      <Alert.Content>
+        <Alert.Title>New features available</Alert.Title>
+        <Alert.Description>
+          Check out our latest updates including dark mode support and improved accessibility features.
+        </Alert.Description>
+      </Alert.Content>
+    </Alert.Root>
+  );
+}
+```
+
+## Status Variants
+
+Alerts support different status variants to convey meaning through color.
+
+<ComponentPreview name="alert-variants" />
+
+```tsx
+import * as Alert from "@heroui/react/alert";
+
+export default function AlertVariants() {
+  return (
+    <div className="grid gap-4">
+      {/* Default */}
+      <Alert.Root status="default">
+        <Alert.Indicator />
+        <Alert.Content>
+          <Alert.Title>Information</Alert.Title>
+          <Alert.Description>This is a default alert message.</Alert.Description>
+        </Alert.Content>
+      </Alert.Root>
+
+      {/* Accent */}
+      <Alert.Root status="accent">
+        <Alert.Indicator />
+        <Alert.Content>
+          <Alert.Title>Update available</Alert.Title>
+          <Alert.Description>A new version is available.</Alert.Description>
+        </Alert.Content>
+      </Alert.Root>
+
+      {/* Success */}
+      <Alert.Root status="success">
+        <Alert.Indicator />
+        <Alert.Content>
+          <Alert.Title>Success</Alert.Title>
+          <Alert.Description>Your changes have been saved.</Alert.Description>
+        </Alert.Content>
+      </Alert.Root>
+
+      {/* Warning */}
+      <Alert.Root status="warning">
+        <Alert.Indicator />
+        <Alert.Content>
+          <Alert.Title>Warning</Alert.Title>
+          <Alert.Description>Your storage is almost full.</Alert.Description>
+        </Alert.Content>
+      </Alert.Root>
+
+      {/* Danger */}
+      <Alert.Root status="danger">
+        <Alert.Indicator />
+        <Alert.Content>
+          <Alert.Title>Error</Alert.Title>
+          <Alert.Description>Unable to connect to server.</Alert.Description>
+        </Alert.Content>
+      </Alert.Root>
+    </div>
+  );
+}
+```
+
+## With Actions
+
+Add buttons or close actions to your alerts.
+
+<ComponentPreview name="alert-actions" />
+
+```tsx
+import * as Alert from "@heroui/react/alert";
+import { Button } from "@heroui/react/button";
+import { CloseButton } from "@heroui/react/close-button";
+
+export default function AlertWithActions() {
+  return (
+    <Alert.Root status="accent">
+      <Alert.Indicator />
+      <Alert.Content>
+        <Alert.Title>Update available</Alert.Title>
+        <Alert.Description>
+          A new version is available. Refresh to get the latest features.
+        </Alert.Description>
+      </Alert.Content>
+      <Button size="sm" variant="primary">
+        Refresh
+      </Button>
+    </Alert.Root>
+  );
+}
+```
+
+## Custom Indicator
+
+Replace the default icon with a custom indicator.
+
+<ComponentPreview name="alert-custom-indicator" />
+
+```tsx
+import * as Alert from "@heroui/react/alert";
+import { Spinner } from "@heroui/react/spinner";
+
+export default function AlertCustomIndicator() {
+  return (
+    <Alert.Root status="accent">
+      <Alert.Indicator>
+        <Spinner size="sm" />
+      </Alert.Indicator>
+      <Alert.Content>
+        <Alert.Title>Processing your request</Alert.Title>
+        <Alert.Description>
+          Please wait while we sync your data. This may take a few moments.
+        </Alert.Description>
+      </Alert.Content>
+    </Alert.Root>
+  );
+}
+```
+
+## API Reference
+
+### Alert.Root
+
+The root container for the alert component.
+
+<ParamField path="status" type="'default' | 'accent' | 'success' | 'warning' | 'danger'" default="default">
+  The visual status of the alert, which determines the color scheme and default icon.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the alert root.
+</ParamField>
+
+### Alert.Indicator
+
+Displays an icon indicator. Shows a default icon based on the status if no children are provided.
+
+<ParamField path="children" type="ReactNode">
+  Custom content to display as the indicator. If not provided, a default icon matching the status will be shown.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the indicator.
+</ParamField>
+
+### Alert.Content
+
+Container for the alert's main content area (title and description).
+
+<ParamField path="children" type="ReactNode">
+  The content to display, typically Alert.Title and Alert.Description components.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the content container.
+</ParamField>
+
+### Alert.Title
+
+Displays the alert title text.
+
+<ParamField path="children" type="ReactNode">
+  The title text to display.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the title.
+</ParamField>
+
+### Alert.Description
+
+Displays the alert description text.
+
+<ParamField path="children" type="ReactNode">
+  The description text to display.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the description.
+</ParamField>
+
+## Accessibility
+
+- Alert messages are announced to screen readers
+- Supports keyboard navigation for interactive elements
+- Color is not the only means of conveying information (icons and text provide context)

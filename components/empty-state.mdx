@@ -1,0 +1,126 @@
+---
+title: EmptyState
+description: EmptyState displays a message when there is no content to show.
+---
+
+## Installation
+
+```bash
+npm install @heroui/react
+```
+
+## Import
+
+```tsx
+import { EmptyState } from "@heroui/react";
+```
+
+## Usage
+
+### Basic
+
+```tsx
+<EmptyState>No results found</EmptyState>
+```
+
+### With Icon
+
+```tsx
+import { Icon } from "@iconify/react";
+
+<EmptyState className="flex flex-col items-center justify-center gap-4">
+  <Icon icon="gravity-ui:tray" className="size-6 text-muted" />
+  <span className="text-sm text-muted">No results found</span>
+</EmptyState>
+```
+
+### In Table
+
+Empty states are commonly used in tables to indicate no data.
+
+```tsx
+<Table>
+  <Table.ScrollContainer>
+    <Table.Content>
+      <Table.Header>
+        <Table.Column>Name</Table.Column>
+        <Table.Column>Email</Table.Column>
+      </Table.Header>
+      <Table.Body
+        renderEmptyState={() => (
+          <EmptyState className="flex h-full flex-col items-center justify-center gap-4">
+            <Icon icon="gravity-ui:tray" className="size-6 text-muted" />
+            <span className="text-sm text-muted">No results found</span>
+          </EmptyState>
+        )}
+      >
+        {[]}
+      </Table.Body>
+    </Table.Content>
+  </Table.ScrollContainer>
+</Table>
+```
+
+### With Action
+
+```tsx
+import { Button } from "@heroui/react";
+
+<EmptyState className="flex flex-col items-center justify-center gap-4">
+  <Icon icon="gravity-ui:folder-open" className="size-12 text-muted" />
+  <div className="flex flex-col items-center gap-2">
+    <h3 className="text-lg font-semibold">No projects yet</h3>
+    <p className="text-sm text-muted">Get started by creating your first project</p>
+  </div>
+  <Button variant="primary">
+    <Icon icon="gravity-ui:plus" />
+    Create Project
+  </Button>
+</EmptyState>
+```
+
+### Search Empty State
+
+```tsx
+<EmptyState className="flex flex-col items-center justify-center gap-4 py-12">
+  <Icon icon="gravity-ui:magnifier" className="size-10 text-muted" />
+  <div className="flex flex-col items-center gap-1">
+    <h3 className="font-medium">No results found</h3>
+    <p className="text-sm text-muted">Try adjusting your search to find what you're looking for</p>
+  </div>
+</EmptyState>
+```
+
+### Custom Styling
+
+```tsx
+<EmptyState className="min-h-[300px] flex flex-col items-center justify-center gap-4 rounded-lg border border-dashed border-muted bg-surface-secondary p-8">
+  <Icon icon="gravity-ui:cloud-arrow-up-in" className="size-16 text-muted" />
+  <div className="flex flex-col items-center gap-2">
+    <h3 className="text-xl font-semibold">Upload your files</h3>
+    <p className="text-sm text-muted">Drag and drop or click to browse</p>
+  </div>
+</EmptyState>
+```
+
+## API Reference
+
+### EmptyState
+
+The empty state component for displaying when there is no content.
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the empty state container.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The content to display in the empty state. Defaults to "No results found" if not provided.
+</ParamField>
+
+## Best Practices
+
+- **Be clear and concise**: Explain why the area is empty in simple terms
+- **Provide guidance**: When possible, suggest what the user can do next
+- **Use appropriate icons**: Choose icons that clearly represent the empty state context
+- **Consider the context**: Empty states for search results should differ from empty lists or first-time experiences
+- **Make it actionable**: Include a call-to-action button when there's a clear next step

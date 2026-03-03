@@ -1,0 +1,118 @@
+---
+title: "Label"
+description: "A text label component for form fields and other interactive elements."
+icon: "tag"
+---
+
+Label provides accessible labels for form fields and other inputs.
+
+## Import
+
+```tsx
+import { Label } from "@heroui/react";
+```
+
+## Usage
+
+### Basic Label
+
+```tsx
+<Label>Email address</Label>
+```
+
+### With Input
+
+```tsx
+<TextField>
+  <Label>Email</Label>
+  <Input placeholder="Enter your email" />
+</TextField>
+```
+
+### Required Field
+
+```tsx
+<Label isRequired>Email address</Label>
+```
+
+### Disabled State
+
+```tsx
+<Label isDisabled>Email address</Label>
+```
+
+### Invalid State
+
+```tsx
+<Label isInvalid>Email address</Label>
+```
+
+### With htmlFor
+
+```tsx
+<Label htmlFor="email">Email address</Label>
+<input id="email" type="email" />
+```
+
+### Composition Pattern
+
+Label is designed to be composed with other form components:
+
+```tsx
+{/* With Checkbox */}
+<div className="flex items-center gap-3">
+  <Checkbox id="terms">
+    <Checkbox.Indicator />
+  </Checkbox>
+  <Label htmlFor="terms">Accept terms and conditions</Label>
+</div>
+
+{/* With Radio */}
+<div className="flex items-center gap-3">
+  <Radio value="option1" id="option1" />
+  <Label htmlFor="option1">Option 1</Label>
+</div>
+
+{/* With Switch */}
+<div className="flex items-center gap-3">
+  <Switch id="notifications">
+    <Switch.Indicator />
+  </Switch>
+  <Label htmlFor="notifications">Enable notifications</Label>
+</div>
+```
+
+## API Reference
+
+### Label Props
+
+<ParamField path="isRequired" type="boolean" default="false">
+  Whether the field is required. Adds a visual indicator.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the field is disabled. Applies disabled styling.
+</ParamField>
+
+<ParamField path="isInvalid" type="boolean" default="false">
+  Whether the field is invalid. Applies error styling.
+</ParamField>
+
+<ParamField path="htmlFor" type="string">
+  The ID of the form element this label is associated with.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The label text content.
+</ParamField>
+
+## Accessibility
+
+- Uses native `<label>` element
+- Associates with form controls via `htmlFor` or React Aria context
+- Announces required state to screen readers
+- Supports all standard ARIA attributes

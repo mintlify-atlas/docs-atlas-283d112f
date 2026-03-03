@@ -1,0 +1,254 @@
+---
+title: "Fieldset"
+description: "A container component for grouping related form fields with a legend."
+icon: "table-cells"
+---
+
+Fieldset groups related form fields together with a legend and optional actions.
+
+## Import
+
+```tsx
+import { Fieldset } from "@heroui/react";
+```
+
+## Usage
+
+### Basic Fieldset
+
+```tsx
+<Fieldset>
+  <Fieldset.Legend>Profile Settings</Fieldset.Legend>
+  <Description>Update your profile information.</Description>
+  <Fieldset.Group>
+    <TextField isRequired name="name">
+      <Label>Name</Label>
+      <Input placeholder="John Doe" />
+      <FieldError />
+    </TextField>
+    <TextField isRequired name="email" type="email">
+      <Label>Email</Label>
+      <Input placeholder="john@example.com" />
+      <FieldError />
+    </TextField>
+  </Fieldset.Group>
+</Fieldset>
+```
+
+### With Actions
+
+```tsx
+<Fieldset>
+  <Fieldset.Legend>Profile Settings</Fieldset.Legend>
+  <Description>Update your profile information.</Description>
+  <Fieldset.Group>
+    <TextField isRequired name="name">
+      <Label>Name</Label>
+      <Input placeholder="John Doe" />
+      <FieldError />
+    </TextField>
+    <TextField isRequired name="email" type="email">
+      <Label>Email</Label>
+      <Input placeholder="john@example.com" />
+      <FieldError />
+    </TextField>
+  </Fieldset.Group>
+  <Fieldset.Actions>
+    <Button type="submit">
+      <Icon icon="gravity-ui:floppy-disk" />
+      Save changes
+    </Button>
+    <Button type="reset" variant="tertiary">
+      Cancel
+    </Button>
+  </Fieldset.Actions>
+</Fieldset>
+```
+
+### With TextArea
+
+```tsx
+<Fieldset>
+  <Fieldset.Legend>Contact Form</Fieldset.Legend>
+  <Fieldset.Group>
+    <TextField isRequired name="name">
+      <Label>Name</Label>
+      <Input placeholder="Your name" />
+      <FieldError />
+    </TextField>
+    <TextField isRequired name="email" type="email">
+      <Label>Email</Label>
+      <Input placeholder="your@email.com" />
+      <FieldError />
+    </TextField>
+    <TextField isRequired name="message">
+      <Label>Message</Label>
+      <TextArea placeholder="Your message..." />
+      <Description>Minimum 10 characters</Description>
+      <FieldError />
+    </TextField>
+  </Fieldset.Group>
+  <Fieldset.Actions>
+    <Button type="submit">Send Message</Button>
+  </Fieldset.Actions>
+</Fieldset>
+```
+
+### In a Form
+
+```tsx
+const onSubmit = (e) => {
+  e.preventDefault();
+  const formData = new FormData(e.currentTarget);
+  // Handle form submission
+};
+
+<Form onSubmit={onSubmit}>
+  <Fieldset className="w-96">
+    <Fieldset.Legend>Profile Settings</Fieldset.Legend>
+    <Description>Update your profile information.</Description>
+    <Fieldset.Group>
+      <TextField
+        isRequired
+        name="name"
+        validate={(value) => {
+          if (value.length < 3) {
+            return "Name must be at least 3 characters";
+          }
+          return null;
+        }}
+      >
+        <Label>Name</Label>
+        <Input placeholder="John Doe" />
+        <FieldError />
+      </TextField>
+      <TextField isRequired name="email" type="email">
+        <Label>Email</Label>
+        <Input placeholder="john@example.com" />
+        <FieldError />
+      </TextField>
+      <TextField
+        isRequired
+        name="bio"
+        validate={(value) => {
+          if (value.length < 10) {
+            return "Bio must be at least 10 characters";
+          }
+          return null;
+        }}
+      >
+        <Label>Bio</Label>
+        <TextArea placeholder="Tell us about yourself..." />
+        <Description>Minimum 10 characters</Description>
+        <FieldError />
+      </TextField>
+    </Fieldset.Group>
+    <Fieldset.Actions>
+      <Button type="submit">
+        <Icon icon="gravity-ui:floppy-disk" />
+        Save changes
+      </Button>
+      <Button type="reset" variant="tertiary">
+        Cancel
+      </Button>
+    </Fieldset.Actions>
+  </Fieldset>
+</Form>
+```
+
+### Multiple Fieldsets
+
+```tsx
+<Form>
+  <Fieldset>
+    <Fieldset.Legend>Personal Information</Fieldset.Legend>
+    <Fieldset.Group>
+      <TextField isRequired name="firstName">
+        <Label>First Name</Label>
+        <Input />
+        <FieldError />
+      </TextField>
+      <TextField isRequired name="lastName">
+        <Label>Last Name</Label>
+        <Input />
+        <FieldError />
+      </TextField>
+    </Fieldset.Group>
+  </Fieldset>
+
+  <Fieldset>
+    <Fieldset.Legend>Contact Details</Fieldset.Legend>
+    <Fieldset.Group>
+      <TextField isRequired name="email" type="email">
+        <Label>Email</Label>
+        <Input />
+        <FieldError />
+      </TextField>
+      <TextField name="phone">
+        <Label>Phone</Label>
+        <Input />
+      </TextField>
+    </Fieldset.Group>
+  </Fieldset>
+
+  <Fieldset.Actions>
+    <Button type="submit">Submit</Button>
+  </Fieldset.Actions>
+</Form>
+```
+
+## API Reference
+
+### Fieldset Props
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The fieldset content.
+</ParamField>
+
+Inherits all standard HTML fieldset attributes.
+
+### Fieldset.Legend Props
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The legend text content.
+</ParamField>
+
+### Fieldset.Group Props
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The form fields to group.
+</ParamField>
+
+Standard HTML div props.
+
+### Fieldset.Actions Props
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Action buttons (typically Submit and Cancel).
+</ParamField>
+
+Standard HTML div props.
+
+## Accessibility
+
+- Uses native `<fieldset>` and `<legend>` elements
+- Groups related form controls semantically
+- Legend is announced by screen readers
+- Supports disabled state propagation
+- Maintains proper document structure

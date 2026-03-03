@@ -1,0 +1,304 @@
+---
+title: 'Tag'
+description: 'Display categorization, labels, or metadata with removable tags'
+---
+
+## Overview
+
+Tag is a compound component for displaying categorization, labels, or metadata. Tags can be interactive, selectable, and removable, making them ideal for filtering, categorization, and multi-select interfaces.
+
+## Import
+
+```tsx
+import { Tag, TagGroup } from '@heroui/react';
+```
+
+## Usage
+
+### Basic Tag
+
+```tsx
+<TagGroup aria-label="Tags" selectionMode="single">
+  <TagGroup.List>
+    <Tag>News</Tag>
+    <Tag>Travel</Tag>
+    <Tag>Gaming</Tag>
+  </TagGroup.List>
+</TagGroup>
+```
+
+<Note>
+  Tags should always be used within a `TagGroup` component, which provides selection management and accessibility features.
+</Note>
+
+### With Icons
+
+```tsx
+import { Icon } from '@iconify/react';
+
+<TagGroup aria-label="Categories" selectionMode="single">
+  <TagGroup.List>
+    <Tag>
+      <Icon icon="gravity-ui:square-article" />
+      News
+    </Tag>
+    <Tag>
+      <Icon icon="gravity-ui:planet-earth" />
+      Travel
+    </Tag>
+    <Tag>
+      <Icon icon="gravity-ui:rocket" />
+      Gaming
+    </Tag>
+  </TagGroup.List>
+</TagGroup>
+```
+
+### With Avatars
+
+```tsx
+<TagGroup aria-label="Users" selectionMode="single">
+  <TagGroup.List>
+    <Tag>
+      <Avatar className="size-4">
+        <Avatar.Image src="/avatars/user1.jpg" />
+        <Avatar.Fallback>F</Avatar.Fallback>
+      </Avatar>
+      Fred
+    </Tag>
+    <Tag>
+      <Avatar className="size-4">
+        <Avatar.Image src="/avatars/user2.jpg" />
+        <Avatar.Fallback>M</Avatar.Fallback>
+      </Avatar>
+      Michael
+    </Tag>
+  </TagGroup.List>
+</TagGroup>
+```
+
+### Removable Tags
+
+Tags can be removed when the `onRemove` handler is provided to the TagGroup:
+
+```tsx
+import { useState } from 'react';
+
+function RemovableTags() {
+  const [tags, setTags] = useState([
+    { id: 'news', name: 'News' },
+    { id: 'travel', name: 'Travel' },
+    { id: 'gaming', name: 'Gaming' },
+  ]);
+
+  const onRemove = (keys: Set<Key>) => {
+    setTags(tags.filter(tag => !keys.has(tag.id)));
+  };
+
+  return (
+    <TagGroup selectionMode="single" onRemove={onRemove}>
+      <Label>Categories</Label>
+      <TagGroup.List items={tags}>
+        {(tag) => <Tag id={tag.id}>{tag.name}</Tag>}
+      </TagGroup.List>
+    </TagGroup>
+  );
+}
+```
+
+### Custom Remove Button
+
+Customize the remove button icon using compound components:
+
+```tsx
+<TagGroup selectionMode="single" onRemove={onRemove}>
+  <TagGroup.List items={tags}>
+    {(tag) => (
+      <Tag id={tag.id}>
+        {tag.name}
+        <Tag.RemoveButton>
+          <Icon icon="gravity-ui:circle-xmark-fill" />
+        </Tag.RemoveButton>
+      </Tag>
+    )}
+  </TagGroup.List>
+</TagGroup>
+```
+
+Or using render props:
+
+```tsx
+<TagGroup selectionMode="single" onRemove={onRemove}>
+  <TagGroup.List items={tags}>
+    {(tag) => (
+      <Tag id={tag.id}>
+        {(renderProps) => (
+          <>
+            {tag.name}
+            {renderProps.allowsRemoving && (
+              <Tag.RemoveButton>
+                <Icon icon="gravity-ui:circle-xmark-fill" />
+              </Tag.RemoveButton>
+            )}
+          </>
+        )}
+      </Tag>
+    )}
+  </TagGroup.List>
+</TagGroup>
+```
+
+### Disabled Tags
+
+```tsx
+<TagGroup selectionMode="single">
+  <TagGroup.List>
+    <Tag>Active</Tag>
+    <Tag isDisabled>Disabled</Tag>
+    <Tag>Active</Tag>
+  </TagGroup.List>
+</TagGroup>
+```
+
+## API Reference
+
+### Tag Props
+
+<ParamField path="id" type="Key">
+  Unique identifier for the tag. Required when using dynamic collections.
+</ParamField>
+
+<ParamField path="textValue" type="string">
+  Text representation of the tag for accessibility. Auto-detected from string children.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the tag is disabled and cannot be selected or removed.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the tag.
+</ParamField>
+
+<ParamField path="children" type="React.ReactNode | (renderProps: TagRenderProps) => React.ReactNode">
+  Tag content. Can be a static node or a render function receiving render props.
+</ParamField>
+
+### Tag.RemoveButton Props
+
+<ParamField path="children" type="React.ReactNode">
+  Custom icon or content for the remove button. Defaults to a close icon.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the remove button.
+</ParamField>
+
+<ParamField path="onPress" type="(e: PressEvent) => void">
+  Handler called when the remove button is pressed. Usually managed by TagGroup's `onRemove`.
+</ParamField>
+
+### Tag Render Props
+
+When using a render function for children, you receive these props:
+
+```typescript
+interface TagRenderProps {
+  isHovered: boolean;
+  isPressed: boolean;
+  isSelected: boolean;
+  isFocused: boolean;
+  isFocusVisible: boolean;
+  isDisabled: boolean;
+  allowsRemoving: boolean;
+  selectionMode: 'none' | 'single' | 'multiple';
+}
+```
+
+## Size Variants
+
+Tag sizes are controlled by the parent TagGroup:
+
+```tsx
+<TagGroup size="sm" selectionMode="single">
+  <TagGroup.List>
+    <Tag>Small</Tag>
+  </TagGroup.List>
+</TagGroup>
+
+<TagGroup size="md" selectionMode="single">
+  <TagGroup.List>
+    <Tag>Medium</Tag>
+  </TagGroup.List>
+</TagGroup>
+
+<TagGroup size="lg" selectionMode="single">
+  <TagGroup.List>
+    <Tag>Large</Tag>
+  </TagGroup.List>
+</TagGroup>
+```
+
+## Visual Variants
+
+Tag visual styles are controlled by the parent TagGroup:
+
+```tsx
+<TagGroup variant="default" selectionMode="single">
+  <TagGroup.List>
+    <Tag>Default</Tag>
+  </TagGroup.List>
+</TagGroup>
+
+<TagGroup variant="surface" selectionMode="single">
+  <TagGroup.List>
+    <Tag>Surface</Tag>
+  </TagGroup.List>
+</TagGroup>
+```
+
+## Accessibility
+
+- Built on React Aria's Tag component with full ARIA support
+- Keyboard navigation (Arrow keys to move between tags)
+- Selection with Space/Enter keys
+- Removal with Delete/Backspace keys (when `allowsRemoving` is true)
+- Focus management and focus visible states
+- Screen reader announcements for selection and removal
+- Auto-detected `textValue` from string children for accessibility
+
+## Best Practices
+
+<Tip>
+  Use icons or avatars at the start of tags to provide visual context. Keep tag text concise for better scannability.
+</Tip>
+
+<Note>
+  When using dynamic tag lists with the `items` prop, always provide a unique `id` for each tag to ensure proper keyboard navigation and selection behavior.
+</Note>
+
+<Warning>
+  Don't use too many tags at once. Consider pagination, filtering, or "show more" patterns for large tag collections.
+</Warning>
+
+## Styling
+
+Tags use CSS classes that can be customized:
+
+```css
+.tag {
+  /* Base tag styles */
+}
+
+.tag--sm, .tag--md, .tag--lg {
+  /* Size variants */
+}
+
+.tag--default, .tag--surface {
+  /* Visual variants */
+}
+
+.tag__remove-button {
+  /* Remove button styles */
+}
+```

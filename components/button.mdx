@@ -1,0 +1,205 @@
+---
+title: 'Button'
+description: 'A clickable button component for user interactions with multiple variants and sizes.'
+---
+
+## Installation
+
+```bash
+import { Button } from '@heroui/react';
+```
+
+## Usage
+
+### Basic
+
+```jsx
+import { Button } from '@heroui/react';
+
+export default function App() {
+  return <Button>Click me</Button>;
+}
+```
+
+### Variants
+
+Buttons come in multiple variants for different use cases:
+
+```jsx
+<Button variant="primary">Primary</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="tertiary">Tertiary</Button>
+<Button variant="outline">Outline</Button>
+<Button variant="ghost">Ghost</Button>
+<Button variant="danger">Danger</Button>
+<Button variant="danger-soft">Danger Soft</Button>
+```
+
+### Sizes
+
+Buttons are available in three sizes:
+
+```jsx
+<Button size="sm">Small</Button>
+<Button size="md">Medium</Button>
+<Button size="lg">Large</Button>
+```
+
+### With Icons
+
+```jsx
+import { Icon } from '@iconify/react';
+
+<Button>
+  <Icon icon="gravity-ui:plus" />
+  Add Item
+</Button>
+```
+
+### Icon Only
+
+```jsx
+import { Icon } from '@iconify/react';
+
+<Button isIconOnly variant="tertiary">
+  <Icon icon="gravity-ui:ellipsis" />
+</Button>
+```
+
+### Full Width
+
+```jsx
+<Button fullWidth>Full Width Button</Button>
+```
+
+### Disabled
+
+```jsx
+<Button isDisabled>Disabled</Button>
+```
+
+### Loading State
+
+```jsx
+import { Spinner } from '@heroui/react';
+
+<Button isPending>
+  <Spinner color="current" size="sm" />
+  Loading
+</Button>
+```
+
+### As Link
+
+You can use the `buttonVariants` helper to style anchor tags:
+
+```jsx
+import { buttonVariants } from '@heroui/react';
+
+<a 
+  href="https://example.com"
+  className={buttonVariants({ variant: 'primary' })}
+>
+  Link Button
+</a>
+```
+
+## Props
+
+<ParamField path="variant" type="string" default="primary">
+  The visual style of the button.
+  
+  Options: `primary` | `secondary` | `tertiary` | `outline` | `ghost` | `danger` | `danger-soft`
+</ParamField>
+
+<ParamField path="size" type="string" default="md">
+  The size of the button.
+  
+  Options: `sm` | `md` | `lg`
+</ParamField>
+
+<ParamField path="fullWidth" type="boolean" default="false">
+  Whether the button should take the full width of its container.
+</ParamField>
+
+<ParamField path="isIconOnly" type="boolean" default="false">
+  Whether the button contains only an icon (applies square aspect ratio).
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the button is disabled.
+</ParamField>
+
+<ParamField path="isPending" type="boolean" default="false">
+  Whether the button is in a pending/loading state.
+</ParamField>
+
+<ParamField path="onPress" type="function">
+  Handler called when the button is pressed.
+</ParamField>
+
+<ParamField path="type" type="string" default="button">
+  The button type attribute.
+  
+  Options: `button` | `submit` | `reset`
+</ParamField>
+
+## Accessibility
+
+- Built on React Aria's `Button` component for full accessibility support
+- Keyboard navigation with Enter and Space keys
+- Focus management with visible focus rings
+- Screen reader support with proper ARIA attributes
+- When using `isIconOnly`, ensure to provide an `aria-label`
+
+## Examples
+
+### With Loading State
+
+```jsx
+import { Button, Spinner } from '@heroui/react';
+import { Icon } from '@iconify/react';
+import { useState } from 'react';
+
+function UploadButton() {
+  const [isLoading, setLoading] = useState(false);
+
+  const handlePress = () => {
+    setLoading(true);
+    setTimeout(() => setLoading(false), 3000);
+  };
+
+  return (
+    <Button isPending={isLoading} onPress={handlePress}>
+      {({ isPending }) => (
+        <>
+          {isPending ? (
+            <Spinner color="current" size="sm" />
+          ) : (
+            <Icon icon="gravity-ui:paperclip" />
+          )}
+          {isLoading ? 'Uploading...' : 'Upload File'}
+        </>
+      )}
+    </Button>
+  );
+}
+```
+
+### Social Login Buttons
+
+```jsx
+import { Button } from '@heroui/react';
+import { Icon } from '@iconify/react';
+
+<div className="flex flex-col gap-3">
+  <Button variant="tertiary">
+    <Icon icon="devicon:google" />
+    Sign in with Google
+  </Button>
+  <Button variant="tertiary">
+    <Icon icon="mdi:github" />
+    Sign in with GitHub
+  </Button>
+</div>
+```

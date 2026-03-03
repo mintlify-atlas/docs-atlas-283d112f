@@ -1,0 +1,113 @@
+---
+title: focusRingClasses
+description: Pre-configured CSS class string for consistent focus ring styling
+---
+
+## Overview
+
+`focusRingClasses` is a utility constant that provides a standardized focus ring implementation following accessibility best practices. It ensures consistent focus indicators across all interactive components.
+
+## Import
+
+```tsx
+import { focusRingClasses } from "@heroui/react";
+```
+
+## Value
+
+```typescript
+const focusRingClasses: string =
+  "focus-visible:ring-focus focus-visible:ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2";
+```
+
+## CSS Classes Included
+
+- `focus-visible:outline-none` - Removes default browser outline
+- `focus-visible:ring-2` - Adds a 2px ring
+- `focus-visible:ring-focus` - Uses the focus color token
+- `focus-visible:ring-offset-2` - Adds 2px offset from element
+- `focus-visible:ring-offset-background` - Sets offset color to background
+
+## Usage
+
+### Basic Usage
+
+```tsx
+import { focusRingClasses } from "@heroui/react";
+
+const CustomButton = () => (
+  <button className={`px-4 py-2 rounded ${focusRingClasses}`}>
+    Click me
+  </button>
+);
+```
+
+### With Tailwind Variants
+
+```tsx
+import { tv } from "tailwind-variants";
+import { focusRingClasses } from "@heroui/react";
+
+const buttonVariants = tv({
+  base: [
+    "inline-flex items-center justify-center",
+    "rounded-lg px-4 py-2",
+    focusRingClasses,
+  ],
+  variants: {
+    variant: {
+      primary: "bg-blue-500 text-white",
+      secondary: "bg-gray-200 text-gray-900",
+    },
+  },
+});
+```
+
+### In Component Styles
+
+```tsx
+import { focusRingClasses } from "@heroui/react";
+
+export const linkVariants = tv({
+  base: [
+    "inline-flex items-center gap-1",
+    "text-blue-600 underline-offset-4",
+    "hover:underline",
+    focusRingClasses,
+  ],
+});
+```
+
+### Re-exported from Styles
+
+The utility is also available from the styles package:
+
+```tsx
+import { focusRingClasses } from "@heroui/styles";
+```
+
+## Accessibility
+
+This utility uses `:focus-visible` instead of `:focus` to:
+
+- Show focus rings only when keyboard navigation is detected
+- Hide focus rings when clicking with a mouse
+- Improve user experience while maintaining accessibility
+
+## Design Tokens
+
+The classes reference these CSS custom properties:
+
+- `--focus` - The focus ring color (typically an accent color)
+- `--background` - The background color for the offset
+
+These tokens can be customized in your theme configuration.
+
+## Browser Support
+
+The `:focus-visible` pseudo-class is supported in all modern browsers. For older browsers, Tailwind CSS includes a polyfill.
+
+## Related
+
+- [disabledClasses](/api/disabled-classes) - For disabled state styling
+- [CSS Variables](/api/css-variables) - Design token reference

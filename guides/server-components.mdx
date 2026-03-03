@@ -1,0 +1,648 @@
+---
+title: React Server Components
+description: Using HeroUI with React Server Components in Next.js App Router and other RSC frameworks
+icon: server
+---
+
+HeroUI v3 is designed to work seamlessly with React Server Components (RSC) while providing interactive client components when needed. This guide covers patterns, best practices, and optimizations for using HeroUI in server-first React applications.
+
+## Server Components by Default
+
+React Server Components allow you to render components on the server, reducing JavaScript bundle size and improving initial page load performance. HeroUI embraces this pattern while providing clear boundaries between server and client components.
+
+### Why Server Components?
+
+- **Reduced bundle size** - Server components don't ship JavaScript to the client
+- **Faster initial load** - HTML is rendered on the server and streamed to the client
+- **Direct data access** - Fetch data directly in components without client-side requests
+- **SEO benefits** - Content is available immediately for crawlers
+- **Better performance** - Less JavaScript means faster Time to Interactive (TTI)
+
+## Client Components with "use client"
+
+All HeroUI interactive components include the `"use client"` directive at the top of their files, marking them as Client Components. This is required because they use:
+
+- React hooks (`useState`, `useEffect`, `useContext`)
+- Event handlers (`onClick`, `onPress`, `onChange`)
+- Browser APIs (DOM manipulation, resize observers)
+- Interactive state (hover, focus, press states)
+
+```tsx
+// HeroUI components are already client components
+import { Button, Avatar, Menu } from '@heroui/react';
+
+// You can use them directly in Server Components
+export default function ServerPage() {
+  return (
+    <div>
+      <h1>Server Rendered Page</h1>
+      <Button>Click me</Button> {/* This is a client component */}
+    </div>
+  );
+}
+```
+
+## Server Component Patterns
+
+### Server Components for Layout and Data
+
+Use Server Components for layouts, static content, and data fetching:
+
+```tsx
+// app/dashboard/page.tsx (Server Component)
+import { Avatar, Button } from '@heroui/react';
+
+// This function runs on the server
+async function getUser() {
+  const res = await fetch('https://api.example.com/user', {
+    cache: 'no-store',
+  });
+  return res.json();
+}
+
+export default async function DashboardPage() {
+  const user = await getUser();
+
+  return (
+    <div>
+      <h1>Welcome, {user.name}</h1>
+      <Avatar>
+        <Avatar.Image src={user.avatar} alt={user.name} />
+        <Avatar.Fallback>{user.initials}</Avatar.Fallback>
+      </Avatar>
+      <Button>Edit Profile</Button>
+    </div>
+  );
+}
+```
+
+### Mixing Server and Client Components
+
+Server Components can render Client Components, but Client Components cannot render Server Components. Follow this pattern:
+
+```tsx
+// app/blog/[slug]/page.tsx (Server Component)
+import { CommentForm } from './comment-form'; // Client Component
+import { formatDate } from '@/lib/utils';
+
+async function getPost(slug: string) {
+  const res = await fetch(`https://api.example.com/posts/${slug}`);
+  return res.json();
+}
+
+export default async function BlogPost({ params }: { params: { slug: string } }) {
+  const post = await getPost(params.slug);
+
+  return (
+    <article>
+      <h1>{post.title}</h1>
+      <p className="text-sm text-gray-500">{formatDate(post.date)}</p>
+      <div dangerouslySetInnerHTML={{ __html: post.content }} />
+      
+      {/* Client component for interactivity */}
+      <CommentForm postId={post.id} />
+    </article>
+  );
+}
+```
+
+```tsx
+// app/blog/[slug]/comment-form.tsx (Client Component)
+'use client';
+
+import { useState } from 'react';
+import { Button, TextField } from '@heroui/react';
+
+interface CommentFormProps {
+  postId: string;
+}
+
+export function CommentForm({ postId }: CommentFormProps) {
+  const [comment, setComment] = useState('');
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await fetch('/api/comments', {
+      method: 'POST',
+      body: JSON.stringify({ postId, comment }),
+    });
+    setComment('');
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <TextField value={comment} onChange={setComment}>
+        <TextField.Label>Add a comment</TextField.Label>
+        <TextField.Input placeholder="Share your thoughts..." />
+      </TextField>
+      <Button type="submit">Post Comment</Button>
+    </form>
+  );
+}
+```
+
+## Data Fetching Patterns
+
+### Server-Side Data Fetching
+
+Fetch data in Server Components and pass it to Client Components as props:
+
+```tsx
+// app/users/page.tsx (Server Component)
+import { UserList } from './user-list'; // Client Component
+
+async function getUsers() {
+  const res = await fetch('https://api.example.com/users', {
+    next: { revalidate: 60 }, // Revalidate every 60 seconds
+  });
+  return res.json();
+}
+
+export default async function UsersPage() {
+  const users = await getUsers();
+
+  return (
+    <div>
+      <h1>Users</h1>
+      <UserList users={users} />
+    </div>
+  );
+}
+```
+
+```tsx
+// app/users/user-list.tsx (Client Component)
+'use client';
+
+import { Avatar } from '@heroui/react';
+import type { Key } from '@heroui/react';
+
+interface User {
+  id: string;
+  name: string;
+  avatar: string;
+}
+
+interface UserListProps {
+  users: User[];
+}
+
+export function UserList({ users }: UserListProps) {
+  const handleUserClick = (key: Key) => {
+    console.log('User clicked:', key);
+  };
+
+  return (
+    <div>
+      {users.map((user) => (
+        <div key={user.id} onClick={() => handleUserClick(user.id)}>
+          <Avatar>
+            <Avatar.Image src={user.avatar} alt={user.name} />
+            <Avatar.Fallback>{user.name[0]}</Avatar.Fallback>
+          </Avatar>
+          <span>{user.name}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+```
+
+### Streaming with Suspense
+
+Use React Suspense to stream content and show loading states:
+
+```tsx
+// app/dashboard/page.tsx
+import { Suspense } from 'react';
+import { Spinner } from '@heroui/react';
+import { UserStats } from './user-stats';
+import { RecentActivity } from './recent-activity';
+
+export default function Dashboard() {
+  return (
+    <div>
+      <h1>Dashboard</h1>
+      
+      {/* Stream components independently */}
+      <Suspense fallback={<Spinner />}>
+        <UserStats />
+      </Suspense>
+      
+      <Suspense fallback={<Spinner />}>
+        <RecentActivity />
+      </Suspense>
+    </div>
+  );
+}
+```
+
+```tsx
+// app/dashboard/user-stats.tsx (Server Component)
+async function getStats() {
+  const res = await fetch('https://api.example.com/stats');
+  return res.json();
+}
+
+export async function UserStats() {
+  const stats = await getStats();
+
+  return (
+    <div>
+      <h2>Your Stats</h2>
+      <p>Posts: {stats.posts}</p>
+      <p>Followers: {stats.followers}</p>
+    </div>
+  );
+}
+```
+
+## Optimizing Client Boundaries
+
+### Keep Client Components Small
+
+Move the `"use client"` directive as deep as possible in the component tree:
+
+```tsx
+// ❌ Entire page becomes a client component
+'use client';
+
+import { useState } from 'react';
+import { Button } from '@heroui/react';
+
+export default function Page() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <h1>My Page</h1>
+      <p>Static content</p>
+      <Button onPress={() => setCount(count + 1)}>
+        Count: {count}
+      </Button>
+    </div>
+  );
+}
+```
+
+```tsx
+// ✅ Only the counter is a client component
+// app/page.tsx (Server Component)
+import { Counter } from './counter';
+
+export default function Page() {
+  return (
+    <div>
+      <h1>My Page</h1>
+      <p>Static content</p>
+      <Counter />
+    </div>
+  );
+}
+```
+
+```tsx
+// app/counter.tsx (Client Component)
+'use client';
+
+import { useState } from 'react';
+import { Button } from '@heroui/react';
+
+export function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <Button onPress={() => setCount(count + 1)}>
+      Count: {count}
+    </Button>
+  );
+}
+```
+
+### Composition Pattern
+
+Pass Server Components as children to Client Components:
+
+```tsx
+// app/page.tsx (Server Component)
+import { ClientWrapper } from './client-wrapper';
+import { ServerContent } from './server-content';
+
+export default function Page() {
+  return (
+    <ClientWrapper>
+      <ServerContent />
+    </ClientWrapper>
+  );
+}
+```
+
+```tsx
+// app/client-wrapper.tsx (Client Component)
+'use client';
+
+import { useState } from 'react';
+import { Tabs } from '@heroui/react';
+
+export function ClientWrapper({ children }: { children: React.ReactNode }) {
+  const [tab, setTab] = useState('content');
+
+  return (
+    <Tabs selectedKey={tab} onSelectionChange={setTab}>
+      <Tabs.List>
+        <Tabs.Tab id="content">Content</Tabs.Tab>
+        <Tabs.Tab id="settings">Settings</Tabs.Tab>
+      </Tabs.List>
+      <Tabs.Panel id="content">
+        {children} {/* Server Component rendered here */}
+      </Tabs.Panel>
+      <Tabs.Panel id="settings">
+        <p>Settings panel</p>
+      </Tabs.Panel>
+    </Tabs>
+  );
+}
+```
+
+## Server Actions Integration
+
+Use Server Actions with HeroUI form components:
+
+```tsx
+// app/actions.ts
+'use server';
+
+import { revalidatePath } from 'next/cache';
+
+export async function createPost(formData: FormData) {
+  const title = formData.get('title') as string;
+  const content = formData.get('content') as string;
+
+  await fetch('https://api.example.com/posts', {
+    method: 'POST',
+    body: JSON.stringify({ title, content }),
+  });
+
+  revalidatePath('/posts');
+}
+```
+
+```tsx
+// app/posts/new/page.tsx (Server Component)
+import { Button, TextField } from '@heroui/react';
+import { createPost } from '@/app/actions';
+
+export default function NewPostPage() {
+  return (
+    <form action={createPost}>
+      <TextField name="title" isRequired>
+        <TextField.Label>Title</TextField.Label>
+        <TextField.Input />
+      </TextField>
+      
+      <TextField name="content" isRequired>
+        <TextField.Label>Content</TextField.Label>
+        <TextField.TextArea rows={10} />
+      </TextField>
+      
+      <Button type="submit">Create Post</Button>
+    </form>
+  );
+}
+```
+
+## Progressive Enhancement
+
+Forms work without JavaScript when using Server Actions:
+
+```tsx
+// app/subscribe/page.tsx
+import { Button, TextField } from '@heroui/react';
+import { subscribe } from './actions';
+
+export default function SubscribePage() {
+  return (
+    <form action={subscribe}>
+      <TextField name="email" type="email" isRequired>
+        <TextField.Label>Email</TextField.Label>
+        <TextField.Input placeholder="you@example.com" />
+      </TextField>
+      
+      {/* This works even if JavaScript is disabled */}
+      <Button type="submit">Subscribe</Button>
+    </form>
+  );
+}
+```
+
+## Next.js App Router Best Practices
+
+### File Structure
+
+```
+app/
+├── layout.tsx          # Root layout (Server Component)
+├── page.tsx            # Home page (Server Component)
+├── components/         # Shared client components
+│   ├── header.tsx
+│   └── footer.tsx
+└── dashboard/
+    ├── layout.tsx      # Dashboard layout
+    ├── page.tsx        # Dashboard page (Server Component)
+    └── actions.ts      # Server actions
+```
+
+### Root Layout
+
+```tsx
+// app/layout.tsx (Server Component)
+import '@heroui/styles';
+import './globals.css';
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+      </body>
+    </html>
+  );
+}
+```
+
+### Metadata API
+
+```tsx
+// app/page.tsx
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Home | HeroUI App',
+  description: 'Built with HeroUI and Next.js',
+};
+
+export default function HomePage() {
+  return <div>Home page content</div>;
+}
+```
+
+## Performance Optimization
+
+### Code Splitting
+
+HeroUI components are tree-shakeable. Import only what you need:
+
+```tsx
+// ✅ Good - Only imports Button and Avatar
+import { Button, Avatar } from '@heroui/react';
+
+// ❌ Avoid - Imports everything
+import * as HeroUI from '@heroui/react';
+```
+
+### Dynamic Imports
+
+Lazy load heavy client components:
+
+```tsx
+// app/page.tsx
+import dynamic from 'next/dynamic';
+import { Spinner } from '@heroui/react';
+
+const HeavyComponent = dynamic(() => import('./heavy-component'), {
+  loading: () => <Spinner />,
+  ssr: false, // Disable SSR for this component
+});
+
+export default function Page() {
+  return (
+    <div>
+      <h1>Page Content</h1>
+      <HeavyComponent />
+    </div>
+  );
+}
+```
+
+## Common Patterns
+
+### Modal with Server Data
+
+```tsx
+// app/users/[id]/page.tsx (Server Component)
+import { UserModal } from './user-modal';
+
+async function getUser(id: string) {
+  const res = await fetch(`https://api.example.com/users/${id}`);
+  return res.json();
+}
+
+export default async function UserPage({ params }: { params: { id: string } }) {
+  const user = await getUser(params.id);
+
+  return <UserModal user={user} />;
+}
+```
+
+```tsx
+// app/users/[id]/user-modal.tsx (Client Component)
+'use client';
+
+import { useState } from 'react';
+import { Modal, Button, Avatar } from '@heroui/react';
+import { useRouter } from 'next/navigation';
+
+export function UserModal({ user }: { user: any }) {
+  const [isOpen, setIsOpen] = useState(true);
+  const router = useRouter();
+
+  const handleClose = () => {
+    setIsOpen(false);
+    router.back();
+  };
+
+  return (
+    <Modal isOpen={isOpen} onOpenChange={handleClose}>
+      <Modal.Content>
+        <Modal.Header>
+          <Avatar>
+            <Avatar.Image src={user.avatar} alt={user.name} />
+            <Avatar.Fallback>{user.initials}</Avatar.Fallback>
+          </Avatar>
+          <h2>{user.name}</h2>
+        </Modal.Header>
+        <Modal.Body>
+          <p>{user.bio}</p>
+        </Modal.Body>
+        <Modal.Footer>
+          <Button onPress={handleClose}>Close</Button>
+        </Modal.Footer>
+      </Modal.Content>
+    </Modal>
+  );
+}
+```
+
+## Styling in Server Components
+
+HeroUI's styling works identically in both Server and Client Components:
+
+```tsx
+// Server Component - styles work normally
+import { Button } from '@heroui/react';
+
+export default function ServerPage() {
+  return (
+    <Button className="bg-purple-500 hover:bg-purple-600">
+      Server Rendered Button
+    </Button>
+  );
+}
+```
+
+## Troubleshooting
+
+### Error: "You're importing a component that needs useState"
+
+This means you're using a Client Component in a Server Component file. Move the interactive component to a separate file with `"use client"`.
+
+### Error: "Functions cannot be passed to Client Components"
+
+Server Components cannot pass functions to Client Components. Use Server Actions instead:
+
+```tsx
+// ❌ Won't work
+<ClientButton onClick={serverFunction} />
+
+// ✅ Use Server Action
+<form action={serverAction}>
+  <Button type="submit">Submit</Button>
+</form>
+```
+
+## Best Practices
+
+1. **Default to Server Components** - Use Client Components only when needed
+2. **Move "use client" deep** - Keep client boundaries as small as possible
+3. **Pass data as props** - Fetch in Server Components, pass to Client Components
+4. **Use Server Actions** - Handle mutations without client-side JavaScript
+5. **Leverage Suspense** - Stream content and show loading states
+6. **Optimize imports** - Import only the components you need
+7. **Use composition** - Pass Server Components as children to Client Components
+
+## Resources
+
+- [React Server Components RFC](https://github.com/reactjs/rfcs/blob/main/text/0188-server-components.md)
+- [Next.js App Router Documentation](https://nextjs.org/docs/app)
+- [React Aria Components in RSC](https://react-spectrum.adobe.com/react-aria/server-rendering.html)
+- [Server Actions Guide](https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations)
+
+## Next Steps
+
+- Learn about [TypeScript usage](/guides/typescript) in HeroUI
+- Explore [Customization patterns](/guides/customization)
+- Check out [Next.js examples](https://github.com/heroui-inc/heroui/tree/main/examples/nextjs)

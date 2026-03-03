@@ -1,0 +1,158 @@
+---
+title: Skeleton
+description: Placeholder component for loading content with customizable animations.
+---
+
+## Import
+
+```tsx
+import { Skeleton } from "@heroui/react/skeleton";
+```
+
+## Usage
+
+Skeleton components provide visual placeholders while content is loading.
+
+<ComponentPreview name="skeleton-demo" />
+
+```tsx
+import { Skeleton } from "@heroui/react/skeleton";
+
+export default function SkeletonDemo() {
+  return (
+    <div className="w-[200px] space-y-5 rounded-3xl bg-surface-1 p-4">
+      <Skeleton className="h-24 rounded-xl" />
+      <div className="space-y-3">
+        <Skeleton className="h-3 w-3/5 rounded-lg" />
+        <Skeleton className="h-3 w-4/5 rounded-lg" />
+        <Skeleton className="h-3 w-2/5 rounded-lg" />
+      </div>
+    </div>
+  );
+}
+```
+
+## Animation Types
+
+Skeletons support three animation types: shimmer (default), pulse, and none.
+
+<ComponentPreview name="skeleton-animations" />
+
+```tsx
+import { Skeleton } from "@heroui/react/skeleton";
+
+export default function SkeletonAnimations() {
+  return (
+    <div className="grid grid-cols-3 gap-4">
+      {/* Shimmer */}
+      <div className="space-y-3">
+        <p className="text-sm font-medium">Shimmer</p>
+        <Skeleton className="h-24 rounded-xl" animationType="shimmer" />
+      </div>
+
+      {/* Pulse */}
+      <div className="space-y-3">
+        <p className="text-sm font-medium">Pulse</p>
+        <Skeleton className="h-24 rounded-xl" animationType="pulse" />
+      </div>
+
+      {/* None */}
+      <div className="space-y-3">
+        <p className="text-sm font-medium">None</p>
+        <Skeleton className="h-24 rounded-xl" animationType="none" />
+      </div>
+    </div>
+  );
+}
+```
+
+## Grid Layout
+
+Create skeleton grids for card-based layouts.
+
+<ComponentPreview name="skeleton-grid" />
+
+```tsx
+import { Skeleton } from "@heroui/react/skeleton";
+
+export default function SkeletonGrid() {
+  return (
+    <div className="grid w-[450px] grid-cols-3 gap-4">
+      <Skeleton className="h-24 rounded-xl" />
+      <Skeleton className="h-24 rounded-xl" />
+      <Skeleton className="h-24 rounded-xl" />
+    </div>
+  );
+}
+```
+
+## Single Shimmer Effect
+
+Apply a single shimmer animation across multiple skeletons by wrapping them in a container with the `skeleton--shimmer` class.
+
+<ComponentPreview name="skeleton-single-shimmer" />
+
+```tsx
+import { Skeleton } from "@heroui/react/skeleton";
+
+export default function SkeletonSingleShimmer() {
+  return (
+    <div className="skeleton--shimmer relative grid w-[450px] grid-cols-3 gap-4 overflow-hidden rounded-xl">
+      <Skeleton className="h-24 rounded-xl" animationType="none" />
+      <Skeleton className="h-24 rounded-xl" animationType="none" />
+      <Skeleton className="h-24 rounded-xl" animationType="none" />
+    </div>
+  );
+}
+```
+
+## Custom Shapes
+
+Skeleton can take any shape using Tailwind classes.
+
+<ComponentPreview name="skeleton-shapes" />
+
+```tsx
+import { Skeleton } from "@heroui/react/skeleton";
+
+export default function SkeletonShapes() {
+  return (
+    <div className="flex items-center gap-4">
+      {/* Circle */}
+      <Skeleton className="size-12 rounded-full" />
+      
+      {/* Rectangle */}
+      <Skeleton className="h-12 w-32 rounded-lg" />
+      
+      {/* Square */}
+      <Skeleton className="size-16 rounded-md" />
+    </div>
+  );
+}
+```
+
+## API Reference
+
+### Skeleton
+
+<ParamField path="animationType" type="'shimmer' | 'pulse' | 'none'" default="shimmer">
+  The type of animation to apply. The animation type can also be controlled via CSS variable `--skeleton-animation`.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the skeleton. Use this to control the size, shape, and positioning.
+</ParamField>
+
+## Styling Tips
+
+- Use width utilities (`w-full`, `w-1/2`, etc.) to control skeleton width
+- Use height utilities (`h-4`, `h-12`, etc.) to control skeleton height
+- Use border radius utilities (`rounded-md`, `rounded-full`, etc.) to match your content shapes
+- Combine with spacing utilities to create realistic loading layouts
+
+## Accessibility
+
+- Skeleton loaders provide visual feedback during loading states
+- Use `aria-busy="true"` on the parent container when showing skeletons
+- Announce content changes to screen readers when loading completes
+- Consider providing a text alternative like "Loading..." for screen reader users

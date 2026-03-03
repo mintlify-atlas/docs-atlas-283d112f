@@ -1,0 +1,267 @@
+---
+title: "SearchField"
+description: "A text input designed for search operations with a search icon and clear button."
+icon: "magnifying-glass"
+---
+
+SearchField is a specialized text input component optimized for search operations.
+
+## Import
+
+```tsx
+import { SearchField } from "@heroui/react";
+import { Label } from "@heroui/react";
+```
+
+## Usage
+
+### Basic SearchField
+
+```tsx
+<SearchField name="search">
+  <Label>Search</Label>
+  <SearchField.Group>
+    <SearchField.SearchIcon />
+    <SearchField.Input className="w-[280px]" placeholder="Search..." />
+    <SearchField.ClearButton />
+  </SearchField.Group>
+</SearchField>
+```
+
+### Variants
+
+```tsx
+{/* Primary variant */}
+<SearchField name="primary-search" variant="primary">
+  <Label>Primary variant</Label>
+  <SearchField.Group>
+    <SearchField.SearchIcon />
+    <SearchField.Input className="w-[280px]" placeholder="Search..." />
+    <SearchField.ClearButton />
+  </SearchField.Group>
+</SearchField>
+
+{/* Secondary variant */}
+<SearchField name="secondary-search" variant="secondary">
+  <Label>Secondary variant</Label>
+  <SearchField.Group>
+    <SearchField.SearchIcon />
+    <SearchField.Input className="w-[280px]" placeholder="Search..." />
+    <SearchField.ClearButton />
+  </SearchField.Group>
+</SearchField>
+```
+
+### Full Width
+
+```tsx
+<SearchField fullWidth name="search">
+  <Label>Search</Label>
+  <SearchField.Group>
+    <SearchField.SearchIcon />
+    <SearchField.Input placeholder="Search..." />
+    <SearchField.ClearButton />
+  </SearchField.Group>
+</SearchField>
+```
+
+### With Description
+
+```tsx
+<SearchField name="search">
+  <Label>Search products</Label>
+  <SearchField.Group>
+    <SearchField.SearchIcon />
+    <SearchField.Input className="w-[280px]" placeholder="Search products..." />
+    <SearchField.ClearButton />
+  </SearchField.Group>
+  <Description>Enter keywords to search for products</Description>
+</SearchField>
+```
+
+### Required Field
+
+```tsx
+<SearchField isRequired name="search">
+  <Label>Search</Label>
+  <SearchField.Group>
+    <SearchField.SearchIcon />
+    <SearchField.Input className="w-[280px]" placeholder="Search..." />
+    <SearchField.ClearButton />
+  </SearchField.Group>
+</SearchField>
+```
+
+### Invalid State
+
+```tsx
+<SearchField isInvalid isRequired name="search" value="ab">
+  <Label>Search</Label>
+  <SearchField.Group>
+    <SearchField.SearchIcon />
+    <SearchField.Input className="w-[280px]" placeholder="Search..." />
+    <SearchField.ClearButton />
+  </SearchField.Group>
+  <FieldError>Search query must be at least 3 characters</FieldError>
+</SearchField>
+```
+
+### Disabled
+
+```tsx
+<SearchField isDisabled name="search" value="Disabled search">
+  <Label>Search</Label>
+  <SearchField.Group>
+    <SearchField.SearchIcon />
+    <SearchField.Input className="w-[280px]" placeholder="Search..." />
+    <SearchField.ClearButton />
+  </SearchField.Group>
+  <Description>This search field is disabled</Description>
+</SearchField>
+```
+
+### Controlled
+
+```tsx
+const [value, setValue] = useState("");
+
+<SearchField name="search" value={value} onChange={setValue}>
+  <Label>Search</Label>
+  <SearchField.Group>
+    <SearchField.SearchIcon />
+    <SearchField.Input className="w-[280px]" placeholder="Search..." />
+    <SearchField.ClearButton />
+  </SearchField.Group>
+  <Description>Current value: {value || "(empty)"}</Description>
+</SearchField>
+```
+
+### With Validation
+
+```tsx
+const [value, setValue] = useState("");
+const isInvalid = value.length > 0 && value.length < 3;
+
+<SearchField
+  isRequired
+  isInvalid={isInvalid}
+  name="search"
+  value={value}
+  onChange={setValue}
+>
+  <Label>Search</Label>
+  <SearchField.Group>
+    <SearchField.SearchIcon />
+    <SearchField.Input className="w-[280px]" placeholder="Search..." />
+    <SearchField.ClearButton />
+  </SearchField.Group>
+  {isInvalid ? (
+    <FieldError>Search query must be at least 3 characters</FieldError>
+  ) : (
+    <Description>Enter at least 3 characters to search</Description>
+  )}
+</SearchField>
+```
+
+### Custom Icons
+
+```tsx
+<SearchField name="search-custom">
+  <Label>Search (Custom Icons)</Label>
+  <SearchField.Group>
+    <SearchField.SearchIcon>
+      <svg width="16" height="16" viewBox="0 0 16 16">
+        {/* Custom search icon SVG */}
+      </svg>
+    </SearchField.SearchIcon>
+    <SearchField.Input className="w-[280px]" placeholder="Search..." />
+    <SearchField.ClearButton>
+      <svg width="16" height="16" viewBox="0 0 16 16">
+        {/* Custom close icon SVG */}
+      </svg>
+    </SearchField.ClearButton>
+  </SearchField.Group>
+</SearchField>
+```
+
+## API Reference
+
+### SearchField Props
+
+<ParamField path="variant" type="'primary' | 'secondary'" default="'primary'">
+  The visual style variant.
+</ParamField>
+
+<ParamField path="fullWidth" type="boolean" default="false">
+  Make the search field take the full width of its container.
+</ParamField>
+
+<ParamField path="value" type="string">
+  The current value (controlled).
+</ParamField>
+
+<ParamField path="defaultValue" type="string">
+  The default value (uncontrolled).
+</ParamField>
+
+<ParamField path="onChange" type="(value: string) => void">
+  Handler called when the value changes.
+</ParamField>
+
+<ParamField path="isRequired" type="boolean" default="false">
+  Whether user input is required before form submission.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the search field is disabled.
+</ParamField>
+
+<ParamField path="isInvalid" type="boolean" default="false">
+  Whether the search field is in an invalid state.
+</ParamField>
+
+<ParamField path="name" type="string">
+  The name of the input element, used for form submission.
+</ParamField>
+
+<ParamField path="onSubmit" type="(value: string) => void">
+  Handler called when the search is submitted (Enter key).
+</ParamField>
+
+### SearchField.Input Props
+
+<ParamField path="placeholder" type="string">
+  Placeholder text.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+### SearchField.SearchIcon Props
+
+<ParamField path="children" type="ReactNode">
+  Custom search icon. Defaults to magnifying glass icon.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+### SearchField.ClearButton Props
+
+<ParamField path="children" type="ReactNode">
+  Custom clear icon. Defaults to X icon.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+## Accessibility
+
+- Uses native `<input type="search">` element
+- Supports keyboard shortcuts (Enter to submit, Escape to clear)
+- Clear button is keyboard accessible
+- Announces changes to screen readers
+- Supports all standard ARIA attributes

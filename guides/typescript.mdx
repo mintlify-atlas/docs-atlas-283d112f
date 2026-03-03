@@ -1,0 +1,622 @@
+---
+title: TypeScript Usage
+description: Complete guide to using HeroUI with TypeScript for type-safe React applications
+icon: code
+---
+
+HeroUI is built with TypeScript and provides comprehensive type definitions for all components, props, and utilities. This guide covers TypeScript usage patterns, type exports, and best practices.
+
+## Type Safety Out of the Box
+
+HeroUI provides full TypeScript support with no additional configuration needed:
+
+```tsx
+import { Button, Avatar } from '@heroui/react';
+
+// All props are fully typed
+<Button variant="primary" size="lg" isDisabled>
+  Click me
+</Button>
+
+<Avatar size="md" color="accent">
+  <Avatar.Image src="/avatar.jpg" alt="User" />
+  <Avatar.Fallback>JD</Avatar.Fallback>
+</Avatar>
+```
+
+## Importing Types
+
+HeroUI exports comprehensive type definitions for all components and utilities:
+
+### Component Props Types
+
+```tsx
+import type { ButtonProps, ButtonRootProps } from '@heroui/react';
+import type { AvatarProps, AvatarImageProps, AvatarFallbackProps } from '@heroui/react';
+import type {
+  AccordionProps,
+  AccordionItemProps,
+  AccordionTriggerProps,
+  AccordionPanelProps,
+} from '@heroui/react';
+
+// Use in your components
+interface CustomButtonProps extends ButtonProps {
+  customProp?: string;
+}
+
+function CustomButton({ customProp, ...props }: CustomButtonProps) {
+  return <Button {...props} />;
+}
+```
+
+### Variant Types
+
+```tsx
+import type { ButtonVariants } from '@heroui/react';
+import type { AvatarVariants } from '@heroui/react';
+
+// Or import from @heroui/styles
+import type { ButtonVariants, AvatarVariants } from '@heroui/styles';
+
+// Use variant types in custom components
+interface StyledButtonProps extends ButtonVariants {
+  label: string;
+}
+
+function StyledButton({ variant, size, label }: StyledButtonProps) {
+  return (
+    <Button variant={variant} size={size}>
+      {label}
+    </Button>
+  );
+}
+```
+
+### React Aria Types
+
+HeroUI re-exports common types from React Aria Components:
+
+```tsx
+import type {
+  Key,
+  Selection,
+  PressEvent,
+  HoverEvent,
+  KeyboardEvent,
+  DateValue,
+  TimeValue,
+  RangeValue,
+  ValidationResult,
+} from '@heroui/react';
+
+// Use in event handlers
+function handlePress(e: PressEvent) {
+  console.log('Button pressed', e);
+}
+
+function handleSelectionChange(keys: Selection) {
+  console.log('Selection changed', keys);
+}
+```
+
+## Component Type Patterns
+
+### Simple Components
+
+For components like Button, there's typically one main props type:
+
+```tsx
+import { Button, type ButtonProps } from '@heroui/react';
+
+interface ActionButtonProps extends ButtonProps {
+  icon?: React.ReactNode;
+  label: string;
+}
+
+export function ActionButton({ icon, label, ...buttonProps }: ActionButtonProps) {
+  return (
+    <Button {...buttonProps}>
+      {icon}
+      {label}
+    </Button>
+  );
+}
+```
+
+### Compound Components
+
+Compound components export types for each part:
+
+```tsx
+import {
+  Avatar,
+  type AvatarProps,
+  type AvatarImageProps,
+  type AvatarFallbackProps,
+} from '@heroui/react';
+
+interface UserAvatarProps {
+  user: {
+    name: string;
+    avatarUrl?: string;
+  };
+  avatarProps?: Omit<AvatarProps, 'children'>;
+  imageProps?: AvatarImageProps;
+  fallbackProps?: AvatarFallbackProps;
+}
+
+export function UserAvatar({
+  user,
+  avatarProps,
+  imageProps,
+  fallbackProps,
+}: UserAvatarProps) {
+  const initials = user.name
+    .split(' ')
+    .map((n) => n[0])
+    .join('')
+    .toUpperCase();
+
+  return (
+    <Avatar {...avatarProps}>
+      {user.avatarUrl && (
+        <Avatar.Image src={user.avatarUrl} alt={user.name} {...imageProps} />
+      )}
+      <Avatar.Fallback {...fallbackProps}>{initials}</Avatar.Fallback>
+    </Avatar>
+  );
+}
+```
+
+### Accordion Example
+
+```tsx
+import {
+  Accordion,
+  type AccordionProps,
+  type AccordionItemProps,
+  type AccordionTriggerProps,
+  type AccordionPanelProps,
+} from '@heroui/react';
+
+interface FAQItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+interface FAQAccordionProps {
+  items: FAQItem[];
+  accordionProps?: Omit<AccordionProps, 'children'>;
+  itemProps?: AccordionItemProps;
+}
+
+export function FAQAccordion({ items, accordionProps, itemProps }: FAQAccordionProps) {
+  return (
+    <Accordion {...accordionProps}>
+      {items.map((item) => (
+        <Accordion.Item key={item.id} value={item.id} {...itemProps}>
+          <Accordion.Trigger>
+            {item.question}
+            <Accordion.Indicator />
+          </Accordion.Trigger>
+          <Accordion.Panel>{item.answer}</Accordion.Panel>
+        </Accordion.Item>
+      ))}
+    </Accordion>
+  );
+}
+```
+
+## Typing Custom Variants
+
+When creating custom components with `tailwind-variants`, use `VariantProps` for type inference:
+
+```tsx
+import { Button, type ButtonProps } from '@heroui/react';
+import { tv, type VariantProps } from 'tailwind-variants';
+
+const customButtonVariants = tv({
+  base: 'font-medium transition-all',
+  variants: {
+    intent: {
+      primary: 'bg-blue-600 text-white',
+      secondary: 'bg-gray-200 text-gray-900',
+      danger: 'bg-red-600 text-white',
+    },
+    size: {
+      sm: 'px-3 py-1.5 text-sm',
+      md: 'px-4 py-2 text-base',
+      lg: 'px-6 py-3 text-lg',
+    },
+  },
+  defaultVariants: {
+    intent: 'primary',
+    size: 'md',
+  },
+});
+
+// Extract variant types automatically
+type CustomButtonVariants = VariantProps<typeof customButtonVariants>;
+
+// Combine with ButtonProps, excluding overlapping props
+interface CustomButtonProps
+  extends Omit<ButtonProps, 'className' | keyof CustomButtonVariants>,
+    CustomButtonVariants {
+  className?: string;
+}
+
+export function CustomButton({
+  intent,
+  size,
+  className,
+  ...props
+}: CustomButtonProps) {
+  return (
+    <Button
+      className={customButtonVariants({ intent, size, className })}
+      {...props}
+    />
+  );
+}
+```
+
+## Render Props with TypeScript
+
+Many HeroUI components support render props with typed state:
+
+```tsx
+import { Button } from '@heroui/react';
+import type { ButtonRenderProps } from 'react-aria-components';
+
+<Button>
+  {(renderProps: ButtonRenderProps) => (
+    <>
+      <span>{renderProps.isPressed ? 'Pressed' : 'Press me'}</span>
+      {renderProps.isHovered && <Icon icon="gravity-ui:chevron-right" />}
+    </>
+  )}
+</Button>
+
+// Or let TypeScript infer the type
+<Button>
+  {({ isPressed, isHovered, isFocusVisible }) => (
+    <span className={isPressed ? 'scale-95' : ''}>
+      {isHovered ? 'Hover!' : 'Button'}
+    </span>
+  )}
+</Button>
+```
+
+## Event Handler Types
+
+HeroUI components use React Aria's event types for better type safety:
+
+```tsx
+import { Button } from '@heroui/react';
+import type { PressEvent } from '@heroui/react';
+
+function handlePress(e: PressEvent) {
+  console.log('Pressed at:', e.x, e.y);
+  console.log('Pointer type:', e.pointerType); // 'mouse' | 'touch' | 'pen'
+}
+
+<Button onPress={handlePress}>Click me</Button>
+```
+
+### Common Event Types
+
+```tsx
+import type {
+  PressEvent,
+  HoverEvent,
+  KeyboardEvent,
+  FocusEvent,
+} from '@heroui/react';
+
+function handleHover(e: HoverEvent) {
+  console.log('Hovered:', e.type);
+}
+
+function handleKeyboard(e: KeyboardEvent) {
+  console.log('Key pressed:', e.key);
+}
+```
+
+## Generic Component Props
+
+Some components support generic types for better type safety:
+
+```tsx
+import { Menu } from '@heroui/react';
+import type { Key } from '@heroui/react';
+
+interface User {
+  id: string;
+  name: string;
+  role: string;
+}
+
+function UserMenu({ users }: { users: User[] }) {
+  const handleAction = (key: Key) => {
+    const user = users.find((u) => u.id === key);
+    console.log('Selected user:', user);
+  };
+
+  return (
+    <Menu onAction={handleAction}>
+      {users.map((user) => (
+        <Menu.Item key={user.id}>{user.name}</Menu.Item>
+      ))}
+    </Menu>
+  );
+}
+```
+
+## Extending Component Types
+
+Create wrapper components with additional typed props:
+
+```tsx
+import { Button, type ButtonProps } from '@heroui/react';
+import { Icon } from '@iconify/react';
+
+interface IconButtonProps extends ButtonProps {
+  icon: string;
+  iconPosition?: 'left' | 'right';
+  label: string;
+}
+
+export function IconButton({
+  icon,
+  iconPosition = 'left',
+  label,
+  ...buttonProps
+}: IconButtonProps) {
+  return (
+    <Button {...buttonProps}>
+      {iconPosition === 'left' && <Icon icon={icon} />}
+      {label}
+      {iconPosition === 'right' && <Icon icon={icon} />}
+    </Button>
+  );
+}
+```
+
+## Discriminated Unions
+
+Use discriminated unions for components with different prop combinations:
+
+```tsx
+import { Avatar, type AvatarProps } from '@heroui/react';
+
+type UserAvatarProps =
+  | {
+      type: 'image';
+      src: string;
+      alt: string;
+      fallback?: never;
+    }
+  | {
+      type: 'fallback';
+      fallback: string;
+      src?: never;
+      alt?: never;
+    };
+
+interface BaseProps {
+  avatarProps?: Omit<AvatarProps, 'children'>;
+}
+
+type Props = BaseProps & UserAvatarProps;
+
+export function UserAvatar({ type, src, alt, fallback, avatarProps }: Props) {
+  return (
+    <Avatar {...avatarProps}>
+      {type === 'image' && <Avatar.Image src={src} alt={alt} />}
+      {type === 'fallback' && <Avatar.Fallback>{fallback}</Avatar.Fallback>}
+    </Avatar>
+  );
+}
+
+// Type-safe usage
+<UserAvatar type="image" src="/avatar.jpg" alt="User" />
+<UserAvatar type="fallback" fallback="JD" />
+```
+
+## Utility Types
+
+HeroUI provides utility types for common patterns:
+
+```tsx
+import { tv, cn, type VariantProps } from '@heroui/react';
+
+// cn - clsx utility for class names
+const buttonClasses = cn(
+  'px-4 py-2',
+  isActive && 'bg-blue-500',
+  isDisabled && 'opacity-50'
+);
+
+// tv - tailwind-variants
+const styles = tv({
+  base: 'button',
+  variants: {
+    variant: {
+      primary: 'button--primary',
+      secondary: 'button--secondary',
+    },
+  },
+});
+
+// Extract variant types
+type StyleVariants = VariantProps<typeof styles>;
+```
+
+## Ref Forwarding
+
+All HeroUI components support ref forwarding with proper types:
+
+```tsx
+import { useRef } from 'react';
+import { Button } from '@heroui/react';
+import type { ButtonProps } from 'react-aria-components';
+
+function ParentComponent() {
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  const focusButton = () => {
+    buttonRef.current?.focus();
+  };
+
+  return (
+    <>
+      <Button ref={buttonRef}>Focus target</Button>
+      <button onClick={focusButton}>Focus the button</button>
+    </>
+  );
+}
+```
+
+## Type-Safe Form Handling
+
+```tsx
+import { TextField, Button } from '@heroui/react';
+import type { FormEvent } from 'react';
+
+interface FormData {
+  email: string;
+  password: string;
+}
+
+function LoginForm() {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const data: FormData = {
+      email: formData.get('email') as string,
+      password: formData.get('password') as string,
+    };
+    console.log('Form data:', data);
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <TextField name="email" type="email" isRequired>
+        <TextField.Label>Email</TextField.Label>
+        <TextField.Input />
+      </TextField>
+      <TextField name="password" type="password" isRequired>
+        <TextField.Label>Password</TextField.Label>
+        <TextField.Input />
+      </TextField>
+      <Button type="submit">Submit</Button>
+    </form>
+  );
+}
+```
+
+## Module Augmentation
+
+Extend HeroUI types globally if needed:
+
+```tsx
+// types/heroui.d.ts
+import '@heroui/react';
+
+declare module '@heroui/react' {
+  interface ButtonProps {
+    // Add custom props globally
+    analytics?: {
+      event: string;
+      category: string;
+    };
+  }
+}
+```
+
+## TypeScript Configuration
+
+Recommended `tsconfig.json` settings for HeroUI:
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true
+  }
+}
+```
+
+## Common Type Errors and Solutions
+
+### Missing Prop Types
+
+```tsx
+// ❌ Error: Type 'string' is not assignable to type '"primary" | "secondary"'
+<Button variant="custom">Click me</Button>
+
+// ✅ Solution: Use valid variant or extend types
+<Button variant="primary">Click me</Button>
+```
+
+### Incompatible Ref Types
+
+```tsx
+// ❌ Error: Type 'HTMLDivElement' is not assignable to 'HTMLButtonElement'
+const ref = useRef<HTMLDivElement>(null);
+<Button ref={ref}>Click me</Button>
+
+// ✅ Solution: Use correct ref type
+const ref = useRef<HTMLButtonElement>(null);
+<Button ref={ref}>Click me</Button>
+```
+
+### Render Prop Type Inference
+
+```tsx
+// ❌ Implicit 'any' type
+<Button>{(props) => <span>{props.isPressed}</span>}</Button>
+
+// ✅ Explicit type or let TypeScript infer
+<Button>
+  {({ isPressed }: { isPressed: boolean }) => <span>{isPressed}</span>}
+</Button>
+
+// ✅ Better: destructure for automatic inference
+<Button>{({ isPressed }) => <span>{isPressed}</span>}</Button>
+```
+
+## Best Practices
+
+1. **Import types separately** - Use `import type` for type-only imports
+2. **Leverage type inference** - Let TypeScript infer types when possible
+3. **Use VariantProps** - Extract variant types from tailwind-variants definitions
+4. **Extend, don't replace** - Use `extends` to build on HeroUI types
+5. **Discriminated unions** - Use for components with conditional props
+6. **Type event handlers** - Use React Aria event types for better DX
+7. **Generic components** - Use generics for reusable, type-safe components
+
+## Resources
+
+- [React TypeScript Cheatsheet](https://react-typescript-cheatsheet.netlify.app/)
+- [React Aria TypeScript Guide](https://react-spectrum.adobe.com/react-aria/getting-started.html#typescript)
+- [tailwind-variants Documentation](https://www.tailwind-variants.org/docs/getting-started)
+- [HeroUI Source Code](https://github.com/heroui-inc/heroui/tree/main/packages/react/src/components) - Browse component type definitions
+
+## Next Steps
+
+- Learn about [Customization](/guides/customization) patterns
+- Explore [Server Components](/guides/server-components) compatibility
+- Check out [Component documentation](/components/button) for component-specific types

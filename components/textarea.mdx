@@ -1,0 +1,214 @@
+---
+title: 'TextArea'
+description: 'A multi-line text input component for longer text entry.'
+---
+
+## Installation
+
+```bash
+import { TextArea } from '@heroui/react';
+```
+
+## Usage
+
+### Basic
+
+TextArea is typically used within a TextField component:
+
+```jsx
+import { TextField, Label, TextArea } from '@heroui/react';
+
+export default function App() {
+  return (
+    <TextField name="description">
+      <Label>Description</Label>
+      <TextArea placeholder="Tell us more..." />
+    </TextField>
+  );
+}
+```
+
+### With Custom Rows
+
+```jsx
+<TextField name="message">
+  <Label>Message</Label>
+  <TextArea placeholder="Your message..." rows={6} />
+</TextField>
+```
+
+### Resizable
+
+```jsx
+<TextField name="review">
+  <Label>Review</Label>
+  <TextArea 
+    placeholder="Share your experience..."
+    rows={4}
+    style={{ resize: 'vertical' }}
+  />
+</TextField>
+```
+
+### Variants
+
+TextArea inherits the variant from its parent TextField context:
+
+```jsx
+<TextField variant="primary" name="bio">
+  <Label>Bio</Label>
+  <TextArea placeholder="Tell us about yourself..." />
+</TextField>
+
+<TextField variant="secondary" name="notes">
+  <Label>Notes</Label>
+  <TextArea placeholder="Additional notes..." />
+</TextField>
+```
+
+### Full Width
+
+```jsx
+<TextField fullWidth name="content">
+  <Label>Content</Label>
+  <TextArea placeholder="Enter content..." />
+</TextField>
+```
+
+### With Description
+
+```jsx
+import { TextField, Label, TextArea, Description } from '@heroui/react';
+
+<TextField name="feedback">
+  <Label>Feedback</Label>
+  <TextArea placeholder="Your feedback..." rows={4} />
+  <Description>Minimum 50 characters</Description>
+</TextField>
+```
+
+## Props
+
+<ParamField path="variant" type="string">
+  The visual style variant. Inherited from TextField context if not specified.
+  
+  Options: `primary` | `secondary`
+</ParamField>
+
+<ParamField path="fullWidth" type="boolean" default="false">
+  Whether the textarea should take the full width of its container.
+</ParamField>
+
+<ParamField path="rows" type="number" default="3">
+  The number of visible text rows.
+</ParamField>
+
+<ParamField path="placeholder" type="string">
+  Placeholder text displayed when the textarea is empty.
+</ParamField>
+
+<ParamField path="value" type="string">
+  The controlled value of the textarea.
+</ParamField>
+
+<ParamField path="defaultValue" type="string">
+  The default value (uncontrolled).
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Whether the textarea is disabled.
+</ParamField>
+
+<ParamField path="readOnly" type="boolean" default="false">
+  Whether the textarea is read-only.
+</ParamField>
+
+<ParamField path="required" type="boolean" default="false">
+  Whether the textarea is required.
+</ParamField>
+
+<ParamField path="maxLength" type="number">
+  Maximum number of characters allowed.
+</ParamField>
+
+<ParamField path="onChange" type="function">
+  Handler called when the textarea value changes.
+</ParamField>
+
+<ParamField path="onFocus" type="function">
+  Handler called when the textarea receives focus.
+</ParamField>
+
+<ParamField path="onBlur" type="function">
+  Handler called when the textarea loses focus.
+</ParamField>
+
+## Accessibility
+
+- Built on React Aria's `TextArea` component
+- When used standalone, always provide an `aria-label` or associated label
+- Supports all standard HTML textarea attributes
+- Keyboard navigation and focus management
+- Screen reader support
+
+## Examples
+
+### Controlled TextArea with Character Count
+
+```jsx
+import { TextField, Label, TextArea, Description } from '@heroui/react';
+import { useState } from 'react';
+
+function CharacterCountExample() {
+  const [value, setValue] = useState('');
+  const maxLength = 500;
+
+  return (
+    <TextField name="bio" onChange={setValue}>
+      <Label>Bio</Label>
+      <TextArea 
+        value={value} 
+        placeholder="Tell us about yourself..."
+        maxLength={maxLength}
+        rows={4}
+      />
+      <Description>
+        Character count: {value.length} / {maxLength}
+      </Description>
+    </TextField>
+  );
+}
+```
+
+### With Validation
+
+```jsx
+import { TextField, Label, TextArea, FieldError, Description } from '@heroui/react';
+import { useState } from 'react';
+
+function ValidatedTextArea() {
+  const [bio, setBio] = useState('');
+  const isInvalid = bio.length > 0 && bio.length < 20;
+
+  return (
+    <TextField 
+      isRequired 
+      isInvalid={isInvalid} 
+      name="bio" 
+      onChange={setBio}
+    >
+      <Label>Bio</Label>
+      <TextArea 
+        placeholder="Tell us about yourself..." 
+        value={bio}
+        rows={4}
+      />
+      {isInvalid ? (
+        <FieldError>Bio must be at least 20 characters</FieldError>
+      ) : (
+        <Description>Min 20 characters ({bio.length}/20)</Description>
+      )}
+    </TextField>
+  );
+}
+```

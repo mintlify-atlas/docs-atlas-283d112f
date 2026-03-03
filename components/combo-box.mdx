@@ -1,0 +1,300 @@
+---
+title: "ComboBox"
+description: "A searchable dropdown that allows users to filter and select from a list of options."
+icon: "square-chevron-down"
+---
+
+ComboBox combines a text input with a dropdown list, allowing users to filter options or type custom values.
+
+## Import
+
+```tsx
+import { ComboBox } from "@heroui/react";
+import { Label } from "@heroui/react";
+import { Input } from "@heroui/react";
+import { ListBox } from "@heroui/react";
+```
+
+## Usage
+
+### Basic ComboBox
+
+```tsx
+<ComboBox className="w-[256px]">
+  <Label>Favorite Animal</Label>
+  <ComboBox.InputGroup>
+    <Input placeholder="Search animals..." />
+    <ComboBox.Trigger />
+  </ComboBox.InputGroup>
+  <ComboBox.Popover>
+    <ListBox>
+      <ListBox.Item id="cat" textValue="Cat">
+        Cat
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+      <ListBox.Item id="dog" textValue="Dog">
+        Dog
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+    </ListBox>
+  </ComboBox.Popover>
+</ComboBox>
+```
+
+### Full Width
+
+```tsx
+<ComboBox fullWidth>
+  <Label>Favorite Animal</Label>
+  <ComboBox.InputGroup>
+    <Input placeholder="Search animals..." />
+    <ComboBox.Trigger />
+  </ComboBox.InputGroup>
+  <ComboBox.Popover>
+    <ListBox>
+      <ListBox.Item id="cat" textValue="Cat">
+        Cat
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+    </ListBox>
+  </ComboBox.Popover>
+</ComboBox>
+```
+
+### With Description
+
+```tsx
+<ComboBox className="w-[256px]">
+  <Label>Favorite Animal</Label>
+  <ComboBox.InputGroup>
+    <Input placeholder="Search animals..." />
+    <ComboBox.Trigger />
+  </ComboBox.InputGroup>
+  <ComboBox.Popover>
+    <ListBox>
+      <ListBox.Item id="cat" textValue="Cat">
+        Cat
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+    </ListBox>
+  </ComboBox.Popover>
+  <Description>Search and select your favorite animal</Description>
+</ComboBox>
+```
+
+### Required Field
+
+```tsx
+<ComboBox isRequired className="w-[256px]" name="animal">
+  <Label>Favorite Animal</Label>
+  <ComboBox.InputGroup>
+    <Input placeholder="Search animals..." />
+    <ComboBox.Trigger />
+  </ComboBox.InputGroup>
+  <ComboBox.Popover>
+    <ListBox>
+      <ListBox.Item id="cat" textValue="Cat">
+        Cat
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+    </ListBox>
+  </ComboBox.Popover>
+  <FieldError />
+</ComboBox>
+```
+
+### With Sections
+
+```tsx
+<ComboBox className="w-[256px]">
+  <Label>Country</Label>
+  <ComboBox.InputGroup>
+    <Input placeholder="Search countries..." />
+    <ComboBox.Trigger />
+  </ComboBox.InputGroup>
+  <ComboBox.Popover>
+    <ListBox>
+      <ListBox.Section>
+        <Header>North America</Header>
+        <ListBox.Item id="usa" textValue="United States">
+          United States
+          <ListBox.ItemIndicator />
+        </ListBox.Item>
+      </ListBox.Section>
+      <Separator />
+      <ListBox.Section>
+        <Header>Europe</Header>
+        <ListBox.Item id="uk" textValue="United Kingdom">
+          United Kingdom
+          <ListBox.ItemIndicator />
+        </ListBox.Item>
+      </ListBox.Section>
+    </ListBox>
+  </ComboBox.Popover>
+</ComboBox>
+```
+
+### Disabled Options
+
+```tsx
+<ComboBox className="w-[256px]" disabledKeys={["cat", "kangaroo"]}>
+  <Label>Animal</Label>
+  <ComboBox.InputGroup>
+    <Input placeholder="Search animals..." />
+    <ComboBox.Trigger />
+  </ComboBox.InputGroup>
+  <ComboBox.Popover>
+    <ListBox>
+      <ListBox.Item id="cat" textValue="Cat">
+        Cat
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+      <ListBox.Item id="dog" textValue="Dog">
+        Dog
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+    </ListBox>
+  </ComboBox.Popover>
+</ComboBox>
+```
+
+### Custom Value
+
+```tsx
+<ComboBox allowsCustomValue className="w-[256px]">
+  <Label>Favorite Animal</Label>
+  <ComboBox.InputGroup>
+    <Input placeholder="Search or type an animal..." />
+    <ComboBox.Trigger />
+  </ComboBox.InputGroup>
+  <ComboBox.Popover>
+    <ListBox>
+      <ListBox.Item id="cat" textValue="Cat">
+        Cat
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+    </ListBox>
+  </ComboBox.Popover>
+  <Description>You can type any animal name, even if it's not in the list</Description>
+</ComboBox>
+```
+
+### Controlled
+
+```tsx
+const [selectedKey, setSelectedKey] = useState<Key | null>(null);
+
+<ComboBox
+  className="w-[256px]"
+  selectedKey={selectedKey}
+  onSelectionChange={(key) => setSelectedKey(key)}
+>
+  <Label>Animal (controlled)</Label>
+  <ComboBox.InputGroup>
+    <Input placeholder="Search animals..." />
+    <ComboBox.Trigger />
+  </ComboBox.InputGroup>
+  <ComboBox.Popover>
+    <ListBox>
+      <ListBox.Item id="cat" textValue="Cat">
+        Cat
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+    </ListBox>
+  </ComboBox.Popover>
+</ComboBox>
+```
+
+## API Reference
+
+### ComboBox Props
+
+<ParamField path="fullWidth" type="boolean" default="false">
+  Make the ComboBox take the full width of its container.
+</ParamField>
+
+<ParamField path="menuTrigger" type="'focus' | 'input' | 'manual'" default="'focus'">
+  Controls when the menu opens:
+  - `focus`: Opens when the input is focused
+  - `input`: Opens when the user edits the input text
+  - `manual`: Only opens via trigger button or arrow keys
+</ParamField>
+
+<ParamField path="isRequired" type="boolean" default="false">
+  Whether user input is required before form submission.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the ComboBox is disabled.
+</ParamField>
+
+<ParamField path="allowsCustomValue" type="boolean" default="false">
+  Whether the ComboBox allows a non-item matching input value to be set.
+</ParamField>
+
+<ParamField path="selectedKey" type="Key | null">
+  The currently selected key (controlled).
+</ParamField>
+
+<ParamField path="defaultSelectedKey" type="Key">
+  The initial selected key (uncontrolled).
+</ParamField>
+
+<ParamField path="onSelectionChange" type="(key: Key | null) => void">
+  Handler called when the selection changes.
+</ParamField>
+
+<ParamField path="inputValue" type="string">
+  The value of the input field (controlled).
+</ParamField>
+
+<ParamField path="defaultInputValue" type="string">
+  The default value of the input field (uncontrolled).
+</ParamField>
+
+<ParamField path="onInputChange" type="(value: string) => void">
+  Handler called when the input value changes.
+</ParamField>
+
+<ParamField path="disabledKeys" type="Iterable<Key>">
+  The item keys that are disabled.
+</ParamField>
+
+<ParamField path="defaultFilter" type="(textValue: string, inputValue: string) => boolean">
+  Custom filter function for items.
+</ParamField>
+
+<ParamField path="name" type="string">
+  The name of the input element, used for form submission.
+</ParamField>
+
+### ComboBox.InputGroup Props
+
+Standard HTML div props.
+
+### ComboBox.Trigger Props
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  Custom trigger icon. Defaults to chevron down icon.
+</ParamField>
+
+### ComboBox.Popover Props
+
+<ParamField path="placement" type="Placement" default="'bottom'">
+  The placement of the popover relative to the trigger.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+## Accessibility
+
+- Uses native `<input>` for text input with ARIA attributes
+- Supports keyboard navigation (Arrow keys, Enter, Escape)
+- Announces the number of filtered results to screen readers
+- Full keyboard support for opening/closing and selecting items

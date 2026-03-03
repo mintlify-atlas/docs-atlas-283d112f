@@ -1,0 +1,392 @@
+---
+title: "Tabs"
+description: "Organize and switch between different views or sections of content"
+icon: "folder"
+---
+
+## Overview
+
+Tabs allow users to navigate between different views within the same context. Built on React Aria Components with full keyboard support and accessibility features.
+
+## Import
+
+```tsx
+import { Tabs } from "@heroui/react";
+```
+
+## Usage
+
+### Basic Tabs
+
+```tsx
+<Tabs>
+  <Tabs.ListContainer>
+    <Tabs.List aria-label="Options">
+      <Tabs.Tab id="overview">
+        Overview
+        <Tabs.Indicator />
+      </Tabs.Tab>
+      <Tabs.Tab id="analytics">
+        Analytics
+        <Tabs.Indicator />
+      </Tabs.Tab>
+      <Tabs.Tab id="reports">
+        Reports
+        <Tabs.Indicator />
+      </Tabs.Tab>
+    </Tabs.List>
+  </Tabs.ListContainer>
+  <Tabs.Panel id="overview">
+    <p>View your project overview and recent activity.</p>
+  </Tabs.Panel>
+  <Tabs.Panel id="analytics">
+    <p>Track your metrics and analyze performance data.</p>
+  </Tabs.Panel>
+  <Tabs.Panel id="reports">
+    <p>Generate and download detailed reports.</p>
+  </Tabs.Panel>
+</Tabs>
+```
+
+### Vertical Tabs
+
+```tsx
+<Tabs orientation="vertical">
+  <Tabs.ListContainer>
+    <Tabs.List aria-label="Settings">
+      <Tabs.Tab id="account">
+        Account
+        <Tabs.Indicator />
+      </Tabs.Tab>
+      <Tabs.Tab id="security">
+        Security
+        <Tabs.Indicator />
+      </Tabs.Tab>
+      <Tabs.Tab id="billing">
+        Billing
+        <Tabs.Indicator />
+      </Tabs.Tab>
+    </Tabs.List>
+  </Tabs.ListContainer>
+  <Tabs.Panel id="account">
+    <p>Manage your account information.</p>
+  </Tabs.Panel>
+  <Tabs.Panel id="security">
+    <p>Configure security settings.</p>
+  </Tabs.Panel>
+  <Tabs.Panel id="billing">
+    <p>View billing information.</p>
+  </Tabs.Panel>
+</Tabs>
+```
+
+### Disabled Tab
+
+```tsx
+<Tabs>
+  <Tabs.ListContainer>
+    <Tabs.List aria-label="Options">
+      <Tabs.Tab id="active">
+        Active
+        <Tabs.Indicator />
+      </Tabs.Tab>
+      <Tabs.Tab id="disabled" isDisabled>
+        Disabled
+        <Tabs.Indicator />
+      </Tabs.Tab>
+      <Tabs.Tab id="available">
+        Available
+        <Tabs.Indicator />
+      </Tabs.Tab>
+    </Tabs.List>
+  </Tabs.ListContainer>
+  <Tabs.Panel id="active">
+    <p>Active content</p>
+  </Tabs.Panel>
+  <Tabs.Panel id="disabled">
+    <p>Cannot be accessed</p>
+  </Tabs.Panel>
+  <Tabs.Panel id="available">
+    <p>Available content</p>
+  </Tabs.Panel>
+</Tabs>
+```
+
+### Default Selected Tab
+
+```tsx
+<Tabs defaultSelectedKey="analytics">
+  <Tabs.ListContainer>
+    <Tabs.List aria-label="Options">
+      <Tabs.Tab id="overview">
+        Overview
+        <Tabs.Indicator />
+      </Tabs.Tab>
+      <Tabs.Tab id="analytics">
+        Analytics
+        <Tabs.Indicator />
+      </Tabs.Tab>
+    </Tabs.List>
+  </Tabs.ListContainer>
+  <Tabs.Panel id="overview">Overview content</Tabs.Panel>
+  <Tabs.Panel id="analytics">Analytics content (selected by default)</Tabs.Panel>
+</Tabs>
+```
+
+### Controlled Selection
+
+```tsx
+import { useState } from "react";
+
+function ControlledTabs() {
+  const [selectedKey, setSelectedKey] = useState("overview");
+
+  return (
+    <Tabs selectedKey={selectedKey} onSelectionChange={setSelectedKey}>
+      <Tabs.ListContainer>
+        <Tabs.List aria-label="Options">
+          <Tabs.Tab id="overview">
+            Overview
+            <Tabs.Indicator />
+          </Tabs.Tab>
+          <Tabs.Tab id="analytics">
+            Analytics
+            <Tabs.Indicator />
+          </Tabs.Tab>
+        </Tabs.List>
+      </Tabs.ListContainer>
+      <Tabs.Panel id="overview">Overview</Tabs.Panel>
+      <Tabs.Panel id="analytics">Analytics</Tabs.Panel>
+    </Tabs>
+  );
+}
+```
+
+### Secondary Variant
+
+```tsx
+<Tabs variant="secondary">
+  <Tabs.ListContainer>
+    <Tabs.List aria-label="Options">
+      <Tabs.Tab id="overview">
+        Overview
+        <Tabs.Indicator />
+      </Tabs.Tab>
+      <Tabs.Tab id="analytics">
+        Analytics
+        <Tabs.Indicator />
+      </Tabs.Tab>
+    </Tabs.List>
+  </Tabs.ListContainer>
+  <Tabs.Panel id="overview">Overview content</Tabs.Panel>
+  <Tabs.Panel id="analytics">Analytics content</Tabs.Panel>
+</Tabs>
+```
+
+### With Separators
+
+```tsx
+<Tabs>
+  <Tabs.ListContainer>
+    <Tabs.List aria-label="Options">
+      <Tabs.Tab id="overview">
+        Overview
+        <Tabs.Indicator />
+      </Tabs.Tab>
+      <Tabs.Tab id="analytics">
+        <Tabs.Separator />
+        Analytics
+        <Tabs.Indicator />
+      </Tabs.Tab>
+      <Tabs.Tab id="reports">
+        <Tabs.Separator />
+        Reports
+        <Tabs.Indicator />
+      </Tabs.Tab>
+    </Tabs.List>
+  </Tabs.ListContainer>
+  <Tabs.Panel id="overview">Overview</Tabs.Panel>
+  <Tabs.Panel id="analytics">Analytics</Tabs.Panel>
+  <Tabs.Panel id="reports">Reports</Tabs.Panel>
+</Tabs>
+```
+
+### Custom Styling
+
+```tsx
+<Tabs>
+  <Tabs.ListContainer>
+    <Tabs.List
+      aria-label="Options"
+      className="w-fit *:h-6 *:px-3 *:text-sm *:font-normal"
+    >
+      <Tabs.Tab id="daily">
+        Daily
+        <Tabs.Indicator className="bg-accent" />
+      </Tabs.Tab>
+      <Tabs.Tab id="weekly">
+        Weekly
+        <Tabs.Indicator className="bg-accent" />
+      </Tabs.Tab>
+      <Tabs.Tab id="monthly">
+        Monthly
+        <Tabs.Indicator className="bg-accent" />
+      </Tabs.Tab>
+    </Tabs.List>
+  </Tabs.ListContainer>
+</Tabs>
+```
+
+## API Reference
+
+### Tabs (Root)
+
+The root tabs container.
+
+<ParamField path="orientation" type="'horizontal' | 'vertical'" default="'horizontal'">
+  The orientation of the tabs.
+</ParamField>
+
+<ParamField path="variant" type="'default' | 'secondary'">
+  The visual variant of the tabs.
+</ParamField>
+
+<ParamField path="defaultSelectedKey" type="Key">
+  The initial selected tab (uncontrolled).
+</ParamField>
+
+<ParamField path="selectedKey" type="Key">
+  The currently selected tab (controlled).
+</ParamField>
+
+<ParamField path="onSelectionChange" type="(key: Key) => void">
+  Handler called when the selected tab changes.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The tab list and panels.
+</ParamField>
+
+### Tabs.ListContainer
+
+Container for the tab list.
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The Tabs.List component.
+</ParamField>
+
+### Tabs.List
+
+The list of tab triggers.
+
+<ParamField path="aria-label" type="string" required>
+  Accessible label for the tab list.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The tab items.
+</ParamField>
+
+### Tabs.Tab
+
+Individual tab trigger.
+
+<ParamField path="id" type="string" required>
+  Unique identifier for the tab. Must match a Tabs.Panel id.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the tab is disabled.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The tab label content.
+</ParamField>
+
+### Tabs.Indicator
+
+Visual indicator showing the selected tab.
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the indicator.
+</ParamField>
+
+### Tabs.Panel
+
+Content panel associated with a tab.
+
+<ParamField path="id" type="string" required>
+  Unique identifier matching a Tabs.Tab id.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+<ParamField path="children" type="ReactNode" required>
+  The panel content.
+</ParamField>
+
+### Tabs.Separator
+
+Optional visual separator between tabs.
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply.
+</ParamField>
+
+## Accessibility
+
+- Full keyboard navigation (Arrow keys, Home, End)
+- Proper ARIA attributes (`role="tablist"`, `aria-selected`, etc.)
+- Focus management with visible indicators
+- Disabled tabs are not focusable
+- Screen readers announce tab state and position
+- Automatic activation on focus or manual activation with Enter/Space
+
+## Keyboard Interactions
+
+<ResponseField name="Arrow Left/Up" type="key">
+  Move focus to previous tab
+</ResponseField>
+
+<ResponseField name="Arrow Right/Down" type="key">
+  Move focus to next tab
+</ResponseField>
+
+<ResponseField name="Home" type="key">
+  Move focus to first tab
+</ResponseField>
+
+<ResponseField name="End" type="key">
+  Move focus to last tab
+</ResponseField>
+
+<ResponseField name="Enter/Space" type="key">
+  Activate focused tab
+</ResponseField>
+
+## Best Practices
+
+- Use 3-5 tabs for optimal usability
+- Keep tab labels short and descriptive
+- Place the most important tab first
+- Don't use tabs for sequential steps (use a stepper instead)
+- Ensure tab panels have meaningful content
+- Consider using pills or segmented controls for simpler use cases

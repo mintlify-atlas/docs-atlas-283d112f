@@ -1,0 +1,313 @@
+---
+title: "InputOTP"
+description: "A one-time password input component for verification codes and secure authentication."
+icon: "key"
+---
+
+InputOTP provides a specialized input for entering verification codes, OTPs, and PIN numbers.
+
+## Import
+
+```tsx
+import { InputOTP, REGEXP_ONLY_CHARS } from "@heroui/react";
+import { Label } from "@heroui/react";
+```
+
+## Usage
+
+### Basic InputOTP
+
+```tsx
+<InputOTP maxLength={6}>
+  <InputOTP.Group>
+    <InputOTP.Slot index={0} />
+    <InputOTP.Slot index={1} />
+    <InputOTP.Slot index={2} />
+  </InputOTP.Group>
+  <InputOTP.Separator />
+  <InputOTP.Group>
+    <InputOTP.Slot index={3} />
+    <InputOTP.Slot index={4} />
+    <InputOTP.Slot index={5} />
+  </InputOTP.Group>
+</InputOTP>
+```
+
+### With Label and Description
+
+```tsx
+<div className="flex w-[280px] flex-col gap-2">
+  <div className="flex flex-col gap-1">
+    <Label>Verify account</Label>
+    <p className="text-sm text-muted">We've sent a code to a****@gmail.com</p>
+  </div>
+  <InputOTP maxLength={6}>
+    <InputOTP.Group>
+      <InputOTP.Slot index={0} />
+      <InputOTP.Slot index={1} />
+      <InputOTP.Slot index={2} />
+    </InputOTP.Group>
+    <InputOTP.Separator />
+    <InputOTP.Group>
+      <InputOTP.Slot index={3} />
+      <InputOTP.Slot index={4} />
+      <InputOTP.Slot index={5} />
+    </InputOTP.Group>
+  </InputOTP>
+</div>
+```
+
+### Variants
+
+```tsx
+{/* Primary variant */}
+<InputOTP maxLength={6} variant="primary">
+  <InputOTP.Group>
+    <InputOTP.Slot index={0} />
+    <InputOTP.Slot index={1} />
+    <InputOTP.Slot index={2} />
+  </InputOTP.Group>
+  <InputOTP.Separator />
+  <InputOTP.Group>
+    <InputOTP.Slot index={3} />
+    <InputOTP.Slot index={4} />
+    <InputOTP.Slot index={5} />
+  </InputOTP.Group>
+</InputOTP>
+
+{/* Secondary variant */}
+<InputOTP maxLength={6} variant="secondary">
+  <InputOTP.Group>
+    <InputOTP.Slot index={0} />
+    <InputOTP.Slot index={1} />
+    <InputOTP.Slot index={2} />
+  </InputOTP.Group>
+  <InputOTP.Separator />
+  <InputOTP.Group>
+    <InputOTP.Slot index={3} />
+    <InputOTP.Slot index={4} />
+    <InputOTP.Slot index={5} />
+  </InputOTP.Group>
+</InputOTP>
+```
+
+### Four Digits
+
+```tsx
+<InputOTP maxLength={4}>
+  <InputOTP.Group>
+    <InputOTP.Slot index={0} />
+    <InputOTP.Slot index={1} />
+    <InputOTP.Slot index={2} />
+    <InputOTP.Slot index={3} />
+  </InputOTP.Group>
+</InputOTP>
+```
+
+### Disabled
+
+```tsx
+<InputOTP isDisabled maxLength={6}>
+  <InputOTP.Group>
+    <InputOTP.Slot index={0} />
+    <InputOTP.Slot index={1} />
+    <InputOTP.Slot index={2} />
+  </InputOTP.Group>
+  <InputOTP.Separator />
+  <InputOTP.Group>
+    <InputOTP.Slot index={3} />
+    <InputOTP.Slot index={4} />
+    <InputOTP.Slot index={5} />
+  </InputOTP.Group>
+</InputOTP>
+```
+
+### With Pattern
+
+```tsx
+{/* Letters only */}
+<InputOTP maxLength={6} pattern={REGEXP_ONLY_CHARS}>
+  <InputOTP.Group>
+    <InputOTP.Slot index={0} />
+    <InputOTP.Slot index={1} />
+    <InputOTP.Slot index={2} />
+  </InputOTP.Group>
+  <InputOTP.Separator />
+  <InputOTP.Group>
+    <InputOTP.Slot index={3} />
+    <InputOTP.Slot index={4} />
+    <InputOTP.Slot index={5} />
+  </InputOTP.Group>
+</InputOTP>
+```
+
+### Controlled
+
+```tsx
+const [value, setValue] = useState("");
+
+<InputOTP maxLength={6} value={value} onChange={setValue}>
+  <InputOTP.Group>
+    <InputOTP.Slot index={0} />
+    <InputOTP.Slot index={1} />
+    <InputOTP.Slot index={2} />
+  </InputOTP.Group>
+  <InputOTP.Separator />
+  <InputOTP.Group>
+    <InputOTP.Slot index={3} />
+    <InputOTP.Slot index={4} />
+    <InputOTP.Slot index={5} />
+  </InputOTP.Group>
+</InputOTP>
+<Description>
+  {value.length > 0 ? (
+    <>Value: {value} ({value.length}/6)</>
+  ) : (
+    "Enter a 6-digit code"
+  )}
+</Description>
+```
+
+### With Validation
+
+```tsx
+const [value, setValue] = useState("");
+const [isInvalid, setIsInvalid] = useState(false);
+
+const onSubmit = (e) => {
+  e.preventDefault();
+  if (value !== "123456") {
+    setIsInvalid(true);
+    return;
+  }
+  setIsInvalid(false);
+  alert("Code verified successfully!");
+};
+
+<Form onSubmit={onSubmit}>
+  <InputOTP
+    isInvalid={isInvalid}
+    maxLength={6}
+    value={value}
+    onChange={(val) => {
+      setValue(val);
+      setIsInvalid(false);
+    }}
+  >
+    <InputOTP.Group>
+      <InputOTP.Slot index={0} />
+      <InputOTP.Slot index={1} />
+      <InputOTP.Slot index={2} />
+    </InputOTP.Group>
+    <InputOTP.Separator />
+    <InputOTP.Group>
+      <InputOTP.Slot index={3} />
+      <InputOTP.Slot index={4} />
+      <InputOTP.Slot index={5} />
+    </InputOTP.Group>
+  </InputOTP>
+  {isInvalid && <span className="field-error">Invalid code. Please try again.</span>}
+  <Button isDisabled={value.length !== 6} type="submit">
+    Submit
+  </Button>
+</Form>
+```
+
+### On Complete
+
+```tsx
+const [value, setValue] = useState("");
+
+const handleComplete = (code: string) => {
+  console.log("Code complete:", code);
+};
+
+<InputOTP
+  maxLength={6}
+  value={value}
+  onComplete={handleComplete}
+  onChange={setValue}
+>
+  <InputOTP.Group>
+    <InputOTP.Slot index={0} />
+    <InputOTP.Slot index={1} />
+    <InputOTP.Slot index={2} />
+  </InputOTP.Group>
+  <InputOTP.Separator />
+  <InputOTP.Group>
+    <InputOTP.Slot index={3} />
+    <InputOTP.Slot index={4} />
+    <InputOTP.Slot index={5} />
+  </InputOTP.Group>
+</InputOTP>
+```
+
+## API Reference
+
+### InputOTP Props
+
+<ParamField path="maxLength" type="number" required>
+  The maximum number of characters.
+</ParamField>
+
+<ParamField path="variant" type="'primary' | 'secondary'" default="'primary'">
+  The visual style variant.
+</ParamField>
+
+<ParamField path="value" type="string">
+  The current value (controlled).
+</ParamField>
+
+<ParamField path="defaultValue" type="string">
+  The default value (uncontrolled).
+</ParamField>
+
+<ParamField path="onChange" type="(value: string) => void">
+  Handler called when the value changes.
+</ParamField>
+
+<ParamField path="onComplete" type="(value: string) => void">
+  Handler called when all slots are filled.
+</ParamField>
+
+<ParamField path="pattern" type="RegExp">
+  Pattern to validate each character. Use `REGEXP_ONLY_CHARS` for letters only.
+</ParamField>
+
+<ParamField path="isDisabled" type="boolean" default="false">
+  Whether the input is disabled.
+</ParamField>
+
+<ParamField path="isInvalid" type="boolean" default="false">
+  Whether the input is in an invalid state.
+</ParamField>
+
+<ParamField path="inputClassName" type="string">
+  Custom CSS class name for the hidden input element.
+</ParamField>
+
+### InputOTP.Slot Props
+
+<ParamField path="index" type="number" required>
+  The index of this slot (0-based).
+</ParamField>
+
+<ParamField path="className" type="string">
+  Custom CSS class name.
+</ParamField>
+
+### InputOTP.Group Props
+
+Standard HTML div props.
+
+### InputOTP.Separator Props
+
+Standard HTML div props. Displays a visual separator between groups.
+
+## Accessibility
+
+- Uses hidden input for actual data entry
+- Announces value changes to screen readers
+- Supports keyboard navigation (Arrow keys, Backspace, Delete)
+- Auto-focus behavior for seamless typing
+- Visual feedback for active slot and caret position
