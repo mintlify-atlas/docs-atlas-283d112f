@@ -179,8 +179,10 @@
             "group": "Utilities",
             "pages": [
               "api/compose-tw-render-props",
+              "api/compose-slot-classname",
               "api/focus-ring-classes",
-              "api/disabled-classes"
+              "api/disabled-classes",
+              "api/hooks"
             ]
           },
           {

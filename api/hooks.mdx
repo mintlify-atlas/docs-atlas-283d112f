@@ -1,0 +1,276 @@
+---
+title: Hooks
+description: React hooks exported by HeroUI for common patterns
+---
+
+## Overview
+
+HeroUI exports several React hooks that provide common functionality for building UI components. These hooks handle hydration, layout effects, media queries, and component state.
+
+## Available Hooks
+
+### useCssVariable
+
+Read and write CSS custom property values.
+
+```tsx
+import { useCssVariable } from '@heroui/react';
+
+function Component() {
+  const [accentColor, setAccentColor] = useCssVariable('--color-accent');
+  
+  return (
+    <button onClick={() => setAccentColor('#ff0000')}>
+      Change accent to red
+    </button>
+  );
+}
+```
+
+### useIsHydrated
+
+Check if the component has been hydrated on the client.
+
+```tsx
+import { useIsHydrated } from '@heroui/react';
+
+function Component() {
+  const isHydrated = useIsHydrated();
+  
+  if (!isHydrated) {
+    return <div>Loading...</div>;
+  }
+  
+  return <div>Hydrated content</div>;
+}
+```
+
+<Note>
+  Useful for preventing hydration mismatches when rendering client-only content.
+</Note>
+
+### useListData
+
+Manage lists with selection state (re-exported from React Stately).
+
+```tsx
+import { useListData } from '@heroui/react';
+
+function TodoList() {
+  const list = useListData({
+    initialItems: [
+      { id: 1, name: 'Task 1' },
+      { id: 2, name: 'Task 2' },
+    ],
+  });
+  
+  return (
+    <div>
+      {list.items.map(item => (
+        <div key={item.id}>
+          {item.name}
+          <button onClick={() => list.remove(item.id)}>Remove</button>
+        </div>
+      ))}
+      <button onClick={() => list.append({ id: Date.now(), name: 'New Task' })}>
+        Add Task
+      </button>
+    </div>
+  );
+}
+```
+
+### useMeasuredHeight
+
+Measure and track an element's height.
+
+```tsx
+import { useMeasuredHeight } from '@heroui/react';
+
+function CollapsiblePanel({ isOpen, children }) {
+  const [ref, height] = useMeasuredHeight();
+  
+  return (
+    <div style={{ height: isOpen ? height : 0, overflow: 'hidden' }}>
+      <div ref={ref}>{children}</div>
+    </div>
+  );
+}
+```
+
+### useMediaQuery
+
+Respond to media query changes.
+
+```tsx
+import { useMediaQuery } from '@heroui/react';
+
+function ResponsiveComponent() {
+  const isMobile = useMediaQuery('(max-width: 768px)');
+  
+  return (
+    <div>
+      {isMobile ? <MobileView /> : <DesktopView />}
+    </div>
+  );
+}
+```
+
+### useMounted
+
+Check if a component is mounted.
+
+```tsx
+import { useMounted } from '@heroui/react';
+
+function Component() {
+  const isMounted = useMounted();
+  
+  // Only run effects after mount
+  React.useEffect(() => {
+    if (isMounted) {
+      // Client-side only code
+    }
+  }, [isMounted]);
+}
+```
+
+### useOverlayState
+
+Manage open/close state for overlays (modals, popovers, etc.).
+
+```tsx
+import { useOverlayState } from '@heroui/react';
+
+function Dialog() {
+  const { isOpen, open, close, toggle } = useOverlayState();
+  
+  return (
+    <>
+      <button onClick={toggle}>Toggle Dialog</button>
+      {isOpen && (
+        <div>
+          <p>Dialog content</p>
+          <button onClick={close}>Close</button>
+        </div>
+      )}
+    </>
+  );
+}
+```
+
+### useSafeLayoutEffect
+
+Use `useLayoutEffect` on client, `useEffect` on server (prevents SSR warnings).
+
+```tsx
+import { useSafeLayoutEffect } from '@heroui/react';
+
+function Component() {
+  useSafeLayoutEffect(() => {
+    // Layout effect that's safe for SSR
+  }, []);
+}
+```
+
+### useIsomorphicLayoutEffect
+
+Alias for `useSafeLayoutEffect` - works in both SSR and CSR.
+
+```tsx
+import { useIsomorphicLayoutEffect } from '@heroui/react';
+
+function Component() {
+  useIsomorphicLayoutEffect(() => {
+    // Isomorphic layout effect
+  }, []);
+}
+```
+
+## Import All Hooks
+
+```tsx
+import {
+  useCssVariable,
+  useIsHydrated,
+  useListData,
+  useMeasuredHeight,
+  useMediaQuery,
+  useMounted,
+  useOverlayState,
+  useSafeLayoutEffect,
+  useIsomorphicLayoutEffect,
+} from '@heroui/react';
+```
+
+## Common Patterns
+
+### SSR-Safe Client-Only Rendering
+
+```tsx
+import { useIsHydrated } from '@heroui/react';
+
+function ClientOnly({ children }) {
+  const isHydrated = useIsHydrated();
+  return isHydrated ? children : null;
+}
+```
+
+### Responsive Layouts
+
+```tsx
+import { useMediaQuery } from '@heroui/react';
+
+function ResponsiveLayout() {
+  const isMobile = useMediaQuery('(max-width: 640px)');
+  const isTablet = useMediaQuery('(min-width: 641px) and (max-width: 1024px)');
+  const isDesktop = useMediaQuery('(min-width: 1025px)');
+  
+  return (
+    <div>
+      {isMobile && <MobileNav />}
+      {isTablet && <TabletNav />}
+      {isDesktop && <DesktopNav />}
+    </div>
+  );
+}
+```
+
+### Dynamic Lists
+
+```tsx
+import { useListData } from '@heroui/react';
+import { TagGroup, Tag } from '@heroui/react';
+
+function TagManager() {
+  const tags = useListData({
+    initialItems: [
+      { id: '1', name: 'React' },
+      { id: '2', name: 'TypeScript' },
+    ],
+  });
+  
+  return (
+    <TagGroup>
+      {tags.items.map(tag => (
+        <Tag key={tag.id} onRemove={() => tags.remove(tag.id)}>
+          {tag.name}
+        </Tag>
+      ))}
+    </TagGroup>
+  );
+}
+```
+
+## Best Practices
+
+1. **Use `useIsHydrated` for client-only features** - Prevents hydration mismatches
+2. **Use `useSafeLayoutEffect` instead of `useLayoutEffect`** - Avoids SSR warnings
+3. **Cache media queries** - Reuse the same query string across components
+4. **Cleanup overlay state** - Always close overlays on unmount
+
+## Related
+
+- [Server Components Guide](/guides/server-components) - SSR and hydration patterns
+- [TypeScript Guide](/guides/typescript) - Type-safe hook usage
+- [React Aria Hooks](https://react-spectrum.adobe.com/react-aria/hooks.html) - Additional hooks from React Aria

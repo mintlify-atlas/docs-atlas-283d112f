@@ -1,0 +1,136 @@
+---
+title: composeSlotClassName
+description: Utility function for composing slot-based class names with variants
+---
+
+## Overview
+
+`composeSlotClassName` is a utility function that combines slot-based class names from `tailwind-variants` with custom className props and variant values. It's commonly used in compound components to merge styling from context-provided slots.
+
+## Import
+
+```tsx
+import { composeSlotClassName } from '@heroui/react';
+```
+
+## Signature
+
+```typescript
+function composeSlotClassName(
+  slotFn: ((args?: {className?: string; [key: string]: any}) => string) | undefined,
+  className?: string,
+  variants?: Record<string, any>
+): string | undefined
+```
+
+## Parameters
+
+<ParamField path="slotFn" type="function | undefined">
+  A function from a tailwind-variants slot that accepts className and variant props and returns the combined class string.
+</ParamField>
+
+<ParamField path="className" type="string" default="undefined">
+  Additional custom class names to merge with the slot classes.
+</ParamField>
+
+<ParamField path="variants" type="Record<string, any>" default="undefined">
+  Variant props to pass to the slot function (size, variant, etc.).
+</ParamField>
+
+## Returns
+
+Returns a string containing the merged class names, or `undefined` if no slot function is provided.
+
+## Usage
+
+### Basic Usage
+
+```tsx
+import { composeSlotClassName } from '@heroui/react';
+import { tv } from 'tailwind-variants';
+
+const cardVariants = tv({
+  slots: {
+    base: 'rounded-lg border',
+    header: 'p-4 border-b',
+    content: 'p-4',
+  },
+  variants: {
+    variant: {
+      default: { base: 'border-gray-200' },
+      primary: { base: 'border-blue-500' },
+    },
+  },
+});
+
+function CardHeader({ className, variant }) {
+  const slots = cardVariants({ variant });
+  
+  return (
+    <div className={composeSlotClassName(slots.header, className)}>
+      {/* Header content */}
+    </div>
+  );
+}
+```
+
+### In Compound Components
+
+```tsx
+import { createContext, useContext } from 'react';
+import { composeSlotClassName } from '@heroui/react';
+
+const CardContext = createContext({ slots: null });
+
+function CardHeader({ className, ...props }) {
+  const { slots } = useContext(CardContext);
+  
+  return (
+    <div 
+      className={composeSlotClassName(slots?.header, className)}
+      {...props}
+    />
+  );
+}
+```
+
+### With Variant Props
+
+```tsx
+function CardContent({ className, size, ...props }) {
+  const { slots } = useContext(CardContext);
+  
+  return (
+    <div 
+      className={composeSlotClassName(
+        slots?.content, 
+        className,
+        { size } // Pass size variant to slot
+      )}
+      {...props}
+    />
+  );
+}
+```
+
+## How It Works
+
+The function:
+
+1. Checks if `slotFn` is a function
+2. If yes, calls it with merged `variants` and `className`
+3. The slot function handles class merging via `tailwind-variants`
+4. Returns the combined class string
+5. Returns `className` as-is if no slot function provided
+
+## Use Cases
+
+- **Compound components**: Merge context-provided styles with custom classes
+- **Slot-based components**: Apply variants to specific component parts
+- **Component libraries**: Provide consistent styling while allowing customization
+
+## Related
+
+- [composeTwRenderProps](/api/compose-tw-render-props) - For React Aria render props
+- [tailwind-variants](/api/tailwind-variants) - For creating slot-based styles
+- [Composition Guide](/concepts/composition) - Component composition patterns
