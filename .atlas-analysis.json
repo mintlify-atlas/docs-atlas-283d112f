@@ -1,0 +1,271 @@
+{
+  "projectType": "frontend",
+  "projectName": "HeroUI",
+  "projectDescription": "Beautiful, fast and modern React UI library built with Tailwind CSS v4",
+  "theme": "palm",
+  "primaryColor": "#0070f3",
+  "lightColor": "#3291ff",
+  "darkColor": "#0761d1",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/theming",
+              "concepts/styling",
+              "concepts/composition",
+              "concepts/accessibility"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/customization",
+              "guides/typescript",
+              "guides/server-components",
+              "guides/migration"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Components",
+        "groups": [
+          {
+            "group": "Layout",
+            "pages": [
+              "components/card",
+              "components/surface",
+              "components/separator",
+              "components/scroll-shadow"
+            ]
+          },
+          {
+            "group": "Forms",
+            "pages": [
+              "components/button",
+              "components/textfield",
+              "components/input",
+              "components/textarea",
+              "components/checkbox",
+              "components/checkbox-group",
+              "components/radio",
+              "components/radio-group",
+              "components/switch",
+              "components/switch-group",
+              "components/select",
+              "components/combo-box",
+              "components/autocomplete",
+              "components/search-field",
+              "components/number-field",
+              "components/slider",
+              "components/input-otp",
+              "components/label",
+              "components/description",
+              "components/field-error",
+              "components/fieldset",
+              "components/form"
+            ]
+          },
+          {
+            "group": "Data Display",
+            "pages": [
+              "components/avatar",
+              "components/badge",
+              "components/chip",
+              "components/kbd",
+              "components/table",
+              "components/list-box",
+              "components/text",
+              "components/empty-state"
+            ]
+          },
+          {
+            "group": "Navigation",
+            "pages": [
+              "components/link",
+              "components/breadcrumbs",
+              "components/tabs",
+              "components/pagination",
+              "components/menu",
+              "components/dropdown"
+            ]
+          },
+          {
+            "group": "Feedback",
+            "pages": [
+              "components/alert",
+              "components/spinner",
+              "components/skeleton",
+              "components/toast",
+              "components/tooltip"
+            ]
+          },
+          {
+            "group": "Overlay",
+            "pages": [
+              "components/modal",
+              "components/popover",
+              "components/alert-dialog"
+            ]
+          },
+          {
+            "group": "Disclosure",
+            "pages": [
+              "components/accordion",
+              "components/disclosure",
+              "components/disclosure-group"
+            ]
+          },
+          {
+            "group": "Date & Time",
+            "pages": [
+              "components/calendar",
+              "components/date-picker",
+              "components/date-range-picker",
+              "components/date-field",
+              "components/time-field"
+            ]
+          },
+          {
+            "group": "Color",
+            "pages": [
+              "components/color-picker",
+              "components/color-area",
+              "components/color-field",
+              "components/color-slider",
+              "components/color-swatch",
+              "components/color-swatch-picker"
+            ]
+          },
+          {
+            "group": "Utilities",
+            "pages": [
+              "components/button-group",
+              "components/close-button",
+              "components/tag",
+              "components/tag-group"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Utilities",
+            "pages": [
+              "api/compose-tw-render-props",
+              "api/focus-ring-classes",
+              "api/disabled-classes"
+            ]
+          },
+          {
+            "group": "Styling",
+            "pages": [
+              "api/tailwind-variants",
+              "api/css-variables"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "70+ accessible React components built with React Aria",
+    "Compound component pattern for maximum flexibility",
+    "Built with Tailwind CSS v4 for modern styling",
+    "Full TypeScript support with comprehensive types",
+    "Server Components compatible",
+    "Customizable theming system",
+    "Built-in accessibility features",
+    "Radix UI inspired API design"
+  ],
+  "publicApiSurface": [
+    "Accordion",
+    "Alert",
+    "AlertDialog",
+    "Autocomplete",
+    "Avatar",
+    "Badge",
+    "Breadcrumbs",
+    "Button",
+    "ButtonGroup",
+    "Calendar",
+    "Card",
+    "Checkbox",
+    "CheckboxGroup",
+    "Chip",
+    "CloseButton",
+    "ColorArea",
+    "ColorField",
+    "ColorPicker",
+    "ColorSlider",
+    "ColorSwatch",
+    "ColorSwatchPicker",
+    "ComboBox",
+    "DateField",
+    "DatePicker",
+    "DateRangePicker",
+    "Description",
+    "Disclosure",
+    "DisclosureGroup",
+    "Dropdown",
+    "EmptyState",
+    "ErrorMessage",
+    "FieldError",
+    "Fieldset",
+    "Form",
+    "Header",
+    "Input",
+    "InputGroup",
+    "InputOtp",
+    "Kbd",
+    "Label",
+    "Link",
+    "ListBox",
+    "ListBoxItem",
+    "ListBoxSection",
+    "Menu",
+    "MenuItem",
+    "MenuSection",
+    "Modal",
+    "NumberField",
+    "Pagination",
+    "Popover",
+    "Radio",
+    "RadioGroup",
+    "RangeCalendar",
+    "ScrollShadow",
+    "SearchField",
+    "Select",
+    "Separator",
+    "Skeleton",
+    "Slider",
+    "Spinner",
+    "Surface",
+    "Switch",
+    "SwitchGroup",
+    "Table",
+    "Tabs",
+    "Tag",
+    "TagGroup",
+    "Text",
+    "Textarea",
+    "TextField",
+    "TimeField",
+    "Toast",
+    "Tooltip"
+  ]
+}
